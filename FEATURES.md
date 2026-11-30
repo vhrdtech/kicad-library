@@ -195,5 +195,5 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea · 🐛 bug
   for each, in field order; vendor URLs and empty ones are left alone. better_erc's `LIB-30` checks the same on
   boards and `berc fix datasheet-links` fixes them · `tools/kilib/crates/kilib/src/lint/datasheet_link.rs`
 - ✅ LIB-41 requirements-field: a generic symbol states in its `Requirements` field what a part must meet, and its
-  `Mpn` alternates are parts that meet it; a placed part may add its own `Requirements`. Plain text, no tool reads
+  `Mpn` alternates are parts that meet it; `Requirements_Why` gives the reasons, and a placed part may append its own. No tool reads
   it yet (README "Alternates and Requirements") · `VHRD_Transistor_FET:NMOS_Logic40V_SOT-323`

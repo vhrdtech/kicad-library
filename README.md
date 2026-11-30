@@ -24,14 +24,27 @@ after its role and the ratings that matter (`VHRD_Transistor_FET:NMOS_Logic40V_S
 meet in its `Requirements` field, and its `Mpn` fields list parts that meet it. Their other ratings may differ. A
 new alternate goes in once its datasheet shows it meets the field.
 
-Any symbol, and any placed part in a schematic, may carry a `Requirements` field. On a placed part it names what
-that circuit needs beyond the symbol's own field (`Rds(on) <= 20 Ohm at Vgs 3.0 V: in series with the 1K Ra`), so a
-later part change is checked against it. The field is plain text: no tool reads it yet.
+Any symbol, and any placed part in a schematic, may carry a `Requirements` field, and beside it a
+`Requirements_Why` field with the reasons in plain words. A placed part starts with its symbol's text; where its
+circuit is pickier, it appends its own requirements (b153b Q501: `Rds(on, max) <= 20 Ohm at Vgs 3.0 V`, because the
+FET is in series with the 1K Ra), so a later part change is checked against them. Where two requirements name the
+same quantity, the stricter one holds. No tool reads the fields yet.
 
-Write each requirement as a quantity, a comparison and a value with its unit, so a tool can parse them later. The
-quantity keeps a datasheet's usual case, capital first letter only (`Vds`, `Rds(on)`, `Id`), and any qualifier goes
-in parentheses after it (`Vgs(th, max) <= 1.6 V`). Conditions follow with `at` (`Rds(on) <= 6 Ohm at Vgs 4.5 V`).
-Commas separate requirements, a semicolon starts a group of a different kind (load, pinout).
+`Requirements` is written for a parser:
+
+| Form | Example |
+|---|---|
+| Comparison | `Vds(max) >= 40 V` |
+| With conditions | `Rds(on, max) <= 6 Ohm at Vgs 4.5 V, Id 200 mA` |
+| Range | `Vgs(th) in 0.5..1.6 V` |
+| Function | `package(SOT-323)`, `pinout(G=1, S=2, D=3)` |
+
+- A semicolon separates requirements; commas only separate conditions and function arguments.
+- A quantity keeps a datasheet's case, capital first letter only (`Vds`, `Rds(on)`, `Id`). Its qualifiers go in
+  parentheses, and a rating always names its limit (`Vds(max)`, `Vgs(th, max)`), never a bare `Vds`.
+- Units are ASCII SI symbols: `V`, `mA`, `uA`, `Ohm`, `kOhm`, `C`. A temperature is a condition (`at Tj 125 C`);
+  without one the datasheet's 25 C values apply.
+- `pinout` maps each pin's function to its number or name (`G=1`), function first.
 
 ## Configuration
 
