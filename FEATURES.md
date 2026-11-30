@@ -9,7 +9,8 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea · 🐛 bug
 - ✅ LIB-2 drawing-sheets: the VHRD A4 and A3 sheets (vhrd_brand KICAD-2), embedded in each kept template by
   `vhrd-kicad adopt`; the repo keeps no copy of its own
 - ✅ LIB-3 power-symbols: `VHRD_power` supplies orange, grounds grey (vhrd_brand KICAD-4)
-- ✅ LIB-4 project-template: "Vhrd Default" with the embedded A3 sheet, net class colours and text variables
+- ✅ LIB-4 project-template: "Vhrd Default" with the embedded A3 sheet, net class colours, text variables and a
+  note legend sheet (one box per note kind, better_erc reads its colours)
 - ✅ LIB-5 kind-first-layout: symbols in KiCad 10 `.kicad_symdir` libraries and footprints in `.pretty` libraries,
   named `VHRD_` plus the KiCad library they would belong to (`VHRD_Connector_Molex`, `VHRD_Package_DFN_QFN`);
   third-party parts sorted the same way (the private `VHRD_Vendor` library folded in, 7 Nov 2026); `migrate/2026-11.toml`

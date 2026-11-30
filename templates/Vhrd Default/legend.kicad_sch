@@ -1,0 +1,490 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "3c6a9d52-8e1f-4b7a-a0d4-5f2e9c81b734")
+	(paper "A3")
+	(title_block
+		(title "Note legend")
+		(date "27 Jul 2026")
+		(rev "A")
+		(company "vhrd.tech")
+		(comment 1 "Roman E. Isaikin")
+		(comment 4 "Draft")
+	)
+	(lib_symbols)
+	(text "Caution"
+		(exclude_from_sim yes)
+		(at 134.3 79.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+				(color 167 118 1 1)
+			)
+			(justify left top)
+		)
+		(uuid "05d44be9-8877-57a7-a153-831f36a6879f")
+	)
+	(text "Note kinds"
+		(exclude_from_sim yes)
+		(at 31.75 38.1 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "17738d0a-d016-5cb2-a7c9-035f38417c50")
+	)
+	(text "DC-DC 3V3"
+		(exclude_from_sim yes)
+		(at 82.55 38.1 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3e89e8b7-4bd7-5c0b-9a5b-8e8317a786c9")
+	)
+	(text "Critical"
+		(exclude_from_sim yes)
+		(at 235.9 41.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+				(color 210 40 70 1)
+			)
+			(justify left top)
+		)
+		(uuid "487030ae-deac-572f-b5b3-bb4bb0614d7d")
+	)
+	(text "Information"
+		(exclude_from_sim yes)
+		(at 134.3 60.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+				(color 110 110 110 1)
+			)
+			(justify left top)
+		)
+		(uuid "63e830cb-a612-5941-b116-013bbae4bc9e")
+	)
+	(text "Debug"
+		(exclude_from_sim yes)
+		(at 134.3 98.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+				(color 232 113 10 1)
+			)
+			(justify left top)
+		)
+		(uuid "bc8fe6cd-ec25-5339-b8d6-9375cf00c724")
+	)
+	(text "Note boxes"
+		(exclude_from_sim yes)
+		(at 133.35 38.1 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ebbd5ac2-129a-56ce-946e-06433df53a6e")
+	)
+	(text "TODO"
+		(exclude_from_sim yes)
+		(at 134.3 41.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+				(color 0 131 143 1)
+			)
+			(justify left top)
+		)
+		(uuid "fbea1f43-b30f-5c05-8530-43f565d3e15e")
+	)
+	(text "Layout"
+		(exclude_from_sim yes)
+		(at 235.9 60.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+				(color 21 101 192 1)
+			)
+			(justify left top)
+		)
+		(uuid "fd19b756-6638-561b-a01c-72aab68fdcc8")
+	)
+	(text "Ref"
+		(exclude_from_sim yes)
+		(at 235.9 79.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+				(color 230 0 160 1)
+			)
+			(justify left top)
+		)
+		(uuid "fe675c8d-6481-5c5b-afed-b5c531d7d6a9")
+	)
+	(text_box "Design intent and how a value was found.\n1. The divider sets Vout = 0.6 V × (1 + Rtop / Rbottom).\n2. Rtop = 45.3k and Rbottom = 10k give 3.32 V."
+		(exclude_from_sim yes)
+		(at 133.35 59.69 0)
+		(size 88.9 13.97)
+		(margins 0.95 3.2 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type dash)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "03b42831-e29b-54da-9115-455f0b6b17ea")
+	)
+	(text_box "Caution"
+		(exclude_from_sim yes)
+		(at 31.75 66.04 0)
+		(size 25.4 6.35)
+		(margins 0.95 0.95 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type dash)
+			(color 167 118 1 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "2c7b3a4a-1ed3-5f07-977a-d31af8b5c352")
+	)
+	(text_box "See N1 in the board's notes file."
+		(exclude_from_sim yes)
+		(at 234.95 78.74 0)
+		(size 88.9 13.97)
+		(margins 0.95 3.2 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type dot)
+			(color 230 0 160 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "3d38780e-3ee8-50a7-b6db-b7f1f4d13089")
+	)
+	(text_box "Critical"
+		(exclude_from_sim yes)
+		(at 31.75 91.44 0)
+		(size 25.4 6.35)
+		(margins 0.95 0.95 0.95 0.95)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 210 40 70 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5b1eac15-0f10-5710-a2bc-0c1d4da37f42")
+	)
+	(text_box "Open work in a new project.\n1. Set PRODUCT_NAME and BOARD_NUMBER in the text variables.\n2. Fill in each sheet's title, date and Drawn fields.\n3. Delete this note when both are done."
+		(exclude_from_sim yes)
+		(at 133.35 40.64 0)
+		(size 88.9 13.97)
+		(margins 0.95 3.2 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type dash)
+			(color 0 131 143 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "68ad6e40-377d-51cb-bd1d-56301c5b016c")
+	)
+	(text_box "Layout"
+		(exclude_from_sim yes)
+		(at 31.75 104.14 0)
+		(size 25.4 6.35)
+		(margins 0.95 0.95 0.95 0.95)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 21 101 192 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "7fbca44f-a2e0-5d68-80c9-48219275acf9")
+	)
+	(text_box "Debug"
+		(exclude_from_sim yes)
+		(at 31.75 78.74 0)
+		(size 25.4 6.35)
+		(margins 0.95 0.95 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type dash)
+			(color 232 113 10 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "970483f1-1427-5b8d-9a44-6b75c5a19d17")
+	)
+	(text_box "Vout = 3.30 V\nIout ≤ 1.5 A\nfsw = 2.2 MHz"
+		(exclude_from_sim yes)
+		(at 82.55 40.64 0)
+		(size 30.48 8.89)
+		(margins 0.95 0.95 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "9d70b36d-3f44-57aa-bf08-932b7150099b")
+	)
+	(text_box "A mistake here breaks or damages the board.\n1. The input has no reverse-polarity protection.\n2. Never plug the debug cable in reversed."
+		(exclude_from_sim yes)
+		(at 234.95 40.64 0)
+		(size 88.9 13.97)
+		(margins 0.95 3.2 0.95 0.95)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 210 40 70 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a5218508-223c-5245-a84e-68a3afdbde4a")
+	)
+	(text_box "Ref"
+		(exclude_from_sim yes)
+		(at 31.75 116.84 0)
+		(size 25.4 6.35)
+		(margins 0.95 0.95 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type dot)
+			(color 230 0 160 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a702a074-7c2a-5864-a398-792d1e0bbe69")
+	)
+	(text_box "A trap for the next designer.\n1. Do not change the input capacitors to X5R.\n2. Keep the enable after the input filter."
+		(exclude_from_sim yes)
+		(at 133.35 78.74 0)
+		(size 88.9 13.97)
+		(margins 0.95 3.2 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type dash)
+			(color 167 118 1 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "af25b093-b5e1-5398-8c1a-54f43bfe9e11")
+	)
+	(text_box "Information"
+		(exclude_from_sim yes)
+		(at 31.75 53.34 0)
+		(size 25.4 6.35)
+		(margins 0.95 0.95 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type dash)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b8429e62-770d-555b-ab52-d46b77108d1f")
+	)
+	(text_box "Test points, jumpers, bring-up and simulation setup.\n1. Short the boot jumper to start the bootloader.\n2. Measure the rail at its test point."
+		(exclude_from_sim yes)
+		(at 133.35 97.79 0)
+		(size 88.9 13.97)
+		(margins 0.95 3.2 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type dash)
+			(color 232 113 10 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "bfb8648b-87e3-5617-bf3b-d5a0461afa07")
+	)
+	(text_box "Placement and routing for the layout.\n1. Place each decoupling capacitor at its pin.\n2. Keep the switching loop small."
+		(exclude_from_sim yes)
+		(at 234.95 59.69 0)
+		(size 88.9 13.97)
+		(margins 0.95 3.2 0.95 0.95)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 21 101 192 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d8283874-f4e3-5f79-a35f-02c8c0b2a1ec")
+	)
+	(text_box "TODO"
+		(exclude_from_sim yes)
+		(at 31.75 40.64 0)
+		(size 25.4 6.35)
+		(margins 0.95 0.95 0.95 0.95)
+		(stroke
+			(width 0.1524)
+			(type dash)
+			(color 0 131 143 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f2f14448-e75d-504e-92c9-0ed53b141280")
+	)
+	(group "Layout"
+		(uuid "634976b4-2eb5-53bd-b139-bbd4de81a022")
+		(members "d8283874-f4e3-5f79-a35f-02c8c0b2a1ec" "fd19b756-6638-561b-a01c-72aab68fdcc8")
+	)
+	(group "Debug"
+		(uuid "71ea492f-1f73-53cb-b7f4-f05b5a88ea59")
+		(members "bc8fe6cd-ec25-5339-b8d6-9375cf00c724" "bfb8648b-87e3-5617-bf3b-d5a0461afa07")
+	)
+	(group "Ref"
+		(uuid "7d1d923f-8a86-5107-95de-d231802b3434")
+		(members "3d38780e-3ee8-50a7-b6db-b7f1f4d13089" "fe675c8d-6481-5c5b-afed-b5c531d7d6a9")
+	)
+	(group "Critical"
+		(uuid "80250b20-c1ca-5f07-a88a-c69f0ca40814")
+		(members "487030ae-deac-572f-b5b3-bb4bb0614d7d" "a5218508-223c-5245-a84e-68a3afdbde4a")
+	)
+	(group "TODO"
+		(uuid "98f27b84-bbc4-5879-ade8-e86b46d6cc6a")
+		(members "68ad6e40-377d-51cb-bd1d-56301c5b016c" "fbea1f43-b30f-5c05-8530-43f565d3e15e")
+	)
+	(group "Information"
+		(uuid "c5cea51d-ad5f-5ce6-985d-07a943c57c94")
+		(members "03b42831-e29b-54da-9115-455f0b6b17ea" "63e830cb-a612-5941-b116-013bbae4bc9e")
+	)
+	(group "DC-DC 3V3"
+		(uuid "e18559f1-379a-512b-bae9-8025a7e7c268")
+		(members "3e89e8b7-4bd7-5c0b-9a5b-8e8317a786c9" "9d70b36d-3f44-57aa-bf08-932b7150099b")
+	)
+	(group "Caution"
+		(uuid "fc779f49-c495-511d-bb4c-7ed80de4d3c8")
+		(members "05d44be9-8877-57a7-a153-831f36a6879f" "af25b093-b5e1-5398-8c1a-54f43bfe9e11")
+	)
+)

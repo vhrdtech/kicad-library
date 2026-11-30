@@ -58,6 +58,52 @@
 			)
 		)
 	)
+	(sheet
+		(at 57.15 242.57)
+		(size 38.1 39.37)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3c6a9d52-8e1f-4b7a-a0d4-5f2e9c81b734")
+		(property "Sheetname" "Legend"
+			(at 57.15 241.8584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "legend.kicad_sch"
+			(at 57.15 282.5246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "default_vhrd"
+				(path "/40f6bb79-f555-4b81-9ba4-c7b6659be11e"
+					(page "3")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

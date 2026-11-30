@@ -4,6 +4,7 @@
 
 ### Added
 
+- Vhrd Default template: a Legend sheet with one box per note kind, read by better_erc, and an example of each (LIB-4 project-template).
 - `NMOS_Logic40V_SOT-323`: generic N-MOSFET; `Requirements` (parseable) and `Requirements_Why` fields, five `Mpn` alternates meeting them (LIB-41 requirements-field).
 - Templates leave KiCad's ERC tests that better_erc covers off and turn on better_erc's own codes.
 - `kilib lint --rule datasheet-link`: an `mx3:` Datasheet referencing exactly the symbol's `Mpn` fields, with its fix (LIB-40 datasheet-link-lint).
