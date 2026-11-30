@@ -1,0 +1,7 @@
+# better_erc settings of this project (better_erc docs/project-file.md). berc reads berc.toml when no
+# <project>.berc.toml is beside the .kicad_pro.
+
+[drawing]
+# The font text is measured in: IBM Plex Sans, the default font of the VHRD KiCad setup, so a PC without that
+# setting measures the same.
+font = "IBM Plex Sans"

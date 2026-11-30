@@ -17,6 +17,7 @@
 
 ### Changed
 
+- Vhrd Default template: ERC warns on 4-way junctions, small hop-overs, `berc.toml` measuring text in IBM Plex Sans (LIB-4 project-template).
 - Vhrd Default template: sheet titles name the sheet, status `Draft`, mechanical headings bold, ground from `VHRD_power` (LIB-4 project-template).
 - `just install` installs kilib through binkeep (`deploy/binkeep.toml`): `tpm install` refuses once `binkeep adopt` took the stack.
 - Floorplan.F/B/FB presets show the side's Rooms; Silk.F/B show the side's Fab (LIB-33 layer-presets).
