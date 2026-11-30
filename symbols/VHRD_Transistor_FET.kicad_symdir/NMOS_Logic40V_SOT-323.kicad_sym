@@ -125,7 +125,7 @@
 				)
 			)
 		)
-		(property "Requirements" "VDS >= 40 V, VGS max +-20 V, VGS(th) max <= 1.6 V, RDS(on) <= 6 Ohm at VGS 4.5 V, ID >= 200 mA; sinks <= 10 mA from VGS 3.0 V gate drive; SOT-323 pinout 1=G 2=S 3=D"
+		(property "Requirements" "Vds >= 40 V, Vgs max +-20 V, Vgs(th, max) <= 1.6 V, Rds(on) <= 6 Ohm at Vgs 4.5 V, Id >= 200 mA; sinks <= 10 mA from Vgs 3.0 V gate drive; SOT-323 pinout 1=G 2=S 3=D"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

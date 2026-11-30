@@ -25,8 +25,13 @@ meet in its `Requirements` field, and its `Mpn` fields list parts that meet it. 
 new alternate goes in once its datasheet shows it meets the field.
 
 Any symbol, and any placed part in a schematic, may carry a `Requirements` field. On a placed part it names what
-that circuit needs beyond the symbol's own field (`RDSon <= 20 Ohm at VGS 3.0 V: in series with the 1K Ra`), so a
+that circuit needs beyond the symbol's own field (`Rds(on) <= 20 Ohm at Vgs 3.0 V: in series with the 1K Ra`), so a
 later part change is checked against it. The field is plain text: no tool reads it yet.
+
+Write each requirement as a quantity, a comparison and a value with its unit, so a tool can parse them later. The
+quantity keeps a datasheet's usual case, capital first letter only (`Vds`, `Rds(on)`, `Id`), and any qualifier goes
+in parentheses after it (`Vgs(th, max) <= 1.6 V`). Conditions follow with `at` (`Rds(on) <= 6 Ohm at Vgs 4.5 V`).
+Commas separate requirements, a semicolon starts a group of a different kind (load, pinout).
 
 ## Configuration
 
