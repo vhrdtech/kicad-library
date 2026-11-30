@@ -59,7 +59,7 @@
 				)
 			)
 		)
-		(property "Description" "N-MOSFET 50 V 200 mA, VGSth 0.5-1.5 V, RDSon 3.5 Ohm max at 10 V, SOT-323 (SC-70); multi-source: Diodes BSS138W, Nexperia BSS138BKW (60 V)"
+		(property "Description" "N-MOSFET 50 V 200 mA, VGSth 0.5-1.5 V (BSS138BKW 0.48-1.6 V), RDSon 3.5 Ohm max at 10 V, SOT-323 (SC-70); multi-source: Diodes BSS138W, Nexperia BSS138BKW (60 V)"
 			(at 21.336 -4.572 0)
 			(show_name no)
 			(do_not_autoplace no)
