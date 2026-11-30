@@ -5,11 +5,12 @@
 	(uuid "40f6bb79-f555-4b81-9ba4-c7b6659be11e")
 	(paper "A3")
 	(title_block
-		(title "Product")
+		(title "Index")
 		(date "27 Jul 2026")
 		(rev "A")
 		(company "vhrd.tech")
 		(comment 1 "Roman E. Isaikin")
+		(comment 4 "Draft")
 	)
 	(lib_symbols)
 	(sheet
