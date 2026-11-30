@@ -16,6 +16,18 @@ footprints and symbols that a board uses are copied into the `VHRD_*` library of
 changed since. No symbol of the library names a stock footprint or library: KiCad's stock libraries
 need not be installed (`kilib check --only VHRD_`).
 
+## Alternates and Requirements
+
+A part symbol lists its orderable part numbers in `Mpn1`, `Mpn2` and so on. On a symbol named after one part
+(`BSS138W`) the alternates are drop-ins: the same pinout, package and operating ranges. A generic symbol, named
+after its role and the ratings that matter (`VHRD_Transistor_FET:NMOS_Logic40V_SOT-323`), states what a part must
+meet in its `Requirements` field, and its `Mpn` fields list parts that meet it. Their other ratings may differ. A
+new alternate goes in once its datasheet shows it meets the field.
+
+Any symbol, and any placed part in a schematic, may carry a `Requirements` field. On a placed part it names what
+that circuit needs beyond the symbol's own field (`RDSon <= 20 Ohm at VGS 3.0 V: in series with the 1K Ra`), so a
+later part change is checked against it. The field is plain text: no tool reads it yet.
+
 ## Configuration
 
 The library has two parts, each found through a KiCad path variable:

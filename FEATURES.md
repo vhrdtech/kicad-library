@@ -194,3 +194,6 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea · 🐛 bug
   `Mpn` fields (a reference to a field it lacks, an `Mpn` field it misses) and the fix writes `mx3:` and a `${MpnN}`
   for each, in field order; vendor URLs and empty ones are left alone. better_erc's `LIB-30` checks the same on
   boards and `berc fix datasheet-links` fixes them · `tools/kilib/crates/kilib/src/lint/datasheet_link.rs`
+- ✅ LIB-41 requirements-field: a generic symbol states in its `Requirements` field what a part must meet, and its
+  `Mpn` alternates are parts that meet it; a placed part may add its own `Requirements`. Plain text, no tool reads
+  it yet (README "Alternates and Requirements") · `VHRD_Transistor_FET:NMOS_Logic40V_SOT-323`
