@@ -197,4 +197,5 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea · 🐛 bug
   boards and `berc fix datasheet-links` fixes them · `tools/kilib/crates/kilib/src/lint/datasheet_link.rs`
 - ✅ LIB-41 requirements-field: a generic symbol states in its `Requirements` field what a part must meet, and its
   `Mpn` alternates are parts that meet it; `Requirements_Why` gives the reasons, and a placed part may append its own. No tool reads
-  it yet (README "Alternates and Requirements") · `VHRD_Transistor_FET:NMOS_Logic40V_SOT-323`
+  it yet (README "Alternates and Requirements") · `VHRD_Transistor_FET:NMOS_Logic40V_SOT-323`,
+  `VHRD_Diode:TVS_Avalanche20V_SOD-123F`
