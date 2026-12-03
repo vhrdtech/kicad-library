@@ -134,10 +134,10 @@ fn soic_like_gets_1mm_turned_on_the_centre_with_silk_texts_gone() {
 
 #[test]
 fn pads_do_not_push_the_text_off_the_centre() {
-    // 1206: the body lies within the pads; the text sits on its centre over them, level, 0.75 mm.
+    // 1206: the body lies within the pads; the text sits on its centre over them, level, 0.7 mm.
     let pads = [(-1.475, 0.0, 1.05, 1.75), (1.475, 0.0, 1.05, 1.75)];
     let (p, new) = changed(&footprint(3.2, 1.6, &pads, "F.SilkS", &["F.Fab"]));
-    assert_eq!((p.angle, p.size, p.clean), (0.0, 0.75, true), "{p:?}");
+    assert_eq!((p.angle, p.size, p.clean), (0.0, 0.7, true), "{p:?}");
     centred(&new, &p);
     settled(&new, &p);
 }
@@ -167,7 +167,7 @@ fn a_mark_shrinks_or_turns_the_text_before_it_moves() {
     // A band line near the left end of a 6 x 3 body leaves the centre free at a smaller size.
     let mark = line((-2.0, -1.5), (-2.0, 1.5));
     let (p, new) = changed(&with_drawing(6.0, 3.0, &[], "F.Fab", &[], &mark));
-    assert_eq!((p.angle, p.size, p.clean), (0.0, 0.95, true), "{p:?}");
+    assert_eq!((p.angle, p.size, p.clean), (0.0, 0.9, true), "{p:?}");
     centred(&with_drawing(6.0, 3.0, &[], "F.Fab", &[], &mark), &p);
     settled(&new, &p);
     // A tall body turns it.
@@ -200,14 +200,14 @@ fn circles_arcs_and_filled_polygons_count() {
 
 #[test]
 fn small_bodies_get_small_text_and_too_small_ones_stay_centred_not_clean() {
-    // 0402 (1 x 0.5): R1004 fits inside the outline at 0.22.
+    // 0402 (1 x 0.5): R1004 fits inside the outline at 0.21.
     let pads = [(-0.48, 0.0, 0.56, 0.62), (0.48, 0.0, 0.56, 0.62)];
     let r0402 = footprint(1.0, 0.5, &pads, "F.SilkS", &["F.Fab"]).replace("\"T\"", "\"R_0402\"");
     let (p, new) = changed(&r0402);
-    assert_eq!((p.angle, p.size, p.clean, p.tiny()), (0.0, 0.22, true, false), "{p:?}");
+    assert_eq!((p.angle, p.size, p.clean, p.tiny()), (0.0, 0.21, true, false), "{p:?}");
     centred(&new, &p);
     settled(&new, &p);
-    let font = "(font\n\t\t\t\t(face \"IBM Plex Mono\")\n\t\t\t\t(size 0.22 0.22)\n\t\t\t\t(thickness 0.033)";
+    let font = "(font\n\t\t\t\t(face \"IBM Plex Mono\")\n\t\t\t\t(size 0.21 0.21)\n\t\t\t\t(thickness 0.032)";
     assert!(new.contains(font), "{new}");
     // A narrower 0.85 x 0.425 body: it fits only at 0.18, below the usual floor.
     let narrow = footprint(0.85, 0.425, &pads, "F.SilkS", &["F.Fab"]).replace("\"T\"", "\"R_0402\"");

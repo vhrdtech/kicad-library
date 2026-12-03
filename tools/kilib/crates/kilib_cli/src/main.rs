@@ -290,8 +290,9 @@ Examples:
     /// Ref.Tie or Ref.Mech for test points, net ties and mechanical footprints), visible and unlocked; ${REFERENCE}
     /// texts on the silkscreen, the fab layer and the designator's layer go, so F.Fab and B.Fab keep the drawing
     /// alone. Designator and Value are drawn in IBM Plex Mono, KiCad's outline font (the face installed on the PC,
-    /// never embedded in a board); a property in another face is rewritten. The text's ink, measured with the face's
-    /// own glyph outlines as KiCad lays them out, is centred on the fab outline (else the courtyard). Pads do not matter (KiCad draws the selected layers on top); the drawing on the
+    /// never embedded in a board); a property in another face is rewritten. The text's cell box (one advance per
+    /// character, the face's cap height to its descender, as KiCad lays it out), so texts of one length fit alike, is
+    /// centred on the fab outline (else the courtyard). Pads do not matter (KiCad draws the selected layers on top); the drawing on the
     /// fab layer of the same side does: 0.02 mm stays free between the strokes. A library footprint is sized for the
     /// longest designator of its kind (R1004, C1001, TP526, U1004). It gets the largest size from 1 mm down to
     /// 0.2 mm that fits on the centre, level or turned to read top to bottom; else it moves to the largest free spot inside the body

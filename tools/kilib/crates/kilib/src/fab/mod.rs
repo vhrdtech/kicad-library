@@ -2,7 +2,8 @@
 //! `Reference` property on Ref.Des (Ref.Des.B for a bottom-side footprint; Ref.Test, Ref.Tie or Ref.Mech for the
 //! other [`Class`]es), visible and unlocked, no `${REFERENCE}` text on the silkscreen, the fab layer or the
 //! designator's layer. A real part's Value goes to Value, shown and centred on the body the same way; the Value of a
-//! test point, net tie or mechanical footprint stays hidden on the fab layer. The designator's ink sits centred on
+//! test point, net tie or mechanical footprint stays hidden on the fab layer. The designator's box (its cell box in
+//! Mono, [`crate::outline::cell`], else its ink) sits centred on
 //! the body (the fab outline's, else the courtyard's): KiCad draws the selected layers on top of the pads, so text
 //! over the pads reads, while text outside the body runs into the neighbouring parts. It never touches the drawing
 //! on the fab layer of its side (the outline, polarity and pin-1 marks, diode symbols, inner lines), so the two
@@ -80,7 +81,8 @@ pub enum Font {
     /// KiCad's stroke font, no face ([`crate::stroke`]): layout notes and pin numbers.
     Stroke,
     /// IBM Plex Mono, KiCad's outline font ([`crate::outline`]): designators and a real part's Value. Every
-    /// character takes the same advance, so a text's size and spot depend on its length, hardly on its digits.
+    /// character takes the same advance and the text is fitted by its cell box ([`crate::outline::cell`]), so a
+    /// text's size and spot depend on its length alone.
     Mono,
 }
 
@@ -99,11 +101,12 @@ impl Font {
         }
     }
 
-    /// The ink box of `text` at `w` x `h`, the stroke `thickness` counted where the font draws strokes.
+    /// The box `text` at `w` x `h` is fitted by: its ink, the stroke `thickness` counted, in the stroke font; its
+    /// cell box in Mono.
     pub fn ink(self, text: &str, w: f64, h: f64, thickness: f64) -> Option<Ink> {
         match self {
             Font::Stroke => crate::stroke::ink(text, w, h, thickness),
-            Font::Mono => crate::outline::ink(text, w, h),
+            Font::Mono => crate::outline::cell(text, w, h),
         }
     }
 

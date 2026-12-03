@@ -123,10 +123,12 @@ same under `footprints/<name>.pretty` for footprints.
   JP; H, FID). The `Reference` property goes there, visible and unlocked (a mechanical one hidden, where it was);
   `${REFERENCE}` texts on the silkscreen, the fab layer and the designator's layer go. Designator and Value are drawn
   in IBM Plex Mono, a KiCad outline font: `(font (face "IBM Plex Mono") ...)`. The face must be installed on the PC
-  (Arch: `ttf-ibm-plex`); it is never embedded in a board. kilib measures the ink with the face's own glyph outlines
+  (Arch: `ttf-ibm-plex`); it is never embedded in a board. kilib measures the text with the face's own metrics
   (bundled with its SIL Open Font License, `tools/kilib/crates/kilib/fonts/`) as KiCad 10 lays them out, so a
-  footprint measures the same on every PC. A layout note and pin numbers keep KiCad's stroke font. The text's ink
-  sits centred on the body: the fab outline, else the courtyard. It may run
+  footprint measures the same on every PC. It fits the text's cell box, not its ink: one advance per character
+  across, the face's cap height above the baseline to its descender below, so texts of one length get the same size
+  and spot whatever their characters. A layout note and pin numbers keep KiCad's stroke font, fitted by their ink.
+  The text's box sits centred on the body: the fab outline, else the courtyard. It may run
   over the pads, since KiCad draws the selected layers on top of them, while text outside the body would run into
   the neighbouring parts. A library footprint is sized for the longest designator of its kind (`R1004`, `C1001`,
   `TP526`, `JP104`, `U1004`). 0.02 mm stays free between the text's strokes and every line of the fab drawing of the
