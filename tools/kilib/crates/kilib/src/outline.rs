@@ -9,9 +9,11 @@
 //! the height below the anchor. The glyphs are filled: the stroke thickness adds nothing. The tests pin the result
 //! against `kicad-cli pcb export svg` plots of test texts (KiCad 10.0.8).
 //!
-//! The fab layers fit a text by its [`cell`], not its [`ink`]: one advance per character across, the face's cap
-//! height above the baseline to its descender below, so texts of one length take the same box, the same size and
-//! the same spot whatever their characters.
+//! The fab layers fit a text by its [`cell`]: one advance per character across, the string's own ink from top to
+//! bottom, the round glyphs' overshoot of the cap height and the baseline left out. Texts of one length whose glyphs
+//! stand on the baseline and stop at the cap height (designators: capitals and digits) take one box, one size and
+//! one spot; a text with a descender (`µ`, `p`, `g`, a comma) gets its real depth, and capitals centre by their
+//! ink.
 
 use std::sync::OnceLock;
 
@@ -25,6 +27,8 @@ pub const FACE: &str = "IBM Plex Mono";
 pub const EM: f64 = 1.4;
 /// The baseline below the anchor of a text of height 1, centre-justified: 1 less half of KiCad's 1.17 line.
 pub const BASELINE: f64 = 0.415;
+/// How far, in font units, a round glyph (`0`, `3`, `S`) overshoots the cap height and the baseline.
+const OVERSHOOT_UNITS_MAX: i16 = 12;
 
 static FONT: &[u8] = include_bytes!("../fonts/IBMPlexMono-Regular.ttf");
 
@@ -46,20 +50,23 @@ pub fn advance(text: &str, w: f64) -> f64 {
     text.chars().map(|c| f64::from(f.glyph_hor_advance(glyph(f, c)).unwrap_or(0)) * scale).sum()
 }
 
-/// The cell box of one line of `text` at size `w` x `h`, laid out as [`ink`]: the sum of the advances across, from
-/// the face's cap height above the baseline to its descender below; None for text without ink (empty, or spaces
-/// only). Capitals and digits reach 0.012 em above the cap height, lowercase ascenders 0.05 em, brackets and slashes
-/// 0.062 em: the gaps kept round the box take most of it.
+/// The cell box of one line of `text` at size `w` x `h`, laid out as [`ink`]: the sum of the advances across, the
+/// glyphs' ink from top to bottom, where a top or bottom within [`OVERSHOOT_UNITS_MAX`] of the cap height or the
+/// baseline counts as on it; None for text without ink (empty, or spaces only). Round glyphs reach 0.012 em past
+/// the box: the gaps kept round it take that.
 pub fn cell(text: &str, w: f64, h: f64) -> Option<Ink> {
-    if text.chars().all(char::is_whitespace) {
-        return None;
-    }
     let f = face();
     let sy = EM * h / f64::from(f.units_per_em());
     let cap = f.capital_height().expect("the bundled IBM Plex Mono has a cap height");
+    let snap = |v: i16, line: i16| if (v - line).abs() <= OVERSHOOT_UNITS_MAX { line } else { v };
+    let (bottom, top) = text
+        .chars()
+        .filter_map(|c| f.glyph_bounding_box(glyph(f, c)))
+        .map(|b| (snap(b.y_min, 0), snap(b.y_max, cap)))
+        .reduce(|a, b| (a.0.min(b.0), a.1.max(b.1)))?;
     let half = advance(text, w) / 2.0;
     let baseline = BASELINE * h;
-    Some(Ink { x0: -half, x1: half, y0: baseline - f64::from(cap) * sy, y1: baseline - f64::from(f.descender()) * sy })
+    Some(Ink { x0: -half, x1: half, y0: baseline - f64::from(top) * sy, y1: baseline - f64::from(bottom) * sy })
 }
 
 /// The ink box of one line of `text` at size `w` x `h`, centred on its anchor both ways (KiCad's default
@@ -119,24 +126,29 @@ mod tests {
     }
 
     #[test]
-    fn texts_of_one_length_take_one_cell_that_holds_their_ink() {
+    fn capitals_and_digits_of_one_length_take_one_cell_and_descenders_their_depth() {
         let r101 = cell("R101", 0.3, 0.3).unwrap();
+        for t in ["R303", "C999", "R11", "TP52", "U1004"] {
+            let c = cell(t, 0.3, 0.3).unwrap();
+            assert_eq!((c.y0, c.y1), (r101.y0, r101.y1), "{t}");
+        }
         assert_eq!(cell("R303", 0.3, 0.3), Some(r101));
-        assert_eq!(cell("C999", 0.3, 0.3), Some(r101));
-        assert_eq!(cell("10µH", 1.0, 1.0), cell("TP52", 1.0, 1.0));
         assert!(cell(" ", 1.0, 1.0).is_none() && cell("", 1.0, 1.0).is_none());
-        // 698 units of cap height and 275 of descender, at KiCad's 1.4 em per unit of size, round the baseline.
+        // Capitals: the cap height (698 units, 1.4 em per unit of size) down to the baseline, no descender room.
         let c = cell("H", 1.0, 1.0).unwrap();
-        assert!(
-            (c.y0 - (BASELINE - 0.698 * EM)).abs() < 1e-9 && (c.y1 - (BASELINE + 0.275 * EM)).abs() < 1e-9,
-            "{c:?}"
-        );
-        // Every character stays inside, but for what reaches above the cap height.
-        let chars = ('A'..='Z').chain('0'..='9').map(|c| (c, 0.012)).chain(('a'..='z').map(|c| (c, 0.05)));
-        for (ch, over) in chars.chain(['µ', '.', ',', '-', '+', '%', '/', '('].map(|c| (c, 0.062))) {
+        assert!((c.y0 - (BASELINE - 0.698 * EM)).abs() < 1e-9, "{c:?}");
+        assert!((c.y1 - BASELINE).abs() < 1e-9, "{c:?}");
+        // A descender takes its real depth: µ 200 units, g 212.
+        let (mu, g) = (cell("10µH", 1.0, 1.0).unwrap(), cell("g", 1.0, 1.0).unwrap());
+        assert!((mu.y1 - (BASELINE + 0.2 * EM)).abs() < 1e-9 && mu.y0 == c.y0, "{mu:?}");
+        assert!((g.y1 - (BASELINE + 0.212 * EM)).abs() < 1e-9, "{g:?}");
+        // Every character's ink stays inside, but for the round glyphs' overshoot.
+        let chars = ('A'..='Z').chain('a'..='z').chain('0'..='9').chain(['µ', '.', ',', '-', '+', '%', '/', '(']);
+        for ch in chars {
             let (i, c) = (ink(&ch.to_string(), 1.0, 1.0).unwrap(), cell(&ch.to_string(), 1.0, 1.0).unwrap());
-            let over = over * EM + 1e-9;
-            assert!(i.x0 >= c.x0 && i.x1 <= c.x1 && i.y0 >= c.y0 - over && i.y1 <= c.y1, "{ch}: {i:?} in {c:?}");
+            let over = 0.012 * EM + 1e-9;
+            assert!(i.x0 >= c.x0 && i.x1 <= c.x1, "{ch}: {i:?} in {c:?}");
+            assert!(i.y0 >= c.y0 - over && i.y1 <= c.y1 + over, "{ch}: {i:?} in {c:?}");
         }
     }
 

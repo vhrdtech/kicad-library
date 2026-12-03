@@ -291,7 +291,7 @@ Examples:
     /// texts on the silkscreen, the fab layer and the designator's layer go, so F.Fab and B.Fab keep the drawing
     /// alone. Designator and Value are drawn in IBM Plex Mono, KiCad's outline font (the face installed on the PC,
     /// never embedded in a board); a property in another face is rewritten. The text's cell box (one advance per
-    /// character, the face's cap height to its descender, as KiCad lays it out), so texts of one length fit alike, is
+    /// character across, its own ink top to bottom, as KiCad lays it out), so designators of one length fit alike, is
     /// centred on the fab outline (else the courtyard). Pads do not matter (KiCad draws the selected layers on top); the drawing on the
     /// fab layer of the same side does: 0.02 mm stays free between the strokes. A library footprint is sized for the
     /// longest designator of its kind (R1004, C1001, TP526, U1004). It gets the largest size from 1 mm down to

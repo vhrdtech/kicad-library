@@ -81,8 +81,8 @@ pub enum Font {
     /// KiCad's stroke font, no face ([`crate::stroke`]): layout notes and pin numbers.
     Stroke,
     /// IBM Plex Mono, KiCad's outline font ([`crate::outline`]): designators and a real part's Value. Every
-    /// character takes the same advance and the text is fitted by its cell box ([`crate::outline::cell`]), so a
-    /// text's size and spot depend on its length alone.
+    /// character takes the same advance and the text is fitted by its cell box ([`crate::outline::cell`]): its
+    /// length across, its own ink top to bottom, so designators of one length take one size and spot.
     Mono,
 }
 
