@@ -6,11 +6,13 @@
 //! the body (the fab outline's, else the courtyard's): KiCad draws the selected layers on top of the pads, so text
 //! over the pads reads, while text outside the body runs into the neighbouring parts. It never touches the drawing
 //! on the fab layer of its side (the outline, polarity and pin-1 marks, diode symbols, inner lines), so the two
-//! read together: [`GAP`] stays free between the strokes, the text measured with KiCad's stroke font
-//! ([`crate::stroke`]). Ref.Des and Value are both centred, so they are shown one at a time. A library footprint is sized for the longest
-//! realistic designator of its kind ([`library_refs`]: `R1004`, `C1001`, `TP526`, `U1004`); on a board
-//! ([`plan_board`]) each footprint's own designator is fitted, so a short one gets larger text, and a real part whose
-//! body holds it only small takes the room round it (module `room`). To fit, it gets
+//! read together: [`GAP`] stays free between the strokes. The designator and a shown Value are drawn in IBM Plex
+//! Mono, KiCad's outline font ([`Font::Mono`], measured by [`crate::outline`]); a layout note and pin numbers keep
+//! KiCad's stroke font ([`crate::stroke`]). Ref.Des and Value are both centred, so they are shown one at a time. A
+//! library footprint is sized for the longest realistic designator of its kind ([`library_refs`]: `R1004`, `C1001`,
+//! `TP526`, `U1004`); on a board ([`plan_board`]) each footprint's own designator and Value are fitted, so a short
+//! one gets larger text, up to [`BOARD_REF_SIZE_MAX`] and [`BOARD_VALUE_SIZE_MAX`], and a real part whose body
+//! holds either only small takes the room round it (module `room`). To fit, it gets
 //! smaller (from [`MAX_SIZE`] down to [`MIN_SIZE`]) or turns to read top to bottom; where neither fits at the centre it moves to the
 //! largest free spot inside the body nearest the centre. Only where nothing fits at [`MIN_SIZE`] (0201, 01005) does
 //! it go down to [`TINY_SIZE`], reported as tiny. Where nothing fits at all it stays on the centre at [`MIN_SIZE`]
@@ -32,7 +34,6 @@ use crate::migrate::{Edit, apply_edits};
 use crate::reading::reading;
 use crate::sexpr::{self, Node};
 pub use crate::stroke::Ink;
-use crate::stroke::ink_of_all;
 
 mod room;
 
@@ -54,6 +55,11 @@ pub const SIZE_STEP: f64 = 0.05;
 /// Below this size the steps are [`FINE_STEP`].
 pub const FINE_BELOW: f64 = 0.3;
 pub const FINE_STEP: f64 = 0.01;
+/// The largest designator on a board ([`plan_board`]): larger, a short one (`R1`) outweighs its neighbours.
+pub const BOARD_REF_SIZE_MAX: f64 = 0.6;
+/// The largest Value on a board ([`plan_board`]): most values take 0.2 to 0.35 mm, and a short one (`0`, `5m`)
+/// would otherwise grow far past them.
+pub const BOARD_VALUE_SIZE_MAX: f64 = 0.4;
 /// The stroke of every line on the fab layers.
 pub const FAB_STROKE: f64 = 0.05;
 /// Room kept between the designator's ink and the other drawing on its layer, beyond the strokes.
@@ -67,6 +73,51 @@ const MAX_STEPS: f64 = 200.0;
 /// Segments an arc is drawn with.
 const ARC_SEGMENTS: usize = 24;
 const EPS: f64 = 1e-6;
+
+/// The font a text on the fab layers is drawn in.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Font {
+    /// KiCad's stroke font, no face ([`crate::stroke`]): layout notes and pin numbers.
+    Stroke,
+    /// IBM Plex Mono, KiCad's outline font ([`crate::outline`]): designators and a real part's Value. Every
+    /// character takes the same advance, so a text's size and spot depend on its length, hardly on its digits.
+    Mono,
+}
+
+impl Font {
+    /// The font of a text whose `(font (face ...))` is `face`; a face other than [`crate::outline::FACE`] is
+    /// measured as the stroke font.
+    pub fn of(face: Option<&str>) -> Font {
+        if face == Some(crate::outline::FACE) { Font::Mono } else { Font::Stroke }
+    }
+
+    /// The `(face ...)` the font is written with; None for the stroke font.
+    pub fn face(self) -> Option<&'static str> {
+        match self {
+            Font::Stroke => None,
+            Font::Mono => Some(crate::outline::FACE),
+        }
+    }
+
+    /// The ink box of `text` at `w` x `h`, the stroke `thickness` counted where the font draws strokes.
+    pub fn ink(self, text: &str, w: f64, h: f64, thickness: f64) -> Option<Ink> {
+        match self {
+            Font::Stroke => crate::stroke::ink(text, w, h, thickness),
+            Font::Mono => crate::outline::ink(text, w, h),
+        }
+    }
+
+    /// The box that holds the ink of every one of `texts` at the same anchor.
+    pub fn ink_of_all<'a>(
+        self,
+        texts: impl IntoIterator<Item = &'a str>,
+        w: f64,
+        h: f64,
+        thickness: f64,
+    ) -> Option<Ink> {
+        texts.into_iter().filter_map(|t| self.ink(t, w, h, thickness)).reduce(|a, b| a.union(&b))
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Rect {
@@ -260,6 +311,11 @@ pub struct Shape {
     /// edge; `None` where the footprint draws no courtyard (or [`body_from`](Shape::body_from) is already
     /// [`BodyFrom::Courtyard`], leaving no room between the body and it), and a note falls back to the centre.
     pub courtyard: Option<Rect>,
+    /// The font the text is drawn in: [`Font::Mono`] for a designator or Value, [`Font::Stroke`] for a layout note.
+    pub font: Font,
+    /// The largest size the text takes: [`MAX_SIZE`] in the library, [`BOARD_REF_SIZE_MAX`] or
+    /// [`BOARD_VALUE_SIZE_MAX`] on a board.
+    pub size_max: f64,
 }
 
 impl Shape {
@@ -276,7 +332,8 @@ impl Shape {
 
     /// The designator's ink box from its anchor at `size`, placed at `angle` (level, or vertical: [`Shape::vertical`], in the footprint's frame).
     pub fn ink(&self, angle: f64, size: f64) -> Ink {
-        let i = ink_of_all(self.texts.iter().map(String::as_str), size, size, thickness(size)).unwrap_or(Ink {
+        let texts = self.texts.iter().map(String::as_str);
+        let i = self.font.ink_of_all(texts, size, size, thickness(size)).unwrap_or(Ink {
             x0: 0.0,
             x1: 0.0,
             y0: 0.0,
@@ -321,9 +378,9 @@ fn steps(from: f64, to: f64, step: f64) -> impl Iterator<Item = f64> {
     (0..=n).map(move |i| ((from - i as f64 * step) * 100.0).round() / 100.0)
 }
 
-/// [`MAX_SIZE`] down to [`MIN_SIZE`]: in [`SIZE_STEP`]s to [`FINE_BELOW`], then in [`FINE_STEP`]s.
-fn sizes() -> Vec<f64> {
-    let mut v: Vec<f64> = steps(MAX_SIZE, FINE_BELOW, SIZE_STEP).collect();
+/// `max` down to [`MIN_SIZE`]: in [`SIZE_STEP`]s to [`FINE_BELOW`], then in [`FINE_STEP`]s.
+fn sizes(max: f64) -> Vec<f64> {
+    let mut v: Vec<f64> = steps(max, FINE_BELOW, SIZE_STEP).collect();
     v.extend(steps(FINE_BELOW - FINE_STEP, MIN_SIZE, FINE_STEP));
     v
 }
@@ -417,10 +474,10 @@ fn place_where(shape: &Shape, sizes: &[f64], step: f64, ok: impl Fn(&Rect) -> bo
     None
 }
 
-/// The largest size from [`MAX_SIZE`] to [`MIN_SIZE`] that fits ([`place`]); else the same down to `floor`; else on
-/// the centre at [`MIN_SIZE`], turned along the body, not clean.
+/// The largest size from [`Shape::size_max`] to [`MIN_SIZE`] that fits ([`place`]); else the same down to `floor`;
+/// else on the centre at [`MIN_SIZE`], turned along the body, not clean.
 fn layout_with_floor(shape: &Shape, floor: f64) -> Placement {
-    if let Some(p) = place(shape, &sizes()).or_else(|| place(shape, &tiny_sizes(floor))) {
+    if let Some(p) = place(shape, &sizes(shape.size_max)).or_else(|| place(shape, &tiny_sizes(floor))) {
         return p;
     }
     // A reference layer's drawing too small for any text: the designator goes outside it, nearest.
@@ -532,8 +589,11 @@ pub fn layout_note(
             s.body = band;
             s.region = band;
             s.texts = values.to_vec();
+            s.font = Font::Stroke;
             s.graphics.extend(extra.iter().cloned());
-            let Some(p) = place(&s, &sizes()).or_else(|| place(&s, &tiny_sizes(NOTE_TINY_SIZE))) else { continue };
+            let Some(p) = place(&s, &sizes(s.size_max)).or_else(|| place(&s, &tiny_sizes(NOTE_TINY_SIZE))) else {
+                continue;
+            };
             let found = (p, s.text_rect(p.x, p.y, p.angle, p.size), edge);
             if keep && edge == prefer {
                 best = Some(found);
@@ -549,6 +609,7 @@ pub fn layout_note(
     }
     let mut s = shape.clone();
     s.texts = values.to_vec();
+    s.font = Font::Stroke;
     let p = layout_with_floor(&s, NOTE_TINY_SIZE);
     let ink = s.text_rect(p.x, p.y, p.angle, p.size);
     (p, ink, None)
@@ -623,6 +684,8 @@ pub struct Reference {
     pub width: f64,
     pub height: f64,
     pub thickness: Option<f64>,
+    /// The `(face ...)` of its font; None for KiCad's stroke font.
+    pub face: Option<String>,
     pub justify: Vec<String>,
     pub uuid: Option<String>,
     pub span: Range<usize>,
@@ -796,14 +859,14 @@ fn prims_box(prims: &[Prim]) -> Option<Rect> {
     Rect::of_points(prims.iter().flat_map(Prim::points))
 }
 
-/// The box a visible user text on the fab layer takes, measured in KiCad's stroke font (centred, as most are).
+/// The box a visible user text on the fab layer takes, measured in its own font (centred, as most are).
 fn text_area(t: &Node) -> Option<Prim> {
     let text = t.arg(1)?;
     let at = t.child("at")?;
     let (x, y) = xy(at)?;
     let a = num(at.items().get(3)).unwrap_or(0.0).to_radians();
     let (w, h, th) = font_size(t.child("effects"));
-    let i = crate::stroke::ink(text, w, h, th.unwrap_or(0.15 * h))?;
+    let i = Font::of(face_of(t.child("effects")).as_deref()).ink(text, w, h, th.unwrap_or(0.15 * h))?;
     let (sin, cos) = a.sin_cos();
     let turn = |(u, v): (f64, f64)| (x + u * cos + v * sin, y - u * sin + v * cos);
     let pts = [(i.x0, i.y0), (i.x1, i.y0), (i.x1, i.y1), (i.x0, i.y1)];
@@ -842,6 +905,11 @@ fn font_size(effects: Option<&Node>) -> (f64, f64, Option<f64>) {
     (w, h, t)
 }
 
+/// The `(font (face ...))` of a text's effects.
+fn face_of(effects: Option<&Node>) -> Option<String> {
+    effects.and_then(|e| e.child("font")).and_then(|f| f.child("face")).and_then(|f| f.arg(0)).map(String::from)
+}
+
 fn yes(n: &Node, name: &str) -> bool {
     n.child(name).is_some_and(|c| c.arg(0).is_none_or(|v| v == "yes"))
 }
@@ -874,6 +942,7 @@ pub fn read_property(n: &Node) -> Reference {
         width,
         height,
         thickness,
+        face: face_of(effects),
         justify,
         uuid: n.value("uuid").map(String::from),
         span: n.span(),
@@ -984,6 +1053,8 @@ pub fn read_node(fp: &Node, id: &str, board: bool) -> Footprint {
         texts: texts.clone(),
         drawn: [0.0, crate::reading::vertical(back)],
         courtyard: crty.map(|(_, inner)| inner).filter(|_| body_from != BodyFrom::Courtyard),
+        font: Font::Mono,
+        size_max: MAX_SIZE,
     });
     let values = library_values(class, name).iter().map(|t| t.to_string()).collect();
     Footprint { back, class, reference, value, values, ref_texts, fab_widths, shape }
@@ -1024,6 +1095,7 @@ pub fn check(fp: &Footprint) -> Vec<String> {
         }
     }
     justified("Reference", r, fp.back, &mut out);
+    faced("Reference", r, Font::Mono, &mut out);
     if !fp.fab_widths.is_empty() {
         out.push(format!("{} fab lines not {FAB_STROKE} mm", fp.fab_widths.len()));
     }
@@ -1048,6 +1120,9 @@ pub fn check(fp: &Footprint) -> Vec<String> {
                 out.push("Value locked".into());
             }
             justified("Value", v, fp.back, &mut out);
+            if fp.value_shown() {
+                faced("Value", v, Font::Mono, &mut out);
+            }
             if let Some(vp) = fp.value_placement() {
                 misplaced("Value", v, &vp, &mut out);
             }
@@ -1061,6 +1136,16 @@ pub(crate) fn justified(name: &str, r: &Reference, back: bool, out: &mut Vec<Str
     let mirror = r.justify.iter().any(|j| j == "mirror");
     if r.justify.iter().any(|j| j != "mirror") || mirror != back {
         out.push(format!("{name} justified ({})", r.justify.join(" ")));
+    }
+}
+
+/// A property not drawn in `font`.
+pub(crate) fn faced(name: &str, r: &Reference, font: Font, out: &mut Vec<String>) {
+    if r.face.as_deref() != font.face() {
+        match font.face() {
+            Some(face) => out.push(format!("{name} not in {face}")),
+            None => out.push(format!("{name} in {}, not the stroke font", r.face.as_deref().unwrap_or(""))),
+        }
     }
 }
 
@@ -1086,43 +1171,49 @@ pub fn fmt(v: f64) -> String {
     if s == "-0" { "0".into() } else { s.into() }
 }
 
-/// The property `name` (`Reference`, `Value`, a field) with `value` and `uuid` at `p`, visible unless `hide`,
-/// unlocked, mirrored on the back, indented at `indent`.
-#[allow(clippy::too_many_arguments)]
-pub fn property_text(
-    name: &str,
-    value: &str,
-    uuid: Option<&str>,
-    layer: &str,
-    back: bool,
-    hide: bool,
-    p: &Placement,
-    indent: &str,
-) -> String {
-    let i1 = format!("{indent}\t");
-    // KiCad writes a property's angle even when it is 0.
-    let at = format!("(at {} {} {})", fmt(p.x), fmt(p.y), fmt(p.angle));
-    let mut s = format!(
-        "(property \"{name}\" {}\n{i1}{at}\n{i1}(unlocked yes)\n{i1}(layer {})\n",
-        sexpr::quote(value),
-        sexpr::quote(layer)
-    );
-    if hide {
-        s += &format!("{i1}(hide yes)\n");
+/// A property (`Reference`, `Value`, a field) as [`PropertyText::write`] writes it: unlocked, mirrored on the
+/// back.
+#[derive(Debug, Clone, Copy)]
+pub struct PropertyText<'a> {
+    pub name: &'a str,
+    pub value: &'a str,
+    pub uuid: Option<&'a str>,
+    pub layer: &'a str,
+    pub back: bool,
+    pub hidden: bool,
+    pub font: Font,
+}
+
+impl PropertyText<'_> {
+    /// The property at `p`, indented at `indent`.
+    pub fn write(&self, p: &Placement, indent: &str) -> String {
+        let i1 = format!("{indent}\t");
+        // KiCad writes a property's angle even when it is 0.
+        let at = format!("(at {} {} {})", fmt(p.x), fmt(p.y), fmt(p.angle));
+        let mut s = format!(
+            "(property \"{}\" {}\n{i1}{at}\n{i1}(unlocked yes)\n{i1}(layer {})\n",
+            self.name,
+            sexpr::quote(self.value),
+            sexpr::quote(self.layer)
+        );
+        if self.hidden {
+            s += &format!("{i1}(hide yes)\n");
+        }
+        if let Some(u) = self.uuid {
+            s += &format!("{i1}(uuid {})\n", sexpr::quote(u));
+        }
+        s += &format!("{i1}(effects\n{i1}\t(font\n");
+        if let Some(face) = self.font.face() {
+            s += &format!("{i1}\t\t(face {})\n", sexpr::quote(face));
+        }
+        let size = fmt(p.size);
+        s += &format!("{i1}\t\t(size {size} {size})\n{i1}\t\t(thickness {})\n{i1}\t)\n", fmt(thickness(p.size)));
+        if self.back {
+            s += &format!("{i1}\t(justify mirror)\n");
+        }
+        s += &format!("{i1})\n{indent})");
+        s
     }
-    if let Some(u) = uuid {
-        s += &format!("{i1}(uuid {})\n", sexpr::quote(u));
-    }
-    let size = fmt(p.size);
-    s += &format!(
-        "{i1}(effects\n{i1}\t(font\n{i1}\t\t(size {size} {size})\n{i1}\t\t(thickness {})\n{i1}\t)\n",
-        fmt(thickness(p.size))
-    );
-    if back {
-        s += &format!("{i1}\t(justify mirror)\n");
-    }
-    s += &format!("{i1})\n{indent})");
-    s
 }
 
 /// The edit that hides the `Value` property `value` of `text` (`(hide yes)` after its layer, where KiCad writes
@@ -1226,19 +1317,16 @@ pub fn fix_as(text: &str, id: &str) -> Outcome {
         let indent = &text[start..span.start];
         if indent.trim().is_empty() { indent } else { "\t" }
     };
-    let mut edits = vec![Edit {
-        range: r.span.clone(),
-        text: property_text(
-            "Reference",
-            &r.value,
-            r.uuid.as_deref(),
-            layer,
-            fp.back,
-            !fp.class.shown(),
-            &placement,
-            indent_of(&r.span),
-        ),
-    }];
+    let reference = PropertyText {
+        name: "Reference",
+        value: &r.value,
+        uuid: r.uuid.as_deref(),
+        layer,
+        back: fp.back,
+        hidden: !fp.class.shown(),
+        font: Font::Mono,
+    };
+    let mut edits = vec![Edit { range: r.span.clone(), text: reference.write(&placement, indent_of(&r.span)) }];
     // A real part's Value centred on its own layer; any other's hidden on the fab layer, where it was.
     let value = fp.value.as_ref().map(|v| {
         let vp = if let Some(shape) = fp.shape.as_ref().filter(|_| fp.value_shown()) {
@@ -1246,20 +1334,18 @@ pub fn fix_as(text: &str, id: &str) -> Outcome {
         } else {
             Placement { x: v.x, y: v.y, angle: v.angle, size: v.height, clean: true }
         };
-        let hide = !fp.value_shown();
-        edits.push(Edit {
-            range: v.span.clone(),
-            text: property_text(
-                "Value",
-                &v.value,
-                v.uuid.as_deref(),
-                fp.value_layer(),
-                fp.back,
-                hide,
-                &vp,
-                indent_of(&v.span),
-            ),
-        });
+        // A hidden Value keeps the stroke font: nothing measures it.
+        let font = if fp.value_shown() { Font::Mono } else { Font::Stroke };
+        let value = PropertyText {
+            name: "Value",
+            value: &v.value,
+            uuid: v.uuid.as_deref(),
+            layer: fp.value_layer(),
+            back: fp.back,
+            hidden: !fp.value_shown(),
+            font,
+        };
+        edits.push(Edit { range: v.span.clone(), text: value.write(&vp, indent_of(&v.span)) });
         vp
     });
     for t in &fp.ref_texts {
@@ -1270,7 +1356,7 @@ pub fn fix_as(text: &str, id: &str) -> Outcome {
     for w in &fp.fab_widths {
         edits.push(Edit { range: w.clone(), text: format!("(width {})", fmt(FAB_STROKE)) });
     }
-    edits.sort_by_key(|e| e.range.start);
+    edits.sort_by_key(|e| (e.range.start, e.range.end));
     let before = Before { x: r.x, y: r.y, angle: r.angle, size: r.height };
     let body_from = fp.shape.as_ref().map(|s| s.body_from);
     Outcome::Change { why, before, placement, value, body_from, new: apply_edits(text, &edits) }
@@ -1406,10 +1492,11 @@ pub fn plan_board(text: &str) -> Result<BoardPlan, String> {
     }
     let footprints: Vec<(&Node, Footprint)> =
         pcb.children("footprint").map(|node| (node, read_node(node, node.arg(0).unwrap_or(""), true))).collect();
-    let designators = roomier_designators(&pcb, &footprints);
+    let designators = roomier_texts(&pcb, &footprints, Shown::Designator);
+    let values = roomier_texts(&pcb, &footprints, Shown::Value);
     let mut items = Vec::new();
     let mut edits = Vec::new();
-    for ((node, fp), designator) in footprints.iter().zip(&designators) {
+    for (((node, fp), designator), value) in footprints.iter().zip(&designators).zip(&values) {
         let (node, fp) = (*node, fp);
         let id = node.arg(0).unwrap_or("").to_string();
         let reference = fp.reference.as_ref().map(|r| r.value.clone()).unwrap_or_default();
@@ -1420,8 +1507,8 @@ pub fn plan_board(text: &str) -> Result<BoardPlan, String> {
             }
             Err(why) => BoardOutcome::Skipped(why),
         };
-        let outcome = run(board_edits(text, node, fp, designator));
-        let value = run(board_value_edits(text, node, fp));
+        let outcome = run(board_edits(text, node, fp, Shown::Designator, designator));
+        let value = run(board_edits(text, node, fp, Shown::Value, value));
         // The notes hug the courtyard's longer pair of edges, Critical then Important, each clear of the
         // designator's own ink and of the other once it is placed, so the two never overlap.
         let edges = fp.shape.as_ref().and_then(|s| s.courtyard).map(note_edges).unwrap_or([Edge::Top, Edge::Bottom]);
@@ -1457,19 +1544,42 @@ pub fn plan_board(text: &str) -> Result<BoardPlan, String> {
         edits.extend(e);
         items.push(BoardItem { reference, id, outcome, value, notes, pins });
     }
-    edits.sort_by_key(|e| e.range.start);
+    edits.sort_by_key(|e| (e.range.start, e.range.end));
     Ok(BoardPlan { items, old: text.to_string(), new: apply_edits(text, &edits) })
 }
 
-/// Each footprint's designator ([`board_designator`]), a real part's moved off its body where there is more room
-/// round it ([`room::Surroundings::roomier`]), the parts whose body holds the smallest text first.
-fn roomier_designators(pcb: &Node, footprints: &[(&Node, Footprint)]) -> Vec<Result<(Shape, Placement, f64), String>> {
-    let mut designators: Vec<_> = footprints.iter().map(|(node, fp)| board_designator(node, fp)).collect();
+/// Which text of a footprint [`board_text`] fits on a board.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Shown {
+    /// The Reference, on its designator layer.
+    Designator,
+    /// A real part's Value, on Value.
+    Value,
+}
+
+impl Shown {
+    fn name(self) -> &'static str {
+        match self {
+            Shown::Designator => "Reference",
+            Shown::Value => "Value",
+        }
+    }
+}
+
+/// Each footprint's designator or Value ([`board_text`]), a real part's moved off its body where there is more room
+/// round it ([`room::Surroundings::roomier`]), the parts whose body holds the smallest text first. Designators and
+/// values each keep clear of their own kind only: they are shown one at a time.
+fn roomier_texts(
+    pcb: &Node,
+    footprints: &[(&Node, Footprint)],
+    which: Shown,
+) -> Vec<Result<(Shape, Placement, f64), String>> {
+    let mut texts: Vec<_> = footprints.iter().map(|(node, fp)| board_text(node, fp, which)).collect();
     let frames: Vec<room::Frame> = footprints.iter().map(|(node, _)| room::Frame::of(node)).collect();
     let shapes = footprints.iter().enumerate().filter_map(|(i, (_, fp))| Some((i, frames[i], fp.shape.as_ref()?)));
     let mut around = room::Surroundings::read(pcb, shapes);
     let size = |p: &Placement| if p.clean { p.size } else { 0.0 };
-    let mut order: Vec<(usize, f64, &str)> = designators
+    let mut order: Vec<(usize, f64, &str)> = texts
         .iter()
         .enumerate()
         .filter(|&(i, _)| footprints[i].1.class == Class::Part)
@@ -1477,44 +1587,27 @@ fn roomier_designators(pcb: &Node, footprints: &[(&Node, Footprint)]) -> Vec<Res
         .collect();
     order.sort_by(|a, b| a.1.total_cmp(&b.1).then_with(|| a.2.cmp(b.2)));
     for (i, _, _) in order {
-        if let Ok((shape, p, _)) = &mut designators[i] {
+        if let Ok((shape, p, _)) = &mut texts[i] {
             *p = around.roomier(i, frames[i], shape, *p);
         }
     }
-    designators
+    texts
 }
 
 fn board_edits(
     text: &str,
     node: &Node,
     fp: &Footprint,
-    designator: &Result<(Shape, Placement, f64), String>,
+    which: Shown,
+    fitted: &Result<(Shape, Placement, f64), String>,
 ) -> Result<(BoardOutcome, Vec<Edit>), String> {
-    let (_, p, phi) = designator.as_ref().map_err(Clone::clone)?;
-    let r = fp.reference.as_ref().expect("board_designator checked it");
-    fit_property(text, node, "Reference", r, *p, *phi, fp.back)
-}
-
-/// A real part's Value fitted to its own text: skipped for other classes, and where the Value is not on its layer
-/// shown (a footprint not updated from the library).
-fn board_value_edits(text: &str, node: &Node, fp: &Footprint) -> Result<(BoardOutcome, Vec<Edit>), String> {
-    if !fp.value_shown() {
-        return Err("not a real part: its Value stays hidden".into());
-    }
-    let v = fp.value.as_ref().ok_or("no Value property")?;
-    if v.layer != fp.value_layer() {
-        return Err(format!("Value on {}, not {} (update the footprint from the library)", v.layer, fp.value_layer()));
-    }
-    if v.hidden {
-        return Err("Value hidden".into());
-    }
-    if crate::stroke::ink(&v.value, 1.0, 1.0, 0.0).is_none() {
-        return Err("empty Value".into());
-    }
-    let (mut shape, phi) = board_shape(node, fp)?;
-    shape.texts = vec![v.value.clone()];
-    let p = layout(&shape);
-    fit_property(text, node, "Value", v, p, phi, fp.back)
+    let (_, p, phi) = fitted.as_ref().map_err(Clone::clone)?;
+    let r = match which {
+        Shown::Designator => fp.reference.as_ref(),
+        Shown::Value => fp.value.as_ref(),
+    };
+    let r = r.expect("board_text checked it");
+    fit_property(text, node, (which.name(), Font::Mono), r, *p, *phi, fp.back)
 }
 
 /// A layout note fitted to its own text like the Value, hugging `prefer`'s edge of the courtyard, clear of `avoid`
@@ -1536,7 +1629,7 @@ fn board_note_edits(
     let (shape, phi) = board_shape(node, fp)?;
     let (p, ink, edge) = layout_note(&shape, std::slice::from_ref(&r.value), prefer, keep, avoid);
     if r.layer == layer && !r.hidden {
-        let (outcome, edits) = fit_property(text, node, name, r, p, phi, fp.back)?;
+        let (outcome, edits) = fit_property(text, node, (name, Font::Stroke), r, p, phi, fp.back)?;
         return Ok((outcome, edits, ink, edge));
     }
     if fp.class != Class::Part {
@@ -1547,7 +1640,16 @@ fn board_note_edits(
     let indent = &text[start..r.span.start];
     let indent = if indent.trim().is_empty() { indent } else { "\t\t" };
     let at = Placement { angle, ..p };
-    let new = property_text(name, &r.value, r.uuid.as_deref(), layer, fp.back, false, &at, indent);
+    let note = PropertyText {
+        name,
+        value: &r.value,
+        uuid: r.uuid.as_deref(),
+        layer,
+        back: fp.back,
+        hidden: false,
+        font: Font::Stroke,
+    };
+    let new = note.write(&at, indent);
     let before = Before { x: r.x, y: r.y, angle: r.angle, size: r.height };
     Ok((
         BoardOutcome::Change { before, placement: p, angle },
@@ -1565,38 +1667,62 @@ fn board_shape(node: &Node, fp: &Footprint) -> Result<(Shape, f64), String> {
     Ok((shape, phi))
 }
 
-/// The shape fitted to the footprint's own designator on the board, where [`layout`] puts it, and the footprint's
-/// angle.
-fn board_designator(node: &Node, fp: &Footprint) -> Result<(Shape, Placement, f64), String> {
-    let r = fp.reference.as_ref().ok_or("no Reference property")?;
-    if r.layer != fp.ref_layer() {
-        return Err(format!(
-            "Reference on {}, not {} (update the footprint from the library)",
-            r.layer,
-            fp.ref_layer()
-        ));
-    }
-    if !fp.class.shown() {
-        return Err("mechanical: designator kept hidden".into());
-    }
+/// The shape fitted to the footprint's own designator or Value on the board, where [`layout`] puts it (at most
+/// [`BOARD_REF_SIZE_MAX`] or [`BOARD_VALUE_SIZE_MAX`]), and the footprint's angle. A Value is fitted only for a real
+/// part whose Value is on its layer, shown (else the footprint was not updated from the library).
+fn board_text(node: &Node, fp: &Footprint, which: Shown) -> Result<(Shape, Placement, f64), String> {
+    let r = match which {
+        Shown::Designator => {
+            let r = fp.reference.as_ref().ok_or("no Reference property")?;
+            if r.layer != fp.ref_layer() {
+                return Err(format!(
+                    "Reference on {}, not {} (update the footprint from the library)",
+                    r.layer,
+                    fp.ref_layer()
+                ));
+            }
+            if !fp.class.shown() {
+                return Err("mechanical: designator kept hidden".into());
+            }
+            r
+        }
+        Shown::Value => {
+            if !fp.value_shown() {
+                return Err("not a real part: its Value stays hidden".into());
+            }
+            let v = fp.value.as_ref().ok_or("no Value property")?;
+            if v.layer != fp.value_layer() {
+                return Err(format!(
+                    "Value on {}, not {} (update the footprint from the library)",
+                    v.layer,
+                    fp.value_layer()
+                ));
+            }
+            v
+        }
+    };
     if r.hidden {
-        return Err("Reference hidden".into());
+        return Err(format!("{} hidden", which.name()));
     }
-    if crate::stroke::ink(&r.value, 1.0, 1.0, 0.0).is_none() {
-        return Err("empty Reference".into());
+    if Font::Mono.ink(&r.value, 1.0, 1.0, 0.0).is_none() {
+        return Err(format!("empty {}", which.name()));
     }
     let (mut shape, phi) = board_shape(node, fp)?;
     shape.texts = vec![r.value.clone()];
+    shape.size_max = match which {
+        Shown::Designator => BOARD_REF_SIZE_MAX,
+        Shown::Value => BOARD_VALUE_SIZE_MAX,
+    };
     let p = layout(&shape);
     Ok((shape, p, phi))
 }
 
-/// The edits that put property `name` (as read, `r`) at `p` on a footprint turned by `phi`: its `at` (the angle
-/// written to read left to right or top to bottom), font size and thickness.
+/// The edits that put property `name` (as read, `r`) at `p` on a footprint turned by `phi`, drawn in `font`: its
+/// `at` (the angle written to read left to right or top to bottom), font face, size and thickness.
 fn fit_property(
     text: &str,
     node: &Node,
-    name: &str,
+    (name, want): (&str, Font),
     r: &Reference,
     p: Placement,
     phi: f64,
@@ -1610,7 +1736,8 @@ fn fit_property(
         && same_angle
         && (r.width - p.size).abs() < EPS
         && (r.height - p.size).abs() < EPS
-        && r.thickness.is_some_and(|t| (t - thickness(p.size)).abs() < EPS);
+        && r.thickness.is_some_and(|t| (t - thickness(p.size)).abs() < EPS)
+        && r.face.as_deref() == want.face();
     if fine {
         return Ok((BoardOutcome::Fine(p), Vec::new()));
     }
@@ -1631,6 +1758,22 @@ fn fit_property(
             let sep = if indent.trim().is_empty() { format!("\n{indent}") } else { " ".into() };
             edits.push(Edit { range: size.span().end..size.span().end, text: format!("{sep}{t}") });
         }
+    }
+    match (font.child("face"), want.face()) {
+        (Some(n), Some(face)) if n.arg(0) != Some(face) => {
+            edits.push(Edit { range: n.span(), text: format!("(face {})", sexpr::quote(face)) });
+        }
+        (Some(n), None) => edits.push(Edit { range: line_span(text, &n.span()), text: String::new() }),
+        (None, Some(face)) => {
+            // KiCad writes the face first in the font.
+            let start = text[..size.span().start].rfind('\n').map_or(0, |i| i + 1);
+            let indent = &text[start..size.span().start];
+            let sep = if indent.trim().is_empty() { format!("\n{indent}") } else { " ".into() };
+            let at = size.span().start;
+            let face = format!("(face {}){sep}", sexpr::quote(face));
+            edits.push(Edit { range: at..at, text: face });
+        }
+        _ => {}
     }
     Ok((BoardOutcome::Change { before, placement: p, angle }, edits))
 }

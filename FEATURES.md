@@ -198,3 +198,8 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea · 🐛 bug
 - ✅ LIB-41 requirements-field: a generic symbol states in its `Requirements` field what a part must meet, and its
   `Mpn` alternates are parts that meet it; `Requirements_Why` gives the reasons, and a placed part may append its own. No tool reads
   it yet (README "Alternates and Requirements") · `VHRD_Transistor_FET:NMOS_Logic40V_SOT-323`
+- ✅ LIB-42 fab-text-mono: designators and real parts' Values drawn in IBM Plex Mono, KiCad's outline font (installed
+  on the PC, never embedded), measured with the face's bundled glyph outlines as KiCad 10 lays them out; layout
+  notes and pin numbers keep the stroke font; `kilib designators` checks and writes the face. On a board (`--board`)
+  designators are at most 0.6 mm and values 0.4 mm, and a Value its body holds only small takes the LIB-12 room
+  search beside the part, clear of other values

@@ -17,6 +17,7 @@ clap_complete = { version = "4.5", default-features = false, features = ["unstab
 serde = { version = "1", default-features = false, features = ["std", "derive"] }
 toml = { version = "1", default-features = false, features = ["std", "parse", "serde"] }
 serde_json = { version = "1", default-features = false, features = ["std", "preserve_order", "arbitrary_precision"] }
+ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
 
 [profile.dev]
 split-debuginfo = "unpacked"

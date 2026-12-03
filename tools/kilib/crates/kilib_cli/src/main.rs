@@ -289,23 +289,26 @@ Examples:
     /// The Reference property goes to Ref.Des.F (User.23; Ref.Des.B, User.24, on a bottom-side footprint; Ref.Test,
     /// Ref.Tie or Ref.Mech for test points, net ties and mechanical footprints), visible and unlocked; ${REFERENCE}
     /// texts on the silkscreen, the fab layer and the designator's layer go, so F.Fab and B.Fab keep the drawing
-    /// alone. The text's ink, measured in KiCad's stroke font with the strokes counted, is centred on the fab
-    /// outline (else the courtyard). Pads do not matter (KiCad draws the selected layers on top); the drawing on the
+    /// alone. Designator and Value are drawn in IBM Plex Mono, KiCad's outline font (the face installed on the PC,
+    /// never embedded in a board); a property in another face is rewritten. The text's ink, measured with the face's
+    /// own glyph outlines as KiCad lays them out, is centred on the fab outline (else the courtyard). Pads do not matter (KiCad draws the selected layers on top); the drawing on the
     /// fab layer of the same side does: 0.02 mm stays free between the strokes. A library footprint is sized for the
     /// longest designator of its kind (R1004, C1001, TP526, U1004). It gets the largest size from 1 mm down to
     /// 0.2 mm that fits on the centre, level or turned to read top to bottom; else it moves to the largest free spot inside the body
     /// nearest the centre; else it may go down to 0.15 mm (0201, 01005: listed as "tiny"); else it stays on the
-    /// centre at 0.2 mm and is listed as "no clean fit". Strokes are 15 % of the size, at least 0.025 mm. Every line
+    /// centre at 0.2 mm and is listed as "no clean fit". The thickness written is 15 % of the size, at least
+    /// 0.025 mm (unused by the outline font). Every line
     /// on F.Fab and B.Fab gets a 0.05 mm stroke. A real part's Value goes to Value.F (User.17; Value.B, User.18, on
     /// the back), shown and unlocked, fitted the same way for the longest typical value of its kind (100K, 100nF,
     /// 4.7uH, BAS16TW, TPS54202); the designator is no obstacle, as Ref.Des and Value are shown one at a time. The
     /// Value of a test point, net tie or mechanical footprint stays hidden on the fab layer, where it was. A
     /// footprint that already follows these rules is left as it is; every other byte stays. With --board, each
     /// footprint on that board whose Reference is already on its designator layer gets its own designator fitted
-    /// the same way (a short one gets larger text; a real part whose body holds it only small takes its courtyard or
-    /// free board beside it where the text grows, plainly nearer it than any other part), and a real part whose Value
-    /// is on Value its own value; only the
-    /// properties' position, angle, size and thickness change. A Layout_Critical or Layout_Important note that is
+    /// the same way, at most 0.6 mm, and a real part whose Value is on Value its own value, at most 0.4 mm (a short
+    /// one gets larger text; a real part whose body holds either only small takes its courtyard or free board beside
+    /// it where the text grows, plainly nearer it than any other part, values clear of other values and designators
+    /// of other designators); only the properties' position, angle, face, size and thickness change. A
+    /// Layout_Critical or Layout_Important note, in the stroke font, that is
     /// set (from the schematic) is fitted to its own text the same way, on Crit or Imp, but down to 0.05 mm (a
     /// short note reads fine much smaller than a designator, and fitting it on the body matters more) before it
     /// is listed as "no clean fit"; on a real part a set note that sits elsewhere or hidden (where Update PCB from
@@ -1137,7 +1140,7 @@ fn run_fab(paths: Vec<PathBuf>, write: bool, verbose: bool) -> Result<ExitCode, 
         "{BOLD}kilib designators{BOLD:#}: {} footprints: {changed} to change ({moved} moved, {resized} resized, {turned} turned), {fine} already fine, {skipped} skipped",
         items.len()
     );
-    report_sizes(&placements);
+    report_sizes(false, &placements);
     if !unclean.is_empty() {
         eprintln!(
             "{CYAN}no clean fit{CYAN:#} ({}: centred at {} mm over the drawing or past the body): {}",
@@ -1315,8 +1318,9 @@ fn run_presets(
     Ok(ExitCode::SUCCESS)
 }
 
-/// How many designators got each size, and which fit only below the usual floor.
-fn report_sizes(placements: &[(&str, fab::Placement)]) {
+/// How many designators (or `values`) got each size, and which fit only below the usual floor.
+fn report_sizes(values: bool, placements: &[(&str, fab::Placement)]) {
+    let (what, tiny_what) = if values { ("value sizes", "tiny values") } else { ("sizes", "tiny") };
     if placements.is_empty() {
         return;
     }
@@ -1330,7 +1334,7 @@ fn report_sizes(placements: &[(&str, fab::Placement)]) {
     }
     sizes.sort_by_key(|a| std::cmp::Reverse(a.0));
     let list: Vec<String> = sizes.iter().map(|(s, n)| format!("{} mm ×{n}", fab::fmt(*s as f64 / 100.0))).collect();
-    eprintln!("{CYAN}sizes{CYAN:#}: {}", list.join(", "));
+    eprintln!("{CYAN}{what}{CYAN:#}: {}", list.join(", "));
     let tiny: Vec<String> = placements
         .iter()
         .filter(|(_, p)| p.clean && p.tiny())
@@ -1338,7 +1342,7 @@ fn report_sizes(placements: &[(&str, fab::Placement)]) {
         .collect();
     if !tiny.is_empty() {
         eprintln!(
-            "{CYAN}tiny{CYAN:#} ({}: below {} mm, nothing larger fits): {}",
+            "{CYAN}{tiny_what}{CYAN:#} ({}: below {} mm, nothing larger fits): {}",
             tiny.len(),
             fab::fmt(fab::MIN_SIZE),
             tiny.join(", ")
@@ -1352,9 +1356,12 @@ fn run_fab_board(path: &Path, write: bool, verbose: bool) -> Result<ExitCode, St
     let (mut changed, mut fine, mut skipped, mut unclean) = (0, 0, Vec::new(), Vec::new());
     let (mut values, mut notes, mut pins, mut labels) = (0, 0, 0, 0);
     let mut pins_left = Vec::new();
-    let mut placements = Vec::new();
+    let (mut placements, mut value_placements) = (Vec::new(), Vec::new());
     for i in &plan.items {
         let name = if i.reference.is_empty() { i.id.as_str() } else { i.reference.as_str() };
+        if let fab::BoardOutcome::Fine(p) | fab::BoardOutcome::Change { placement: p, .. } = &i.value {
+            value_placements.push((name, *p));
+        }
         match &i.outcome {
             fab::BoardOutcome::Fine(p) => {
                 fine += 1;
@@ -1463,7 +1470,8 @@ fn run_fab_board(path: &Path, write: bool, verbose: bool) -> Result<ExitCode, St
             eprintln!("{YELLOW}skipped{YELLOW:#} ({}: {w}): {}", names.len(), names.join(", "));
         }
     }
-    report_sizes(&placements);
+    report_sizes(false, &placements);
+    report_sizes(true, &value_placements);
     if !pins_left.is_empty() {
         eprintln!(
             "{YELLOW}pin numbers left{YELLOW:#} ({}: not level or vertical, or no room on the pad): {}",

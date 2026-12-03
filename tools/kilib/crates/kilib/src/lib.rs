@@ -7,8 +7,8 @@
 //!   checkout.
 //! - [`migrate::plan`] and [`migrate::apply`]: boards rewritten to a new library layout through a [`map::Map`],
 //!   only the strings it matches.
-//! - [`fab::plan`] and [`fab::apply`]: footprints whose designator lives only on the fab layer, centred on the body,
-//!   and whose Value sits beside it on its own layer.
+//! - [`fab::plan`] and [`fab::apply`]: footprints whose designator and Value live on layers of their own, centred
+//!   on the body in IBM Plex Mono ([`outline`] measures its ink), the fab layer keeping the drawing alone.
 //! - [`layers::add_to_board`]: the user layers the library uses (designators of test points, net ties and
 //!   mechanical parts, rooms, values, pin numbers, centroids), named in a board's layer table.
 //! - [`stock::plan_import`] and [`stock::compare`]: KiCad's stock footprints copied into the checkout, and the
@@ -35,6 +35,7 @@ pub mod libtable;
 pub mod lint;
 pub mod map;
 pub mod migrate;
+pub mod outline;
 pub mod per_package;
 pub mod presets;
 pub mod reading;

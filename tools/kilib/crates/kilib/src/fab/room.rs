@@ -1,16 +1,18 @@
-//! Room round a real part on a board, for a designator its body holds only small ([`Surroundings::roomier`]).
+//! Room round a real part on a board, for a designator or Value its body holds only small
+//! ([`Surroundings::roomier`]).
 //!
-//! On a board the designator need not stay on the body. Where the body holds it only small (a diode's symbol fills
-//! its outline, an 0402 is narrow), it takes the part's own courtyard round the body when it grows there by
+//! On a board the designator need not stay on the body, nor the Value. Where the body holds it only small (a diode's
+//! symbol fills its outline, an 0402 is narrow), it takes the part's own courtyard round the body when it grows there by
 //! [`COURTYARD_GROWTH`], or free board beside the courtyard when it grows there by [`NEAR_GROWTH`]: a larger text
 //! fits only where the board is open, so the designator drifts towards the most room. Beside the courtyard its ink
 //! keeps [`NEIGHBOUR_GAP_MIN`] from every other courtyard on its side, [`EDGE_GAP`] from the board's edge and holes,
-//! [`LABEL_GAP_MIN`] from the designators already moved out, and grows to [`NEAR_SIZE_MAX`] at most. It reads as its
+//! [`LABEL_GAP_MIN`] from the texts of its kind already moved out (designators and values keep their own
+//! [`Surroundings`]: they are shown one at a time), and grows to [`NEAR_SIZE_MAX`] at most. It reads as its
 //! own part's: it sits beside a side of the courtyard (not off a corner), within [`OWN_GAP_MAX`], and every other
 //! courtyard is [`NEIGHBOUR_RATIO`] times as far from its middle. The parts whose body holds the smallest text choose
 //! first.
 
-use super::{EPS, MAX_SIZE, Placement, Prim, Rect, Shape, inside_polygon, place, place_where, segment_distance, sizes};
+use super::{EPS, Placement, Prim, Rect, Shape, inside_polygon, place, place_where, segment_distance, sizes};
 use crate::footprint::{Pt, turner};
 use crate::sexpr::Node;
 
@@ -169,10 +171,10 @@ impl Surroundings {
     /// designator moved beside the courtyard is kept clear of by the parts that choose after it.
     pub(crate) fn roomier(&mut self, idx: usize, frame: Frame, shape: &Shape, inside: Placement) -> Placement {
         let base = if inside.clean { inside.size } else { 0.0 };
-        if base >= MAX_SIZE - EPS {
+        if base >= shape.size_max - EPS {
             return inside;
         }
-        let at_least = |floor: f64| sizes().into_iter().filter(|&s| s >= floor - EPS).collect::<Vec<_>>();
+        let at_least = |floor: f64| sizes(shape.size_max).into_iter().filter(|&s| s >= floor - EPS).collect::<Vec<_>>();
         let mut best = inside;
         if let Some(c) = shape.courtyard {
             let s = Shape { region: c, ..shape.clone() };

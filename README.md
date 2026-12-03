@@ -121,8 +121,12 @@ same under `footprints/<name>.pretty` for footprints.
   and mechanical or graphic footprints (mounting holes, fiducials, logos) use their own layers `Ref.Test`, `Ref.Tie`
   and `Ref.Mech`, the class decided from the footprint's library and name and the designator's prefix (TP; NT, E,
   JP; H, FID). The `Reference` property goes there, visible and unlocked (a mechanical one hidden, where it was);
-  `${REFERENCE}` texts on the silkscreen, the fab layer and the designator's layer go. The text's ink, measured in
-  KiCad's stroke font with its strokes, sits centred on the body: the fab outline, else the courtyard. It may run
+  `${REFERENCE}` texts on the silkscreen, the fab layer and the designator's layer go. Designator and Value are drawn
+  in IBM Plex Mono, a KiCad outline font: `(font (face "IBM Plex Mono") ...)`. The face must be installed on the PC
+  (Arch: `ttf-ibm-plex`); it is never embedded in a board. kilib measures the ink with the face's own glyph outlines
+  (bundled with its SIL Open Font License, `tools/kilib/crates/kilib/fonts/`) as KiCad 10 lays them out, so a
+  footprint measures the same on every PC. A layout note and pin numbers keep KiCad's stroke font. The text's ink
+  sits centred on the body: the fab outline, else the courtyard. It may run
   over the pads, since KiCad draws the selected layers on top of them, while text outside the body would run into
   the neighbouring parts. A library footprint is sized for the longest designator of its kind (`R1004`, `C1001`,
   `TP526`, `JP104`, `U1004`). 0.02 mm stays free between the text's strokes and every line of the fab drawing of the
@@ -130,7 +134,8 @@ same under `footprints/<name>.pretty` for footprints.
   largest size from 1 mm down to 0.2 mm that fits on the centre, level or turned to read top to bottom. Where neither fits, it moves to
   the largest free spot inside the body nearest the centre. The smallest parts (0201, 01005, SOD-523) may go down to
   0.15 mm, and the report lists them as "tiny". Where nothing fits at all it stays on the centre at 0.2 mm, and the
-  report lists the footprint as "no clean fit". The text's stroke is 15 % of its size, at least 0.025 mm. Every line
+  report lists the footprint as "no clean fit". The thickness written is 15 % of the size, at least 0.025 mm; the
+  outline font fills its glyphs and does not use it. Every line
   on F.Fab and B.Fab gets a 0.05 mm stroke. A footprint that already follows these rules is left alone. It lists
   what would change, with how many designators move, get resized and turn, and the sizes given, and exits 1;
   `--write` writes it. Boards take the new footprints through pcbnew's "Update Footprints from Library". A real
@@ -141,15 +146,17 @@ same under `footprints/<name>.pretty` for footprints.
   where it was.
 - `kilib designators --board BOARD.kicad_pcb` fits each placed footprint's own designator the same way, so `R7`
   gets larger text than `R1004` would, and each real part's Value on `Value.F`/`Value.B` for its own text (`10K`).
-  Where a real part's body holds its designator only small (a diode whose symbol fills the outline, an 0402), the
-  designator takes the part's courtyard round the body when it grows there by 1.25x, or free board beside the
-  courtyard when it grows there by 1.5x, up to 0.6 mm: a larger text fits only where the board is open, so it drifts
-  towards the most room. Beside the courtyard it must read as that part's: alongside one of its sides within 0.3 mm,
-  every other courtyard three times as far from its middle, 0.15 mm clear of other courtyards, 0.5 mm clear of other
-  designators moved out, 0.2 mm inside the board edge. The parts whose body holds the smallest text choose first;
-  a part hemmed in by its neighbours keeps its text on the body.
+  On a board a designator is at most 0.6 mm and a Value at most 0.4 mm (the library sizes up to 1 mm). Where a real
+  part's body holds its designator or Value only small (a diode whose symbol fills the outline, an 0402), the text
+  takes the part's courtyard round the body when it grows there by 1.25x, or free board beside the courtyard when it
+  grows there by 1.5x, up to 0.6 mm: a larger text fits only where the board is open, so it drifts towards the most
+  room. Beside the courtyard it must read as that part's: alongside one of its sides within 0.3 mm, every other
+  courtyard three times as far from its middle, 0.15 mm clear of other courtyards, 0.5 mm clear of other texts of
+  its kind moved out (designators of designators, values of values: they show one at a time), 0.2 mm inside the
+  board edge. The parts whose body holds the smallest text choose first; a part hemmed in by its neighbours keeps
+  its text on the body.
   It touches only footprints whose Reference (and Value) is already on its layer (as the library puts it), and of
-  those only the two properties' position, angle, size and thickness; the angle is written so the text reads left to right or top to bottom, as the editor shows it from
+  those only the two properties' position, angle, face, size and thickness; the angle is written so the text reads left to right or top to bottom, as the editor shows it from
   its side (0° or 270° on the front, 0° or 90° on the back, a part's rotation included; see "Text direction" below). A `Layout_Critical` or `Layout_Important` note that is set gets the same on `Crit`/`Imp`, fitted to its own
   text beside the body inside the courtyard, along an edge or turned to read top to bottom at an end (see `layout` below), down to 0.05 mm (a short note reads fine much smaller
   than a designator) before it is reported with no clean fit; on a real part a set note that sits elsewhere or

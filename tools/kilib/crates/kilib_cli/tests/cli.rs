@@ -462,24 +462,26 @@ fn designators_lists_then_writes_then_finds_nothing() {
     }
     fp += ")\n";
     let path = dir.write("lib/footprints/VHRD_Test.pretty/P.kicad_mod", &(fp));
-    // A 1 x 0.5 body takes a five-character designator only below 0.2 mm: listed as tiny.
-    let small = fp.replace("(start -1.95 -2.45)\n\t\t(end 1.95 2.45)", "(start -0.5 -0.25)\n\t\t(end 0.5 0.25)");
+    // A 0.85 x 0.425 body takes a five-character designator only below 0.2 mm: listed as tiny.
+    let small =
+        fp.replace("(start -1.95 -2.45)\n\t\t(end 1.95 2.45)", "(start -0.425 -0.2125)\n\t\t(end 0.425 0.2125)");
     let small = small.split("\t(pad").next().unwrap().to_string() + ")\n";
     dir.write("lib/footprints/VHRD_Test.pretty/Small.kicad_mod", &small);
     // A body too small for any designator: centred at the smallest size, listed as no clean fit.
-    let tiny = small.replace("(start -0.5 -0.25)\n\t\t(end 0.5 0.25)", "(start -0.3 -0.15)\n\t\t(end 0.3 0.15)");
+    let tiny =
+        small.replace("(start -0.425 -0.2125)\n\t\t(end 0.425 0.2125)", "(start -0.3 -0.15)\n\t\t(end 0.3 0.15)");
     dir.write("lib/footprints/VHRD_Test.pretty/Tiny.kicad_mod", &tiny);
     std::fs::create_dir_all(dir.path().join("lib/symbols")).unwrap();
 
     let out = kilib(&dir, &["designators", "lib/footprints"]);
     let t = text(&out);
     assert_eq!(out.status.code(), Some(1), "{t}");
-    assert!(t.contains("VHRD_Test:P: 1 mm 270° at (-0.021, -0.024) (Reference on F.SilkS;"), "{t}");
-    assert!(t.contains("VHRD_Test:Small: 0.19 mm at (-0.005, 0.004) (Reference on F.SilkS;"), "{t}");
-    assert!(t.contains("VHRD_Test:Tiny: 0.2 mm at (-0.005, 0.004), no clean fit ("), "{t}");
+    assert!(t.contains("VHRD_Test:P: 1 mm 270° at (0.033, -0.013) (Reference on F.SilkS;"), "{t}");
+    assert!(t.contains("VHRD_Test:Small: 0.18 mm at (-0.002, -0.006) (Reference on F.SilkS;"), "{t}");
+    assert!(t.contains("VHRD_Test:Tiny: 0.2 mm at (-0.003, -0.007), no clean fit ("), "{t}");
     assert!(t.contains("3 footprints: 3 to change (3 moved, 2 resized, 1 turned), 0 already fine, 0 skipped"), "{t}");
-    assert!(t.contains("sizes: 1 mm ×1, 0.2 mm ×1, 0.19 mm ×1"), "{t}");
-    assert!(t.contains("tiny (1: below 0.2 mm, nothing larger fits): VHRD_Test:Small (0.19 mm)"), "{t}");
+    assert!(t.contains("sizes: 1 mm ×1, 0.2 mm ×1, 0.18 mm ×1"), "{t}");
+    assert!(t.contains("tiny (1: below 0.2 mm, nothing larger fits): VHRD_Test:Small (0.18 mm)"), "{t}");
     assert!(t.contains("no clean fit (1: centred at 0.2 mm over the drawing or past the body): VHRD_Test:Tiny"), "{t}");
     assert_eq!(std::fs::read_to_string(&path).unwrap(), fp, "nothing written without --write");
 
@@ -488,6 +490,7 @@ fn designators_lists_then_writes_then_finds_nothing() {
     assert_eq!(out.status.code(), Some(0), "{}", text(&out));
     let new = std::fs::read_to_string(&path).unwrap();
     assert!(new.contains("(layer \"User.23\")\n\t\t(uuid \"r\")") && !new.contains("${REFERENCE}"), "{new}");
+    assert!(new.contains("(font\n\t\t\t\t(face \"IBM Plex Mono\")\n\t\t\t\t(size 1 1)"), "{new}");
 
     // From inside the checkout, without paths: its footprints/.
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_kilib"));
@@ -534,13 +537,18 @@ fn designators_board_fits_each_designator_and_value_to_its_own_text() {
     let out = kilib(&dir, &["designators", "--board", "b.kicad_pcb"]);
     let t = text(&out);
     assert_eq!(out.status.code(), Some(1), "{t}");
-    // Alone on the board, each 0402 takes the free board beside it at the largest size there; R1 is written at
-    // 270°: the part's 90° and the text's read top to bottom.
-    assert!(t.contains("R806: 0.6 mm 0° at ("), "{t}");
-    assert!(t.contains("R1: 0.6 mm 270° at ("), "{t}");
-    // Each 10K value centred on its own, larger than its designator.
-    assert!(t.contains("R806 value: 0.35 mm 0° at (0, 0.016)") && t.contains("R1 value: 0.35 mm 270° at ("), "{t}");
+    // Alone on the board, R806 takes the free board beside it at the board's largest designator, 0.6 mm; R1 fits
+    // its body at 0.45 mm, too large to grow by half again, and is written at 270°: the part's 90° and the text's
+    // read top to bottom.
+    assert!(t.contains("R806: 0.6 mm 0° at (-0.011, -0.656)"), "{t}");
+    assert!(t.contains("R1: 0.45 mm 270° at (0.014, -0.033)"), "{t}");
+    // Each 10K value centred on its own body.
+    assert!(
+        t.contains("R806 value: 0.35 mm 0° at (-0.008, 0.026)") && t.contains("R1 value: 0.35 mm 270° at ("),
+        "{t}"
+    );
     assert!(t.contains("1 skipped; 2 values to change, 1 layout notes"), "{t}");
+    assert!(t.contains("sizes: 0.6 mm ×1, 0.45 mm ×1\nvalue sizes: 0.35 mm ×2"), "{t}");
     assert!(t.contains("R806 Layout_Critical: 0.35 mm 0° at (0, 0.016)"), "{t}");
     assert!(!t.contains("Layout_Important"), "{t}");
     assert!(t.contains("3 footprints: 2 to change, 0 already fine, 1 skipped"), "{t}");
@@ -553,16 +561,18 @@ fn designators_board_fits_each_designator_and_value_to_its_own_text() {
     let out = kilib(&dir, &["designators", "--board", "b.kicad_pcb", "--write"]);
     assert_eq!(out.status.code(), Some(0), "{}", text(&out));
     let new = std::fs::read_to_string(&path).unwrap();
-    assert!(new.contains("(size 0.6 0.6)\n\t\t\t\t\t(thickness 0.09)"), "{new}");
-    // Only the Reference's and the Value's at, size and thickness changed.
+    let font = "(font\n\t\t\t\t\t(face \"IBM Plex Mono\")\n\t\t\t\t\t(size 0.6 0.6)\n\t\t\t\t\t(thickness 0.09)";
+    assert!(new.contains(font), "{new}");
+    // Only the Reference's and the Value's at, face, size and thickness changed; the note keeps the stroke font.
     let strip = |s: &str| {
         s.lines()
-            .filter(|l| !l.contains("(at ") && !l.contains("(size 0.") && !l.contains("(thickness "))
+            .filter(|l| !["(at ", "(size 0.", "(thickness ", "(face "].iter().any(|k| l.contains(k)))
             .collect::<Vec<_>>()
             .join("\n")
     };
     assert_eq!(strip(&new), strip(&board));
-    assert_eq!(new.lines().count(), board.lines().count());
+    assert_eq!(new.matches("(face \"IBM Plex Mono\")").count(), 4, "{new}");
+    assert_eq!(new.lines().count(), board.lines().count() + 4);
     let out = kilib(&dir, &["designators", "--board", "b.kicad_pcb"]);
     let t = text(&out);
     assert_eq!(out.status.code(), Some(0), "{t}");

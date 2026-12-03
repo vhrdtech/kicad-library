@@ -170,8 +170,9 @@ fn migrated_boards_resolve_against_the_restructured_library() {
 }
 
 /// Every board's designators and values fitted (`designators --board`) and the user layers named (`kilib layers`)
-/// on a temporary copy: both parse every board, change only what they own (the Reference's and the Value's at, size
-/// and thickness; a pin label's text, its pad's `pinfunction`; the layer table) and change nothing on a second run.
+/// on a temporary copy: both parse every board, change only what they own (the Reference's and the Value's at, face,
+/// size and thickness; a pin label's text, its pad's `pinfunction`; the layer table) and change nothing on a second
+/// run.
 #[test]
 fn board_designators_and_layers_on_a_copy_of_the_boards() {
     let Some(from) = boards() else { return };
@@ -185,8 +186,9 @@ fn board_designators_and_layers_on_a_copy_of_the_boards() {
     for pcb in &pcbs {
         let old = std::fs::read_to_string(pcb).unwrap();
         let plan = kilib::fab::plan_board(&old).unwrap_or_else(|e| panic!("{}: {e}", pcb.display()));
-        assert_eq!(plan.new.lines().count(), old.lines().count(), "{}", pcb.display());
-        for (a, b) in old.lines().zip(plan.new.lines()) {
+        let (old_lines, new_lines) = (unfaced(&old), unfaced(&plan.new));
+        assert_eq!(new_lines.len(), old_lines.len(), "{}", pcb.display());
+        for (a, b) in old_lines.iter().zip(&new_lines) {
             assert!(a == b || (owned(a) && owned(b)), "{}: {a:?} -> {b:?}", pcb.display());
         }
         kilib::fab::apply_board(pcb, &plan).unwrap();
@@ -199,6 +201,11 @@ fn board_designators_and_layers_on_a_copy_of_the_boards() {
         assert_eq!(twice, named, "{}", pcb.display());
         assert!(sexpr::parse(&named).is_ok(), "{}", pcb.display());
     }
+}
+
+/// The lines of a board but its fonts' faces: a face is a line of its own, added or removed.
+fn unfaced(text: &str) -> Vec<&str> {
+    text.lines().filter(|l| !l.trim_start().starts_with("(face ")).collect()
 }
 
 fn collect_pcbs(dir: &Path, out: &mut Vec<PathBuf>) {

@@ -65,7 +65,7 @@ ties, mechanical parts), `Rooms` (User.15/16, one outline per schematic sheet), 
 --rule pins`), `Pin1` (User.29/30, a dot by pin 1, `--rule pin1-body`), `Ruler` (User.31/32, a pin ruler, `--rule ruler`; never on the library's silkscreen, `kilib ruler --board` copies it onto a board's), `Centroid` (a cross on the origin) and `Ref.Des` (User.23/24, the designators of real parts), `Crit` and `Imp` (User.25-28, a real
 part's `Layout_Critical` and `Layout_Important` notes, set in the schematic, README "Layout priority"), named in
 the templates and by `kilib layers`; don't use those numbers for anything else. F.Fab and B.Fab carry only the
-drawing, no text: Ref.Des and Value are both centred on the body, so they are separate layers shown one at a time;
+drawing, no text: Ref.Des and Value (IBM Plex Mono, installed on the PC) are both centred on the body, so they are separate layers shown one at a time;
 the Value of a test point, net tie or mechanical part stays hidden on the fab layer. KiCad's `Dwgs.User` and `Cmts.User` carry the names `Dimensions` and
 `Fab.Notes`. KiCad flips user layers only in fixed odd/even pairs, so a new pair takes an odd number and the next. Which footprint goes where is `kilib::layers::class_of`, never decided by hand.
 
@@ -80,7 +80,8 @@ look in vhrd_brand, land it there, then run `just look` here.
 
 `tools/kilib` is a Cargo workspace of its own (MIT, `tools/kilib/LICENSE`): the library `kilib` (s-expression reader,
 library tables, path variables, the rename map, `check`, `setup`, `migrate`, `restructure`, `fab`, `stroke`, `layers`,
-`stock`, `per_package`, `footprint`, `lint`) and the CLI `kilib_cli`
+`stock`, `per_package`, `footprint`, `lint`, `outline`: IBM Plex Mono's glyphs in `crates/kilib/fonts/`, under
+their own OFL) and the CLI `kilib_cli`
 (binary `kilib`). Dependencies are pure Rust with `default-features = false`; no `-sys` crate. Tests write their own
 fixtures (`kilib::testdir`) and run with a cleared environment: they never read or write a real KiCad config, and
 never write the boards. `kilib check` and `kilib setup --dry-run` only read; `kilib setup` writes only the KiCad

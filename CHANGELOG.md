@@ -17,6 +17,8 @@
 
 ### Changed
 
+- Designators and real parts' Values drawn in IBM Plex Mono, measured with the face's own glyph outlines (LIB-42 fab-text-mono).
+- `kilib designators --board`: values move beside a crowded body like designators; designators at most 0.6 mm, values 0.4 mm (LIB-42 fab-text-mono).
 - Vhrd Default template: ERC warns on 4-way junctions, small hop-overs, `berc.toml` measuring text in IBM Plex Sans (LIB-4 project-template).
 - Vhrd Default template: sheet titles name the sheet, status `Draft`, mechanical headings bold, ground from `VHRD_power` (LIB-4 project-template).
 - `just install` installs kilib through binkeep (`deploy/binkeep.toml`): `tpm install` refuses once `binkeep adopt` took the stack.

@@ -31,6 +31,11 @@ fn indent_at(text: &str, at: usize) -> &str {
     if indent.trim().is_empty() { indent } else { "\t" }
 }
 
+/// A layout note as written: shown, in the stroke font.
+fn note<'a>(name: &'a str, value: &'a str, uuid: Option<&'a str>, layer: &'a str, back: bool) -> fab::PropertyText<'a> {
+    fab::PropertyText { name, value, uuid, layer, back, hidden: false, font: fab::Font::Stroke }
+}
+
 pub fn run(i: &Input) -> Outcome {
     let mut out = Outcome::default();
     let Ok(root) = sexpr::parse(i.text) else { return out };
@@ -92,21 +97,21 @@ pub fn run(i: &Input) -> Outcome {
                     why.push("locked".into());
                 }
                 fab::justified(name, &r, fp.back, &mut why);
+                fab::faced(name, &r, fab::Font::Stroke, &mut why);
                 fab::misplaced(name, &r, &p, &mut why);
                 if why.is_empty() {
                     continue;
                 }
                 out.fixed(format!("{name}: {}{fallback}", why.join(", ")));
                 let indent = indent_at(i.text, n.span().start);
-                let text = fab::property_text(name, &r.value, r.uuid.as_deref(), layer, fp.back, false, &p, indent);
+                let text = note(name, &r.value, r.uuid.as_deref(), layer, fp.back).write(&p, indent);
                 out.edits.push(Edit { range: n.span(), text });
             }
             None => {
                 out.fixed(format!("{name}: added on {layer}, empty{fallback}"));
                 let at = props.last().map_or(i.fp.insert_at, |n| n.span().start);
                 let indent = indent_at(i.text, at);
-                added +=
-                    &format!("\n{indent}{}", fab::property_text(name, "", None, layer, fp.back, false, &p, indent));
+                added += &format!("\n{indent}{}", note(name, "", None, layer, fp.back).write(&p, indent));
             }
         }
     }

@@ -134,10 +134,10 @@ fn soic_like_gets_1mm_turned_on_the_centre_with_silk_texts_gone() {
 
 #[test]
 fn pads_do_not_push_the_text_off_the_centre() {
-    // 1206: the body lies within the pads; the text sits on its centre over them, level, 0.65 mm.
+    // 1206: the body lies within the pads; the text sits on its centre over them, level, 0.75 mm.
     let pads = [(-1.475, 0.0, 1.05, 1.75), (1.475, 0.0, 1.05, 1.75)];
     let (p, new) = changed(&footprint(3.2, 1.6, &pads, "F.SilkS", &["F.Fab"]));
-    assert_eq!((p.angle, p.size, p.clean), (0.0, 0.65, true), "{p:?}");
+    assert_eq!((p.angle, p.size, p.clean), (0.0, 0.75, true), "{p:?}");
     centred(&new, &p);
     settled(&new, &p);
 }
@@ -167,7 +167,7 @@ fn a_mark_shrinks_or_turns_the_text_before_it_moves() {
     // A band line near the left end of a 6 x 3 body leaves the centre free at a smaller size.
     let mark = line((-2.0, -1.5), (-2.0, 1.5));
     let (p, new) = changed(&with_drawing(6.0, 3.0, &[], "F.Fab", &[], &mark));
-    assert_eq!((p.angle, p.size, p.clean), (0.0, 0.8, true), "{p:?}");
+    assert_eq!((p.angle, p.size, p.clean), (0.0, 0.95, true), "{p:?}");
     centred(&with_drawing(6.0, 3.0, &[], "F.Fab", &[], &mark), &p);
     settled(&new, &p);
     // A tall body turns it.
@@ -200,14 +200,21 @@ fn circles_arcs_and_filled_polygons_count() {
 
 #[test]
 fn small_bodies_get_small_text_and_too_small_ones_stay_centred_not_clean() {
-    // 0402 (1 x 0.5): R1004 fits inside the outline at 0.19, below the usual floor.
+    // 0402 (1 x 0.5): R1004 fits inside the outline at 0.22.
     let pads = [(-0.48, 0.0, 0.56, 0.62), (0.48, 0.0, 0.56, 0.62)];
     let r0402 = footprint(1.0, 0.5, &pads, "F.SilkS", &["F.Fab"]).replace("\"T\"", "\"R_0402\"");
     let (p, new) = changed(&r0402);
-    assert_eq!((p.angle, p.size, p.clean, p.tiny()), (0.0, 0.19, true, true), "{p:?}");
+    assert_eq!((p.angle, p.size, p.clean, p.tiny()), (0.0, 0.22, true, false), "{p:?}");
     centred(&new, &p);
     settled(&new, &p);
-    assert!(new.contains("(size 0.19 0.19)\n\t\t\t\t(thickness 0.028)"), "{new}");
+    let font = "(font\n\t\t\t\t(face \"IBM Plex Mono\")\n\t\t\t\t(size 0.22 0.22)\n\t\t\t\t(thickness 0.033)";
+    assert!(new.contains(font), "{new}");
+    // A narrower 0.85 x 0.425 body: it fits only at 0.18, below the usual floor.
+    let narrow = footprint(0.85, 0.425, &pads, "F.SilkS", &["F.Fab"]).replace("\"T\"", "\"R_0402\"");
+    let (p, new) = changed(&narrow);
+    assert_eq!((p.angle, p.size, p.clean, p.tiny()), (0.0, 0.18, true, true), "{p:?}");
+    centred(&new, &p);
+    settled(&new, &p);
     // A 0.6 x 0.3 body (0201): nothing fits even at the tiny floor.
     let (p, new) = changed(&footprint(0.6, 0.3, &[], "F.SilkS", &[]));
     assert_eq!((p.angle, p.size, p.clean), (0.0, MIN_SIZE, false), "{p:?}");
@@ -398,7 +405,7 @@ fn turned_pads_and_formatting() {
         ("0.3".into(), "0".into(), "1".into(), "-1.25".into())
     );
     assert_eq!((thickness(1.0), thickness(0.3), thickness(0.22), thickness(0.15)), (0.15, 0.045, 0.033, 0.025));
-    let s = sizes();
+    let s = sizes(MAX_SIZE);
     assert_eq!((s.len(), s[13], s[14], s[15], s.last()), (25, 0.35, 0.3, 0.29, Some(&MIN_SIZE)));
     assert_eq!(tiny_sizes(TINY_SIZE), vec![0.19, 0.18, 0.17, 0.16, 0.15]);
     assert_eq!(tiny_sizes(NOTE_TINY_SIZE).len(), 15);
@@ -490,7 +497,8 @@ fn a_board_moves_a_set_layout_note_kicad_left_on_the_fab_layer() {
     let pads = [(-1.0, 0.0, 0.6, 0.6), (1.0, 0.0, 0.6, 0.6)];
     let (_, lib) = changed(&footprint(3.0, 1.6, &pads, "F.Fab", &[]));
     // As Update PCB from Schematic adds a field the footprint lacks: hidden on F.Fab at the origin.
-    let note = "\t(property \"Layout_Critical\" \"U1.5\"\n\t\t(at 10 10 90)\n\t\t(layer \"F.Fab\")\n\t\t(hide yes)\n\t\t(uuid \"u-crit\")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1.27 1.27)\n\t\t\t)\n\t\t)\n\t)\n";
+    // A face set by hand goes: a note keeps the stroke font.
+    let note = "\t(property \"Layout_Critical\" \"U1.5\"\n\t\t(at 10 10 90)\n\t\t(layer \"F.Fab\")\n\t\t(hide yes)\n\t\t(uuid \"u-crit\")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(face \"Arial\")\n\t\t\t\t(size 1.27 1.27)\n\t\t\t)\n\t\t)\n\t)\n";
     let placed = lib
         .replacen("(footprint \"T\"", "(footprint \"Lib:T\"\n\t(at 10 10 90)", 1)
         .replace("\"REF**\"", "\"C1\"")
@@ -510,6 +518,7 @@ fn a_board_moves_a_set_layout_note_kicad_left_on_the_fab_layer() {
         "{}",
         plan.new
     );
+    assert!(!plan.new.contains("Arial"), "{}", plan.new);
     let again = plan_board(&plan.new).unwrap();
     assert_eq!(again.new, plan.new, "a second run changes nothing");
     // An empty note is not looked at.
@@ -573,7 +582,8 @@ fn designator(plan: &BoardPlan, i: usize) -> Placement {
 fn board_ink(board: &str, plan: &BoardPlan, i: usize) -> (Shape, Rect) {
     let pcb = sexpr::parse(board).unwrap();
     let node = pcb.children("footprint").nth(i).unwrap();
-    let (shape, p, _) = board_designator(node, &read_node(node, "VHRD_Resistor_SMD:R_0402", true)).unwrap();
+    let (shape, p, _) =
+        board_text(node, &read_node(node, "VHRD_Resistor_SMD:R_0402", true), Shown::Designator).unwrap();
     let q = designator(plan, i);
     let r = shape.text_rect(q.x, q.y, q.angle, q.size);
     let (x, y) = xy(node.child("at").unwrap()).unwrap();
@@ -587,7 +597,8 @@ fn a_crowded_body_with_free_board_beside_it_takes_larger_text_there() {
     let plan = plan_board(&board).unwrap();
     let pcb = sexpr::parse(&board).unwrap();
     let node = pcb.children("footprint").next().unwrap();
-    let (_, inside, _) = board_designator(node, &read_node(node, "VHRD_Resistor_SMD:R_0402", true)).unwrap();
+    let (_, inside, _) =
+        board_text(node, &read_node(node, "VHRD_Resistor_SMD:R_0402", true), Shown::Designator).unwrap();
     let p = designator(&plan, 0);
     assert!(p.size >= inside.size * room::NEAR_GROWTH - EPS, "{p:?} vs {inside:?}");
     assert!(p.size <= room::NEAR_SIZE_MAX + EPS, "{p:?}");
@@ -618,4 +629,62 @@ fn designators_moved_out_keep_clear_of_each_other_and_the_edge() {
     assert!((0..3).all(|i| designator(&plan, i).size >= 0.4), "{:?}", plan.items);
     assert!(ink[0].gap(&ink[1]) >= room::LABEL_GAP_MIN - 1e-3, "{ink:?}");
     assert!(ink[2].x0 >= room::EDGE_GAP, "{:?}", ink[2]);
+}
+
+fn value(plan: &BoardPlan, i: usize) -> Placement {
+    match &plan.items[i].value {
+        BoardOutcome::Change { placement, .. } | BoardOutcome::Fine(placement) => *placement,
+        BoardOutcome::Skipped(why) => panic!("{why}"),
+    }
+}
+
+#[test]
+fn a_value_its_body_holds_only_small_moves_beside_it_clear_of_other_values() {
+    // Two crowded 0402s side by side, each valued 100nF 50V: the body holds that only at the smallest size.
+    let board = crowded_board(&[(10.0, 10.0), (11.8, 10.0)])
+        .replace("(property \"Value\" \"T\"", "(property \"Value\" \"100nF 50V\"");
+    let plan = plan_board(&board).unwrap();
+    let pcb = sexpr::parse(&board).unwrap();
+    let node = pcb.children("footprint").next().unwrap();
+    let (_, inside, _) = board_text(node, &read_node(node, "VHRD_Resistor_SMD:R_0402", true), Shown::Value).unwrap();
+    let ink: Vec<Rect> = (0..2)
+        .map(|i| {
+            let node = pcb.children("footprint").nth(i).unwrap();
+            let (shape, _, _) =
+                board_text(node, &read_node(node, "VHRD_Resistor_SMD:R_0402", true), Shown::Value).unwrap();
+            let p = value(&plan, i);
+            assert!(p.clean && p.size >= inside.size * room::COURTYARD_GROWTH - EPS, "{p:?} vs {inside:?}");
+            assert!(p.size <= BOARD_VALUE_SIZE_MAX + EPS, "{p:?}");
+            let r = shape.text_rect(p.x, p.y, p.angle, p.size);
+            let (x, y) = xy(node.child("at").unwrap()).unwrap();
+            Rect { x0: r.x0 + x, y0: r.y0 + y, x1: r.x1 + x, y1: r.y1 + y }
+        })
+        .collect();
+    assert!(!ink[0].overlaps(&ink[1]), "{ink:?}");
+    assert_eq!(plan_board(&plan.new).unwrap().new, plan.new, "a second run changes nothing");
+}
+
+#[test]
+fn a_board_caps_designators_and_values_below_the_library() {
+    // A SOIC-sized body holds 1 mm text in the library; on a board the designator stops at 0.6, the value at 0.4.
+    let (lib_p, lib) = changed(&footprint(3.9, 4.9, &[], "F.Fab", &[]));
+    assert_eq!(lib_p.size, MAX_SIZE, "{lib_p:?}");
+    let placed =
+        lib.replacen("(footprint \"T\"", "(footprint \"Lib:T\"\n\t(at 10 10)", 1).replace("\"REF**\"", "\"U1\"");
+    let plan = plan_board(&format!("(kicad_pcb\n{placed})\n")).unwrap();
+    assert_eq!(designator(&plan, 0).size, BOARD_REF_SIZE_MAX, "{:?}", plan.items[0]);
+    assert_eq!(value(&plan, 0).size, BOARD_VALUE_SIZE_MAX, "{:?}", plan.items[0]);
+    assert_eq!(plan.new.matches("(face \"IBM Plex Mono\")").count(), 2, "{}", plan.new);
+}
+
+#[test]
+fn the_library_draws_designator_and_value_in_mono_and_checks_the_face() {
+    let (_, new) = changed(&footprint(3.9, 4.9, &[], "F.Fab", &[]));
+    assert_eq!(new.matches("(face \"IBM Plex Mono\")").count(), 2, "{new}");
+    // Back in the stroke font, both are reported.
+    let stroke = new.replace("\t\t\t\t(face \"IBM Plex Mono\")\n", "");
+    let fp = read(&stroke).unwrap();
+    let why = check(&fp);
+    assert!(why.iter().any(|w| w == "Reference not in IBM Plex Mono"), "{why:?}");
+    assert!(why.iter().any(|w| w == "Value not in IBM Plex Mono"), "{why:?}");
 }
