@@ -520,7 +520,7 @@ fn placed_text(t: &Node) -> Option<Placed<'_>> {
 /// reads left to right or top to bottom: the file keeps a text's angle on the board, so a rotated part's numbers
 /// point every way. The turn is a half turn at most, the ink's middle stays where it was (the anchor moves by the
 /// difference, in the footprint's frame), so the clearance the library gave is kept. Labels centred on their pads go
-/// to [`board_on_pads`].
+/// to `board_on_pads`.
 pub fn board(node: &Node, back: bool, phi: f64) -> (BoardPins, Vec<Edit>) {
     let layer = side_of(PINS, back);
     let mut out = BoardPins::default();

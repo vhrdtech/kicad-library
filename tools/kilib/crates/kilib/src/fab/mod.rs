@@ -495,7 +495,7 @@ fn layout_with_floor(shape: &Shape, floor: f64) -> Placement {
     Placement { x, y, angle, size: MIN_SIZE, clean: false }
 }
 
-/// Where the designator or Value goes: [`layout_with_floor`] down to [`TINY_SIZE`].
+/// Where the designator or Value goes: `layout_with_floor` down to [`TINY_SIZE`].
 pub fn layout(shape: &Shape) -> Placement {
     layout_with_floor(shape, TINY_SIZE)
 }
@@ -568,9 +568,9 @@ pub fn opposite(edge: Edge) -> Edge {
 /// [`crate::lint::layout::IMPORTANT`] never overlap. All four edges are tried, the text level along a longer edge
 /// and turned to read top to bottom at a shorter one wherever that gives larger text: the band
 /// along a passive's long edge is thin, the ends beyond its pads have more room. The largest size wins; a tie
-/// keeps `prefer`, its opposite, then the other pair's two ([`edge_order`]). With `keep` set `prefer` is taken as
+/// keeps `prefer`, its opposite, then the other pair's two (`edge_order`). With `keep` set `prefer` is taken as
 /// soon as the note fits there at all (the opposite side of the other note), and the others only where it does
-/// not. Where none of the four has room, the legacy centred placement instead ([`layout_with_floor`] down to
+/// not. Where none of the four has room, the legacy centred placement instead (`layout_with_floor` down to
 /// [`NOTE_TINY_SIZE`], `avoid` not counted there: a note alone on an edgeless body still just centres). The edge
 /// is `None` on that fallback.
 pub fn layout_note(
