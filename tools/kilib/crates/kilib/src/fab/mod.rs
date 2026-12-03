@@ -316,12 +316,20 @@ pub struct Shape {
     /// The largest size the text takes: [`MAX_SIZE`] in the library, [`BOARD_REF_SIZE_MAX`] or
     /// [`BOARD_VALUE_SIZE_MAX`] on a board.
     pub size_max: f64,
+    /// The drawing on the part's Body layer ([`layers::BODY`]), each line with its stroke: on a board, text off the
+    /// fab body never crosses it.
+    pub body_lines: Vec<Prim>,
 }
 
 impl Shape {
     /// The angle a vertical text is written at: reading top to bottom ([`crate::reading::vertical`]).
     pub fn vertical(&self) -> f64 {
         crate::reading::vertical(self.back)
+    }
+
+    /// The angle along the region's longer side: vertical where it is taller than wide, else level.
+    pub fn along(&self) -> f64 {
+        if self.region.h() > self.region.w() + EPS { self.vertical() } else { 0.0 }
     }
 
     /// The body's centre, rounded the way it is written.
@@ -490,9 +498,18 @@ fn layout_with_floor(shape: &Shape, floor: f64) -> Placement {
             return p;
         }
     }
-    let angle = if shape.region.h() > shape.region.w() + EPS { shape.vertical() } else { 0.0 };
-    let (x, y) = shape.anchor(shape.centre(), angle, MIN_SIZE);
-    Placement { x, y, angle, size: MIN_SIZE, clean: false }
+    unfitted(shape)
+}
+
+/// Text that fits nowhere: on the body's centre at [`MIN_SIZE`], turned along the body, not clean.
+fn unfitted(shape: &Shape) -> Placement {
+    centred(shape, shape.along(), MIN_SIZE)
+}
+
+/// The text centred on the body at `angle` and `size`, not clean.
+fn centred(shape: &Shape, angle: f64, size: f64) -> Placement {
+    let (x, y) = shape.anchor(shape.centre(), angle, size);
+    Placement { x, y, angle, size, clean: false }
 }
 
 /// Where the designator or Value goes: `layout_with_floor` down to [`TINY_SIZE`].
@@ -1004,6 +1021,9 @@ pub fn read_node(fp: &Node, id: &str, board: bool) -> Footprint {
         layer_graphics(fp, ref_layer).flat_map(|g| graphic_prims(g, stroke_width(g))).collect()
     };
     let ref_stroke = layer_graphics(fp, ref_layer).map(stroke_width).fold(0.0, f64::max);
+    let body_lines: Vec<Prim> = layer_graphics(fp, layers::side_of(layers::BODY, back))
+        .flat_map(|g| graphic_prims(g, stroke_width(g)))
+        .collect();
     let own = !ref_lines.is_empty();
     let mut graphics = if own { ref_lines.clone() } else { lines.clone() };
     let text_layers = if ref_layer == fab {
@@ -1055,6 +1075,7 @@ pub fn read_node(fp: &Node, id: &str, board: bool) -> Footprint {
         courtyard: crty.map(|(_, inner)| inner).filter(|_| body_from != BodyFrom::Courtyard),
         font: Font::Mono,
         size_max: MAX_SIZE,
+        body_lines,
     });
     let values = library_values(class, name).iter().map(|t| t.to_string()).collect();
     Footprint { back, class, reference, value, values, ref_texts, fab_widths, shape }
@@ -1588,7 +1609,7 @@ fn roomier_texts(
     order.sort_by(|a, b| a.1.total_cmp(&b.1).then_with(|| a.2.cmp(b.2)));
     for (i, _, _) in order {
         if let Ok((shape, p, _)) = &mut texts[i] {
-            *p = around.roomier(i, frames[i], shape, *p);
+            *p = around.roomier(i, frames[i], shape);
         }
     }
     texts

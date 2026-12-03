@@ -306,8 +306,11 @@ Examples:
     /// footprint on that board whose Reference is already on its designator layer gets its own designator fitted
     /// the same way, at most 0.6 mm, and a real part whose Value is on Value its own value, at most 0.4 mm (a short
     /// one gets larger text; a real part whose body holds either only small takes its courtyard or free board beside
-    /// it where the text grows, plainly nearer it than any other part, values clear of other values and designators
-    /// of other designators); only the properties' position, angle, face, size and thickness change. A
+    /// it where the text grows, plainly nearer it than any other part). A real part's text never crosses another
+    /// part's Body drawing or courtyard, nor its own Body drawing, and keeps clear of the texts of its kind (values of
+    /// values, designators of designators); one that fits nowhere sits on its body's centre at 0.2 mm down to
+    /// 0.15 mm, clear of the others where it can. Only the properties' position, angle, face, size and thickness
+    /// change. A
     /// Layout_Critical or Layout_Important note, in the stroke font, that is
     /// set (from the schematic) is fitted to its own text the same way, on Crit or Imp, but down to 0.05 mm (a
     /// short note reads fine much smaller than a designator, and fitting it on the body matters more) before it

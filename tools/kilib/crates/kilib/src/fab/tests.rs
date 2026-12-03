@@ -557,10 +557,15 @@ fn every_designator_reads_left_to_right_or_top_to_bottom_on_each_side() {
 /// A board with a crowded 0402 (a mark across its body leaves room for small text only) at each of `at`, named
 /// `R1`, `R2`, ..., inside a 20 mm square edge.
 fn crowded_board(at: &[(f64, f64)]) -> String {
+    crowded_board_with(at, "")
+}
+
+/// [`crowded_board`] with `extra` drawn in each footprint.
+fn crowded_board_with(at: &[(f64, f64)], extra: &str) -> String {
     let pads = [(-0.48, 0.0, 0.56, 0.62), (0.48, 0.0, 0.56, 0.62)];
     let mark = "\t(fp_line\n\t\t(start 0 -0.25)\n\t\t(end 0 0.25)\n\t\t(stroke\n\t\t\t(width 0.05)\n\t\t\t(type solid)\n\t\t)\n\t\t(layer \"F.Fab\")\n\t)\n";
     let crtyd = crtyd_rect(1.0, 0.5, 0.25, false);
-    let (_, lib) = changed(&with_drawing(1.0, 0.5, &pads, "F.Fab", &[], &format!("{mark}{crtyd}")));
+    let (_, lib) = changed(&with_drawing(1.0, 0.5, &pads, "F.Fab", &[], &format!("{mark}{crtyd}{extra}")));
     let mut board = String::from("(kicad_pcb\n");
     board += "\t(gr_rect\n\t\t(start 0 0)\n\t\t(end 20 20)\n\t\t(stroke\n\t\t\t(width 0.05)\n\t\t\t(type solid)\n\t\t)\n\t\t(layer \"Edge.Cuts\")\n\t)\n";
     for (i, (x, y)) in at.iter().enumerate() {
@@ -687,4 +692,66 @@ fn the_library_draws_designator_and_value_in_mono_and_checks_the_face() {
     let why = check(&fp);
     assert!(why.iter().any(|w| w == "Reference not in IBM Plex Mono"), "{why:?}");
     assert!(why.iter().any(|w| w == "Value not in IBM Plex Mono"), "{why:?}");
+}
+
+/// Part `i`'s designator or value ink on `board` in board coordinates (no turn), and whether it is clean.
+fn shown_ink(board: &str, plan: &BoardPlan, i: usize, which: Shown) -> (Rect, bool) {
+    let pcb = sexpr::parse(board).unwrap();
+    let node = pcb.children("footprint").nth(i).unwrap();
+    let (shape, _, _) = board_text(node, &read_node(node, "VHRD_Resistor_SMD:R_0402", true), which).unwrap();
+    let q = match which {
+        Shown::Designator => designator(plan, i),
+        Shown::Value => value(plan, i),
+    };
+    let r = shape.text_rect(q.x, q.y, q.angle, q.size);
+    let (x, y) = xy(node.child("at").unwrap()).unwrap();
+    (Rect { x0: r.x0 + x, y0: r.y0 + y, x1: r.x1 + x, y1: r.y1 + y }, q.clean)
+}
+
+/// A Body drawing (User.5) round each crowded 0402, its leads reaching past the fab body into the courtyard.
+const LEADS_BODY: &str = "\t(fp_rect\n\t\t(start -0.7 -0.35)\n\t\t(end 0.7 0.35)\n\t\t(stroke\n\t\t\t(width 0.05)\n\t\t\t(type solid)\n\t\t)\n\t\t(fill no)\n\t\t(layer \"User.5\")\n\t)\n";
+
+#[test]
+fn board_text_stays_off_other_parts_and_labels_and_never_straddles_its_own_body() {
+    let at: Vec<(f64, f64)> =
+        (0..3).flat_map(|j| (0..3).map(move |i| (8.0 + 1.9 * f64::from(i), 8.0 + 1.4 * f64::from(j)))).collect();
+    let board =
+        crowded_board_with(&at, LEADS_BODY).replace("(property \"Value\" \"T\"", "(property \"Value\" \"100nF 50V\"");
+    let plan = plan_board(&board).unwrap();
+    let boxed = |(x, y): (f64, f64), hw: f64, hh: f64| Rect::around(x, y, hw, hh);
+    for which in [Shown::Designator, Shown::Value] {
+        let ink: Vec<(Rect, bool)> = (0..at.len()).map(|i| shown_ink(&board, &plan, i, which)).collect();
+        assert!(ink.iter().filter(|&&(_, clean)| clean).count() >= 6, "{which:?}: {:?}", plan.items);
+        for (i, &(r, _)) in ink.iter().enumerate().filter(|&(_, &(_, clean))| clean) {
+            let body = boxed(at[i], 0.7 + 0.025, 0.35 + 0.025);
+            assert!(body.contains(&r) || !body.overlaps(&r), "{which:?} {i}: {r:?} straddles its body {body:?}");
+            for (j, &(o, _)) in ink.iter().enumerate().filter(|&(j, _)| j != i) {
+                assert!(!r.overlaps(&boxed(at[j], 0.75, 0.5)), "{which:?} {i}: {r:?} on part {j}'s courtyard");
+                assert!(!r.overlaps(&o), "{which:?} {i}: {r:?} on label {j} {o:?}");
+            }
+        }
+    }
+    assert_eq!(plan_board(&plan.new).unwrap().new, plan.new, "a second run changes nothing");
+}
+
+#[test]
+fn a_value_that_fits_nowhere_stays_centred_on_its_body_clear_of_the_others() {
+    // A row of crowded 0402s 1.3 mm apart, each with a long MPN: no room for it at 0.2 mm anywhere.
+    let at: Vec<(f64, f64)> = (0..4).map(|i| (8.0 + 1.3 * f64::from(i), 10.0)).collect();
+    let board = crowded_board_with(&at, LEADS_BODY)
+        .replace("(property \"Value\" \"T\"", "(property \"Value\" \"SSM3J35AMFV,L3F\"");
+    let plan = plan_board(&board).unwrap();
+    let ink: Vec<Rect> = (0..at.len()).map(|i| shown_ink(&board, &plan, i, Shown::Value).0).collect();
+    // The two in the middle find no room; the ends find it beside the row.
+    for (i, r) in ink.iter().enumerate() {
+        let p = value(&plan, i);
+        assert_eq!(p.clean, i == 0 || i == 3, "{i}: {p:?}");
+        if !p.clean {
+            assert!(p.size >= TINY_SIZE - EPS && p.size <= MIN_SIZE + EPS, "{p:?}");
+            let (cx, cy) = r.center();
+            assert!((cx - at[i].0).abs() < 2e-3 && (cy - at[i].1).abs() < 2e-3, "{i}: {r:?} off its body's centre");
+        }
+        assert!(ink.iter().enumerate().all(|(j, o)| j == i || !r.overlaps(o)), "{i}: {ink:?}");
+    }
+    assert_eq!(plan_board(&plan.new).unwrap().new, plan.new, "a second run changes nothing");
 }

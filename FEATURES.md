@@ -202,4 +202,5 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea · 🐛 bug
   on the PC, never embedded), measured with the face's bundled glyph outlines as KiCad 10 lays them out; layout
   notes and pin numbers keep the stroke font; `kilib designators` checks and writes the face. On a board (`--board`)
   designators are at most 0.6 mm and values 0.4 mm, and a Value its body holds only small takes the LIB-12 room
-  search beside the part, clear of other values
+  search beside the part, clear of other values. There a real part's text never crosses another part's Body
+  drawing or courtyard, a text of its kind or its own Body drawing; one that fits nowhere stays centred on its body
