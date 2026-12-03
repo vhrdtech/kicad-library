@@ -5,7 +5,7 @@
 	(descr "Shielded power inductor, body 2.0 x 1.6 x 1.2 mm, land from Bourns SRN2010 datasheet (REV. 12/14, p.1): recommended layout 2.4 / 0.8 / 1.8 (span / gap / width), fits Bourns SRN2010/2012, TDK VLS201610CX-1/201612CX-1, VLS201610HBX-1/201612HBX-1, Würth WE-LQS 2010 (74404020...), Sunlord WPN201610H/HS/M/U, WPN201612H, model by kilib model chip")
 	(tags "inductor power shielded")
 	(property "Reference" "REF**"
-		(at 0 -0.054 0)
+		(at 0 0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "L_Shielded_2.0x1.6mm_H1.2"
-		(at 0 -0.054 0)
+		(at 0 0.033 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

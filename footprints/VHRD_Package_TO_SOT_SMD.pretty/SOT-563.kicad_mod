@@ -5,7 +5,7 @@
 	(descr "SOT, 6 Pin (https://www.jedec.org/system/files/docs/MO-293B.pdf)")
 	(tags "SOT TO_SOT_SMD JEDEC-MO-293-UAAD Texas-DRL-6")
 	(property "Reference" "REF**"
-		(at 0.042 0 270)
+		(at 0.014 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "SOT-563"
-		(at 0.026 0 270)
+		(at -0.016 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

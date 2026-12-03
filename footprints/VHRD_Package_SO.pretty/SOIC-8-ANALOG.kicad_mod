@@ -5,7 +5,7 @@
 	(layer "F.Cu")
 	(tags "SOIC SO")
 	(property "Reference" "REF**"
-		(at 0.119 0 270)
+		(at 0.041 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "22f8d2d9-c4a2-4241-a843-bbb069b8a41e")
@@ -18,7 +18,7 @@
 		)
 	)
 	(property "Value" "SOIC-8-ANALOG"
-		(at 0.083 0 270)
+		(at -0.052 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "f2335a8f-2dff-4020-82f2-78815611867b")

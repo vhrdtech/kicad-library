@@ -6,7 +6,7 @@
 	(descr "SOIC-4 (DFG0004A), TI ISOM8600")
 	(tags "SOIC DFG0004A ISOM8600")
 	(property "Reference" "REF**"
-		(at 0 -0.119 0)
+		(at 0 -0.041 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "bbcc2925-a804-47f2-9c98-592f1e6de6fb")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "SOIC4_DFG_TEX"
-		(at 0 -0.083 0)
+		(at 0 0.052 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "a0868f74-eb47-458e-9677-5f4c613e0416")

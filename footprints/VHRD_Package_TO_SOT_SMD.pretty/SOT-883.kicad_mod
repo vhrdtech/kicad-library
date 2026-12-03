@@ -6,7 +6,7 @@
 	(descr "SOT-883, https://assets.nexperia.com/documents/outline-drawing/SOT883.pdf")
 	(tags "SOT-883")
 	(property "Reference" "REF**"
-		(at 0 -0.026 0)
+		(at 0 -0.009 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "c7eeb668-4f75-40f6-8ab9-6211e26a289c")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "SOT-883"
-		(at 0 -0.024 0)
+		(at 0 0.015 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "e13ac711-4f0e-4ec8-822d-2fa31135cbb6")

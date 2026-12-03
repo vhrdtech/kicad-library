@@ -5,7 +5,7 @@
 	(descr "Resistor SMD 1206 (3216 Metric), IPC-7351 nominal land, body 3.2 x 1.6 x 0.55 mm (height 0.55 mm), model by kilib model chip")
 	(tags "resistor")
 	(property "Reference" "REF**"
-		(at 0 -0.083 0)
+		(at 0 0.052 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "R_1206_3216Metric_H0.55"
-		(at 0 -0.107 0)
+		(at 0 0.066 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at -1.181 0 270)
+		(at -1.159 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "ab7e78a5-adeb-4a19-bd32-a3f53b38c3a6")
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "MEM2061"
-		(at -1.181 0 270)
+		(at -1.174 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "0e516f70-448b-4816-94dc-116d8fa6572a")

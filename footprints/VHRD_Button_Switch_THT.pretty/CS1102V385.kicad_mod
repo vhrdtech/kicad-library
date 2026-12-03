@@ -6,7 +6,7 @@
 	(descr "Tactile switch, THT, CS1102V3.85F100")
 	(tags "CS1102 tactile switch")
 	(property "Reference" "S**"
-		(at 0 -2.39 0)
+		(at 0 -2.312 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "24d6235f-241f-423b-b429-30145c4599e4")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "CS1102V385"
-		(at 0 -2.39 0)
+		(at 0 -2.197 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "914599f1-7eec-457e-a192-3ac47c06a22e")

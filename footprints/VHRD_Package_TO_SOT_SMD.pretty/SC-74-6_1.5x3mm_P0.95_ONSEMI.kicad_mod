@@ -5,20 +5,20 @@
 	(layer "F.Cu")
 	(tags "SC-74 TO_SOT_SMD")
 	(property "Reference" "REF**"
-		(at 0.071 0 270)
+		(at 0.027 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "bb9a71ce-12e6-4f5c-b07e-95673e9f5f40")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.6 0.6)
-				(thickness 0.09)
+				(size 0.65 0.65)
+				(thickness 0.098)
 			)
 		)
 	)
 	(property "Value" "SC-74-6_1.5x3mm_P0.95"
-		(at 0.048 0 270)
+		(at -0.029 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "b963891f-ad5f-46c3-9747-9c8a55ad77af")

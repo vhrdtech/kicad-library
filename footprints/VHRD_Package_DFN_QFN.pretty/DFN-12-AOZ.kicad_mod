@@ -6,7 +6,7 @@
 	(descr "DFN12, 3x3, 0.5P (AOS AOZ1375DI land pattern)")
 	(tags "DFN 0.65")
 	(property "Reference" "REF**"
-		(at 0 -0.077 0)
+		(at 0 -0.027 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "1c13f003-09a2-40c5-a7cc-0ba9f31f390f")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "DFN-12-AOZ"
-		(at 0 -0.048 0)
+		(at 0 0.029 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "ecf54cc8-4c0d-41ad-818a-2637f6fcac46")

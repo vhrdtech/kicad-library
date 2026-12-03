@@ -6,20 +6,20 @@
 	(descr "SC-70-6 SOT-363 2x1.25mm P0.65mm, TI DCK0006A (drawing 4214835/D), land from TI's example board layout, SCES515N page 40 (https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf#page=40)")
 	(tags "DCK0006A SC-70-6 SOT-363 SC-88 TO_SOT_SMD")
 	(property "Reference" "REF**"
-		(at 0.048 0 270)
+		(at 0.019 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "2d2884bb-e511-444c-84e6-07905d324975")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.4 0.4)
-				(thickness 0.06)
+				(size 0.45 0.45)
+				(thickness 0.068)
 			)
 		)
 	)
 	(property "Value" "TI_DCK0006A_SC-70-6"
-		(at 0.033 0 270)
+		(at -0.021 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "6d0c92ff-3176-48e8-903c-3845836aaea6")

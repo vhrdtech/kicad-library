@@ -6,7 +6,7 @@
 	(descr "Spring-loaded pin, SMD, Mill-Max 0986-1-15-20-76")
 	(tags "0986-1-15-20-76 Mill-Max spring pin pogo")
 	(property "Reference" "REF**"
-		(at 1.245 -0.119 0)
+		(at 1.245 -0.041 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "fd473d74-453d-4b3c-b9f8-a75bc285623f")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "0986-1-15-20-76"
-		(at 1.245 -0.095 0)
+		(at 1.245 0.059 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "68944f39-2fbd-41b3-9f72-3dfd96ab5619")

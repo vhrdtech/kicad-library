@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at 0 -0.125 0)
+		(at 0 -0.047 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "daec98a3-6a4b-488a-91d5-3ee3ae5d4f8d")
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "PA1134NL"
-		(at 0 -0.125 0)
+		(at 0 0.068 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "9484430e-d02b-48a7-80d2-e7b91591baff")

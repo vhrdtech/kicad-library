@@ -6,7 +6,7 @@
 	(descr "PowerPAD SOIC8 TI, Add thermal vias manually!")
 	(tags "SOIC SO")
 	(property "Reference" "REF**"
-		(at 0.119 0 270)
+		(at 0.041 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "fba715d8-bc49-400b-a63f-ff02988f5685")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "SOIC-8-1EP_TI_NOVIA"
-		(at 0.083 0 270)
+		(at -0.052 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "631f6aad-ae07-41b7-ba14-c7ae5a417da8")

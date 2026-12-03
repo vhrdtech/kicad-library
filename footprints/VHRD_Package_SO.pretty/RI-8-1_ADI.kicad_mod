@@ -6,7 +6,7 @@
 	(descr "SOIC-8 wide body (RI-8-1), Analog Devices ADM3050E")
 	(tags "SOIC RI-8-1 ADM3050E")
 	(property "Reference" "REF**"
-		(at 0 -0.119 0)
+		(at 0 -0.041 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "949357a1-475d-4b9d-af0d-bb4378de0c80")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "RI-8-1_ADI"
-		(at 0 -0.119 0)
+		(at 0 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "816995b2-17a1-4cdc-90bd-d3c23ca4f178")

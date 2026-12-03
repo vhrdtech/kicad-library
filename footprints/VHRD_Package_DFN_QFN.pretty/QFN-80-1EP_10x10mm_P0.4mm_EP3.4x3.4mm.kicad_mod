@@ -6,7 +6,7 @@
 	(descr "QFN, 80 Pin (https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf), generated with kicad-footprint-generator ipc_noLead_generator.py")
 	(tags "QFN NoLead")
 	(property "Reference" "REF**"
-		(at 0 -0.119 0)
+		(at 0 -0.041 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "75ea009b-2644-4ecb-839f-b16f3e7c8b26")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm"
-		(at 0 -0.119 0)
+		(at 0 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "bfd6087b-ab2a-4824-a54b-8941e0a7dc34")

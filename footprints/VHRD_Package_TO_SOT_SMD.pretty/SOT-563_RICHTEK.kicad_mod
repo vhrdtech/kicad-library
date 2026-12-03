@@ -6,7 +6,7 @@
 	(descr "SOT, 6 Pin (https://www.jedec.org/system/files/docs/MO-293B.pdf), generated with kicad-footprint-generator ipc_gullwing_generator.py")
 	(tags "SOT TO_SOT_SMD JEDEC-MO-293-UAAD Texas-DRL-6")
 	(property "Reference" "REF**"
-		(at 0.042 0 270)
+		(at 0.014 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "397f6c3a-9cc6-4091-886d-a11cae0003de")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "SOT-563_RICHTEK"
-		(at 0.026 0 270)
+		(at -0.016 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "bd24207b-4f6f-41cd-b9cb-83cc8554e2dc")

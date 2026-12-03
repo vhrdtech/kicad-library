@@ -6,7 +6,7 @@
 	(descr "Solid-state relay, M package, IXYS CPC1966B")
 	(tags "CPC1966B solid state relay SSR")
 	(property "Reference" "REF**"
-		(at 0 -0.119 0)
+		(at 0 -0.041 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "340230d4-3acd-47e7-ba73-1df2494c3d9a")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "CPC1966B_IXY"
-		(at 0 -0.119 0)
+		(at 0 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "d78bac5b-9124-44db-9431-f183d4caff03")

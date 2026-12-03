@@ -5,7 +5,7 @@
 	(descr "VQFN, 16 Pin (http://www.ti.com/lit/ds/sbos354a/sbos354a.pdf, JEDEC MO-220 variant VEED-6)")
 	(tags "VQFN NoLead")
 	(property "Reference" "REF**"
-		(at 0 -0.077 0)
+		(at 0 -0.027 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "VQFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm"
-		(at 0 -0.048 0)
+		(at 0 0.029 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

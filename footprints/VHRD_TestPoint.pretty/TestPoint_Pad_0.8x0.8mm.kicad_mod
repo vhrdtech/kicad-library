@@ -6,7 +6,7 @@
 	(descr "SMD rectangular pad as test Point, square 0.8x0.8mm")
 	(tags "test point SMD pad")
 	(property "Reference" "REF**"
-		(at 0 -0.023 0)
+		(at 0 0.014 0)
 		(unlocked yes)
 		(layer "User.9")
 		(uuid "041f6281-d71a-4e8d-a382-f6d9ed1af946")

@@ -5,7 +5,7 @@
 	(descr "Resistor SMD 0201 (0603 Metric), IPC-7351 nominal land, body 0.6 x 0.3 x 0.23 mm (height 0.23 mm), model by kilib model chip")
 	(tags "resistor")
 	(property "Reference" "REF**"
-		(at 0 -0.024 0)
+		(at 0 0.015 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "R_0201_0603Metric_H0.23"
-		(at 0 -0.018 0)
+		(at 0 0.011 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

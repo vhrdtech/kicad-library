@@ -6,7 +6,7 @@
 	(descr "Board-to-board plug, 4+2 contacts, P0.35mm, Hirose BM50U-4DP/2-0.35V(53)")
 	(tags "BM50U-4DP board-to-board plug")
 	(property "Reference" "REF**"
-		(at 0 -0.089 0)
+		(at 0 -0.031 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "c0b15ac9-59e6-4fc9-b47a-470a60e49234")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "CONN_BM50U-4DP/2-0.35V53_HIR"
-		(at 0 -0.059 0)
+		(at 0 0.037 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "c826f985-a85f-45b3-a571-2402ea7efa04")

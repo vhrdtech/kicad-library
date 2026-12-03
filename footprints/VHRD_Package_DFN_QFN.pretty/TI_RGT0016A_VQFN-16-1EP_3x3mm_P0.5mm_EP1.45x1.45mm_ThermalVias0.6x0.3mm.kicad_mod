@@ -5,7 +5,7 @@
 	(descr "VQFN-16-1EP 3x3mm P0.5mm EP1.45x1.45mm, TI RGT0016A (drawing 4219032/A), land from TI's example board layout, SCPS192E page 41 (https://www.ti.com/lit/ds/symlink/tca6408a.pdf#page=41); 1 tented 0.6/0.3 mm thermal via in the exposed pad")
 	(tags "RGT0016A VQFN NoLead")
 	(property "Reference" "REF**"
-		(at 0 -0.077 0)
+		(at 0 -0.027 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "TI_RGT0016A_VQFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm"
-		(at 0 -0.048 0)
+		(at 0 0.029 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

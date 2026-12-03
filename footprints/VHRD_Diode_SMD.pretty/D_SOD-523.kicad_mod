@@ -6,7 +6,7 @@
 	(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
 	(tags "Diode SOD523")
 	(property "Reference" "REF**"
-		(at 0.473 0 270)
+		(at 0.386 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "ead614b3-7041-494c-b2fd-2b6f94b71e55")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "D_SOD-523"
-		(at 0 -0.024 0)
+		(at 0 0.015 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "da652859-cdfc-4c2f-b89f-a0a4e848eef4")

@@ -6,7 +6,7 @@
 	(descr "SMD Solder Jumper, 0402")
 	(tags "net tie solder jumper bridged")
 	(property "Reference" "REF**"
-		(at 0 -0.042 0)
+		(at 0 0.026 0)
 		(unlocked yes)
 		(layer "User.11")
 		(uuid "7e665f20-2274-46c5-b843-429dec3d10e8")

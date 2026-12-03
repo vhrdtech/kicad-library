@@ -6,7 +6,7 @@
 	(descr "Tag-Connect programming header; http://www.tag-connect.com/Materials/TC2050-IDC-430%20Datasheet.pdf")
 	(tags "tag connect programming header pogo pins")
 	(property "Reference" "REF**"
-		(at -0.375 -0.119 0)
+		(at -0.375 -0.041 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "fba54e13-284d-4206-8c45-4be2fd185a31")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "TC2050-IDC-FP"
-		(at -0.375 -0.119 0)
+		(at -0.375 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "afd5401f-d2d7-4c79-b75e-29364200fc5d")

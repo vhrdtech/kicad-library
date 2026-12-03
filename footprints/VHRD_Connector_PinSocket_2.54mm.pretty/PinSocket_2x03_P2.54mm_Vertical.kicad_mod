@@ -5,7 +5,7 @@
 	(descr "Through hole straight socket strip, 2x03, 2.54mm pitch, double rows (from Kicad 4.0.7), script generated")
 	(tags "Through hole socket strip THT 2x03 2.54mm double row")
 	(property "Reference" "REF**"
-		(at -1.27 2.421 0)
+		(at -1.27 2.499 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "PinSocket_2x03_P2.54mm_Vertical"
-		(at -1.151 2.54 270)
+		(at -1.344 2.54 270)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

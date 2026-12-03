@@ -6,7 +6,7 @@
 	(descr "USB Type-C plug, SMD, PLUG-USBC-241SMT-4BC2SS")
 	(tags "USB C Type-C plug")
 	(property "Reference" "REF**"
-		(at 0 3.476 0)
+		(at 0 3.554 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "f7aedbaa-4c3e-4fdd-9d38-9528ba47ef4f")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "PLUG-USBC-241SMT-4BC2SS"
-		(at 0 3.476 0)
+		(at 0 3.669 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "addefd5d-21be-4e4f-a4b1-87c31c26362d")

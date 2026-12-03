@@ -6,7 +6,7 @@
 	(descr "Tactile switch, SMD, C&K KSS331G LFS")
 	(tags "KSS331GLFS tactile switch")
 	(property "Reference" "REF**"
-		(at 0 0.287 0)
+		(at 0 0.365 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "cfaee50a-326d-4140-aa65-d8259c03b6ac")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "SW_KSS3"
-		(at 0 0.287 0)
+		(at 0 0.48 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "ae9383c9-8545-4c4d-b59a-ee7b021248d3")

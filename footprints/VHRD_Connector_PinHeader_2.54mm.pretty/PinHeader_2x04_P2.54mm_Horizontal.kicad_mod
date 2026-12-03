@@ -6,28 +6,28 @@
 	(descr "Through hole angled pin header, 2x04, 2.54mm pitch, 6mm pin length, double rows")
 	(tags "Through hole angled pin header THT 2x04 2.54mm double row")
 	(property "Reference" "REF**"
-		(at 6.195 3.81 270)
+		(at 6.157 3.81 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "f4e31baf-be0b-4abd-95a2-03aab2219cff")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.55 0.55)
-				(thickness 0.083)
+				(size 0.65 0.65)
+				(thickness 0.098)
 			)
 		)
 	)
 	(property "Value" "PinHeader_2x04_P2.54mm_Horizontal"
-		(at 6.195 3.81 270)
+		(at 6.071 3.81 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "f6103b8a-4388-4824-8adf-91bebdc54b3c")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.55 0.55)
-				(thickness 0.083)
+				(size 0.8 0.8)
+				(thickness 0.12)
 			)
 		)
 	)

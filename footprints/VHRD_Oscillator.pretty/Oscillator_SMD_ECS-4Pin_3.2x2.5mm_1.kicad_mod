@@ -5,7 +5,7 @@
 	(layer "F.Cu")
 	(tags "SMD SMT crystal oscillator symmetric")
 	(property "Reference" "REF**"
-		(at 0 -0.089 0)
+		(at 0 -0.031 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "5afc384d-e1cc-4b9a-bf54-1efe0ddf1180")
@@ -18,7 +18,7 @@
 		)
 	)
 	(property "Value" "Oscillator_SMD_ECS-4Pin_3.2x2.5mm_1"
-		(at 0 -0.054 0)
+		(at 0 0.033 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "5e33e577-92d0-4cee-a432-07e1e580761d")

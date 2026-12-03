@@ -6,7 +6,7 @@
 	(descr "Socket, 6 positions, center strip contacts, SMD, Panasonic AXF361500")
 	(tags "AXF361500 socket center strip")
 	(property "Reference" "REF**"
-		(at 0 -0.119 0)
+		(at 0 -0.041 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "19b518fe-9b4e-4cba-82b5-70fe402eaf34")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "AXF361500A"
-		(at 0 -0.077 0)
+		(at 0 0.048 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "64ffae7c-1f52-4730-8dd5-e49959ef2705")

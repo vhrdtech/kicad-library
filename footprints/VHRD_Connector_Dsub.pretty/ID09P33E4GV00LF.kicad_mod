@@ -5,7 +5,7 @@
 	(layer "F.Cu")
 	(tags "9-pin D-Sub connector horizontal angled 90deg THT male")
 	(property "Reference" "REF**"
-		(at 0 7.451 0)
+		(at 0 7.529 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "ca94a43d-267c-4e7b-b4f1-873572f7c328")
@@ -18,7 +18,7 @@
 		)
 	)
 	(property "Value" "ID09P33E4GV00LF"
-		(at 0 7.451 0)
+		(at 0 7.644 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "d8beb49c-3971-43f5-8250-537fc0833125")

@@ -5,7 +5,7 @@
 	(layer "F.Cu")
 	(tags "BGA 201 0.65")
 	(property "Reference" "REF**"
-		(at 0 -0.119 0)
+		(at 0 -0.041 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "9687bc23-7d93-4373-b2d2-c923ce02c076")
@@ -18,7 +18,7 @@
 		)
 	)
 	(property "Value" "UFBGA-201_10x10mm_Layout15x15_P0.65mm"
-		(at 0 -0.119 0)
+		(at 0 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "01fcd076-a2cf-4b07-82c1-de251baf7493")

@@ -5,7 +5,7 @@
 	(descr "Resistor SMD 0805 (2012 Metric), IPC-7351 nominal land, body 2.0 x 1.25 x 0.55 mm (height 0.55 mm), model by kilib model chip")
 	(tags "resistor")
 	(property "Reference" "REF**"
-		(at 0 -0.054 0)
+		(at 0 0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "R_0805_2012Metric_H0.55"
-		(at 0 -0.065 0)
+		(at 0 0.04 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

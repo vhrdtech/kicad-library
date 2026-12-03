@@ -6,7 +6,7 @@
 	(descr "Capacitor SMD 1812 (4532 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 	(tags "capacitor")
 	(property "Reference" "REF**"
-		(at 0 -0.119 0)
+		(at 0 0.074 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "de96c565-047b-4547-81b6-6ac3613be0c1")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "C_2211_5728Metric"
-		(at 0 -0.119 0)
+		(at 0 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "c6b02b7a-ee61-421b-bc1e-2ec2818dff85")

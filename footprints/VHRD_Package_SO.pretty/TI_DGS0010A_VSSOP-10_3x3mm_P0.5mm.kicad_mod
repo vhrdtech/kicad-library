@@ -6,7 +6,7 @@
 	(descr "VSSOP-10 3x3mm P0.5mm, TI DGS0010A (drawing 4221984/A), land from TI's example board layout, SLYS023A page 45 (https://www.ti.com/lit/ds/symlink/ina229.pdf#page=45)")
 	(tags "DGS0010A VSSOP MSOP SO")
 	(property "Reference" "REF**"
-		(at 0 -0.077 0)
+		(at 0 -0.027 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "b6777d3e-a81f-4fd3-a936-1c111dc46186")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "TI_DGS0010A_VSSOP-10_3x3mm_P0.5mm"
-		(at 0 -0.048 0)
+		(at 0 0.029 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "e517db89-d31e-4059-a059-605a1f127fbe")

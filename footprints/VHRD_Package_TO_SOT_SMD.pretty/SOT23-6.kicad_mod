@@ -6,7 +6,7 @@
 	(descr "SOT23-6, 2.8x3mm, P0.95mm")
 	(tags "TSOT-23-6 MK06A TSOT-6 TSOT26")
 	(property "Reference" "REF**"
-		(at 0.077 0 270)
+		(at 0.027 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "d279d89d-5131-4f8b-854f-d040bcf5ea51")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "SOT23-6"
-		(at 0.048 0 270)
+		(at -0.029 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "8f43e870-5d6a-4aa1-b05c-82c8352419ad")

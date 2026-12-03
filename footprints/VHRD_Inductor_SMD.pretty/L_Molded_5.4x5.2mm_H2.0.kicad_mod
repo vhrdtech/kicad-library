@@ -5,7 +5,7 @@
 	(descr "Molded power inductor, body 5.4 x 5.2 x 2.0 mm, land from Cyntec VCMT053T datasheet (CYNVC-176-012 A1, Mar 2018, p.1): recommended land 6.0 / 2.2 / 3.3 (span / gap / width); the most conservative land, same gap as Bourns SRP5020TA and Sunlord MWSA, fits Cyntec VCMT053T (5.45x5.25), Bourns SRP5020TA/5030T (5.7x5.2), Sunlord MWSA 5.4x5.2 body, TDK SPM5020-LR (5.4x5.1), SPM5030 (5.2x5.0), model by kilib model chip")
 	(tags "inductor power molded")
 	(property "Reference" "REF**"
-		(at 0 -0.119 0)
+		(at 0 0.074 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "L_Molded_5.4x5.2mm_H2.0"
-		(at 0 -0.119 0)
+		(at 0 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

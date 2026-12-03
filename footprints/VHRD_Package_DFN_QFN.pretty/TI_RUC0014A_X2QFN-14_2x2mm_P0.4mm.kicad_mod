@@ -6,7 +6,7 @@
 	(descr "X2QFN-14 2x2mm P0.4mm, TI RUC0014A (drawing 4220584/A), land from TI's example board layout, SBOS833R page 92 (https://www.ti.com/lit/ds/symlink/tlv9001.pdf#page=92)")
 	(tags "RUC0014A X2QFN S-PX2QFN NoLead")
 	(property "Reference" "REF**"
-		(at 0 -0.054 0)
+		(at 0 -0.019 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "803b519b-dd15-41f9-a51d-4534e882a0ba")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "TI_RUC0014A_X2QFN-14_2x2mm_P0.4mm"
-		(at 0 -0.033 0)
+		(at 0 0.021 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "5ac5c654-4263-49c3-ba92-454cf25f2ca2")

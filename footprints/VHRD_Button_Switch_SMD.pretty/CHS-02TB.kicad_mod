@@ -6,7 +6,7 @@
 	(descr "DIP switch, SPST, 2 positions, slide, SMD, Nidec CHS-02TB")
 	(tags "CHS-02TB DIP switch slide")
 	(property "Reference" "REF**"
-		(at 0 -0.141 0)
+		(at 0 -0.063 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "53404f41-0c55-449a-b276-deefb6dbca9b")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "CHS-02TB"
-		(at 0 -0.111 0)
+		(at 0 0.033 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "c12902bb-4499-47c8-9d06-9f56fbca407a")

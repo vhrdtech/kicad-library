@@ -5,7 +5,7 @@
 	(descr "Shielded power inductor, body 6.0 x 6.0 x 1.2 mm, land from Sunlord SWPA series datasheet (Revised 2019/04/01, p.2), SWPA6028: recommended land a 2.8 / b 1.7 / c 5.7; Würth WE-LQS 6028/6045 has the same gap and width with 1.8 pads, fits Sunlord SWPA6020S/6028S/6040S/6045S, Würth WE-LQS 6028/6045 (74404063.../64...), Bourns SRN6028C, Taiyo Yuden LSXN6060 (old NR/NRS 60xx), TDK VLS6045EX, model by kilib model chip")
 	(tags "inductor power shielded")
 	(property "Reference" "REF**"
-		(at 0 -0.119 0)
+		(at 0 0.074 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "L_Shielded_6.0x6.0mm_H1.2"
-		(at 0 -0.119 0)
+		(at 0 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

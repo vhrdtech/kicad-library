@@ -6,7 +6,7 @@
 	(descr "4-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils)")
 	(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 	(property "Reference" "REF**"
-		(at 3.81 1.151 0)
+		(at 3.81 1.229 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "ed365f64-1a53-41b9-ab8f-bc077c00c3e0")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "DIP-4_W7.62mm-PS2911"
-		(at 3.81 1.163 0)
+		(at 3.81 1.336 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "e254f5db-26f7-457d-9d2b-6c11247c0e60")

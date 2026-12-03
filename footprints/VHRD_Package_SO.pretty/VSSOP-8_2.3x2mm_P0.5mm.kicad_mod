@@ -5,7 +5,7 @@
 	(descr "VSSOP, 8 Pin (https://www.jedec.org/standards-documents/docs/mo-187-f)")
 	(tags "VSSOP SO JEDEC-MO-187-CA Texas_DCU0008A")
 	(property "Reference" "REF**"
-		(at 0 -0.059 0)
+		(at 0 -0.021 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "VSSOP-8_2.3x2mm_P0.5mm"
-		(at 0 -0.036 0)
+		(at 0 0.022 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

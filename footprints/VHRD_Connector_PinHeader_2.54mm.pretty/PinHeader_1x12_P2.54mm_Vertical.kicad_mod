@@ -6,7 +6,7 @@
 	(descr "Through hole straight pin header, 1x12, 2.54mm pitch, single row")
 	(tags "Through hole pin header THT 1x12 2.54mm single row")
 	(property "Reference" "REF**"
-		(at 0.119 13.97 270)
+		(at 0.041 13.97 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "d56c30a9-d64f-4db9-8ee2-7c4a240d6979")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "PinHeader_1x12_P2.54mm_Vertical"
-		(at 0.119 13.97 270)
+		(at -0.074 13.97 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "28d67f67-56e9-4b03-9c56-29011e211dce")

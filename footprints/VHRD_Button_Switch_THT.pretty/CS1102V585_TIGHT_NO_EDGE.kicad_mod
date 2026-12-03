@@ -6,7 +6,7 @@
 	(descr "Tactile switch, THT, CS1102V5.85F260, tight courtyard, no edge")
 	(tags "CS1102 tactile switch")
 	(property "Reference" "S**"
-		(at 0 -1.39 0)
+		(at 0 -1.312 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "bc604176-64d5-4624-a473-b15e4bc72920")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "CS1102V585_TIGHT"
-		(at 0 -1.39 0)
+		(at 0 -1.197 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "0d870033-0da1-47e5-8139-fd772ac175c7")

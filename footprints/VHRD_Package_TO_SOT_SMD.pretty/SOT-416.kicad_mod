@@ -6,7 +6,7 @@
 	(descr "SOT-416, https://www.nxp.com/docs/en/package-information/SOT416.pdf")
 	(tags "SOT-416")
 	(property "Reference" "REF**"
-		(at 0.048 0 270)
+		(at 0.016 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "faa795a1-915a-4b04-861b-5d2aecbbf734")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "SOT-416"
-		(at 0.03 0 270)
+		(at -0.018 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "82fae2b5-37fc-4e2e-9cd4-d3530ee23af7")

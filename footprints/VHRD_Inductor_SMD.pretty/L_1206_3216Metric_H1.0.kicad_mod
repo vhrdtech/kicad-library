@@ -5,7 +5,7 @@
 	(descr "Inductor SMD 1206 (3216 Metric), IPC-7351 nominal land, body 3.2 x 1.6 x 1.0 mm (height 1.0 mm), model by kilib model chip")
 	(tags "inductor")
 	(property "Reference" "REF**"
-		(at 0 -0.083 0)
+		(at 0 0.052 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "L_1206_3216Metric_H1.0"
-		(at 0 -0.083 0)
+		(at 0 0.052 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

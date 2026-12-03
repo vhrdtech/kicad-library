@@ -5,7 +5,7 @@
 	(descr "Molded power inductor, body 2.5 x 2.0 x 0.6 mm, land from Murata DFE252012F reference specification (JETE243A-0017D-01, p.5): recommended PCB pattern 2.8 / 1.2 / 2.0 (span / gap / width); the same in Bourns SRP2510A, Taiyo Yuden LSAN2520 and Sunlord WPN252010U, fits Murata DFE252010F, DFE252012F/P, Bourns SRP2510A, Taiyo Yuden LSAN2520, LSEN2520 (old MAKK, MEKK), Sunlord WPN252010U/UF, TDK TFM252012ALMA, Würth WE-MAPI 2506/2508/2510/2512 (74438321.../22.../23.../24...), model by kilib model chip")
 	(tags "inductor power molded")
 	(property "Reference" "REF**"
-		(at 0 -0.065 0)
+		(at 0 0.04 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "L_Molded_2.5x2.0mm_H0.6"
-		(at 0 -0.065 0)
+		(at 0 0.04 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

@@ -6,7 +6,7 @@
 	(descr "SOT-23-6 2.9x1.6mm P0.95mm, TI DBV0006A (drawing 4214840/G), land from TI's example board layout, SBOS793H page 54 (https://www.ti.com/lit/ds/symlink/ina181.pdf#page=54)")
 	(tags "DBV0006A SOT-23-6 SOT TO_SOT_SMD")
 	(property "Reference" "REF**"
-		(at 0.077 0 270)
+		(at 0.027 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "48f71885-c93e-4652-b056-b8857b74c42b")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "TI_DBV0006A_SOT-23-6"
-		(at 0.048 0 270)
+		(at -0.029 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "ba3dc82d-07d3-4a7c-bc21-bef16006509d")

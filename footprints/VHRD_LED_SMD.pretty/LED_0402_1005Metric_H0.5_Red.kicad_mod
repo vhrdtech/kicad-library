@@ -5,7 +5,7 @@
 	(descr "LED SMD 0402 (1005 Metric), red, IPC-7351 nominal land, body 1.0 x 0.5 x 0.5 mm, model by kilib model chip")
 	(tags "LED")
 	(property "Reference" "REF**"
-		(at 0.1 -0.019 0)
+		(at 0.1 0.012 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "LED_0402_1005Metric_H0.5_Red"
-		(at 0 -0.024 0)
+		(at 0 0.015 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

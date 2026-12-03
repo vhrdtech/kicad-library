@@ -6,7 +6,7 @@
 	(descr "RJ45 jack with magnetics, 10/100BASE-T, Abracon ARJM11D7-009-AB")
 	(tags "ARJM11D7-009-AB RJ45 magnetics ethernet")
 	(property "Reference" "REF**"
-		(at 0 8.896 0)
+		(at 0 8.974 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "6db816f9-51e5-4dcf-a99c-359501d2d479")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "ARJM11D7-009-AB"
-		(at 0 8.896 0)
+		(at 0 9.089 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "1cd69c5b-9bae-40ca-915e-55600a6b8b9a")

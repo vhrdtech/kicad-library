@@ -5,7 +5,7 @@
 	(descr "Molded power inductor, body 3.2 x 2.5 x 2.0 mm, land from Murata DFE322520F reference specification (JETE243A-0040D-01, p.5): recommended PCB pattern 3.7 / 1.8 / 2.8 (span / gap / width); DFE322512F has gap 1.9, fits Murata DFE322512F/322520F, TDK TFM322512ALMA, Cyntec HMLQ32251B, model by kilib model chip")
 	(tags "inductor power molded")
 	(property "Reference" "REF**"
-		(at 0 -0.083 0)
+		(at 0 0.052 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "L_Molded_3.2x2.5mm_H2.0"
-		(at 0 -0.083 0)
+		(at 0 0.052 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

@@ -6,7 +6,7 @@
 	(descr "Infineon PG-TSLP-2-1, 1.0 x 0.6 x 0.4 mm leadless 2-pin (BAS40-02L, BAS16-02L), pad 1 cathode; land pattern and stencil from Infineon's TSLP-2-1 package overview: pads 0.35 x 0.6 at 0.65 pitch, apertures 0.275 x 0.45 (paste margin 0.015, ratio -0.15)")
 	(tags "Diode TSLP-2-1 TSLP2 leadless 1006")
 	(property "Reference" "REF**"
-		(at 0.05 -0.019 0)
+		(at 0.05 0.012 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "7db6ee4d-1c8a-4ae1-a9bf-85338943619d")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "D_TSLP-2-1"
-		(at 0 -0.024 0)
+		(at 0 0.015 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "600461cc-3e0e-4f51-9cd7-d5ee4b835d82")
