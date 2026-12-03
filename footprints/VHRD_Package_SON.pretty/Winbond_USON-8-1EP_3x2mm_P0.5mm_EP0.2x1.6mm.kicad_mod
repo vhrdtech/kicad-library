@@ -5,19 +5,19 @@
 	(descr "Winbond  USON, 8 Pin (https://www.lcsc.com/datasheet/lcsc_datasheet_2205122030_Winbond-Elec-W25Q16JVUXIQ_C2843335.pdf#page=66f)")
 	(tags "Winbond USON NoLead")
 	(property "Reference" "REF**"
-		(at -0.009 -0.023 0)
+		(at 0 -0.077 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.7 0.7)
-				(thickness 0.105)
+				(size 0.65 0.65)
+				(thickness 0.098)
 			)
 		)
 	)
 	(property "Value" "Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm"
-		(at 0.011 0.029 0)
+		(at 0 -0.048 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

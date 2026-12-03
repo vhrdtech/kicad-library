@@ -6,7 +6,7 @@
 	(descr "Pin header, 2x06, P2.54mm, right angle, SMD, Würth 610112249121")
 	(tags "610112249121 pin header right angle")
 	(property "Reference" "REF**"
-		(at -0.013 -5.533 0)
+		(at 0 -5.619 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "2d649b4f-28bd-47d6-9a17-fa7b8bec2753")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "610112249121"
-		(at 0.027 -5.426 0)
+		(at 0 -5.619 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "eeb43799-8b1c-4cb5-8635-ddf17ccf1629")

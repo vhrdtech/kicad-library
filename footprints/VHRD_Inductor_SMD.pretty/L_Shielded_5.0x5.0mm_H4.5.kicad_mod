@@ -5,7 +5,7 @@
 	(descr "Shielded power inductor, body 5.0 x 5.0 x 4.5 mm, land from Bourns SRN5040 datasheet (REV. 08/17, p.1): recommended layout 5.1 / 1.5 / 4.0 (span / pad / width); identical in TDK VLS5045EX (1.5 / 2.1 / 1.5, 4.0) and Taiyo Yuden LSXN5050 (1.5, pitch 3.6, 4.0), fits Bourns SRN5020TA/5040, TDK VLS5045EX, Taiyo Yuden LSXN5050 (4.9x4.9; old NR/NRS 50xx), Sunlord SWPA5012S/5020S/5040S/5045S, Würth WE-LQS 5020/5040 (74404052.../54...), model by kilib model chip")
 	(tags "inductor power shielded")
 	(property "Reference" "REF**"
-		(at -0.057 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "L_Shielded_5.0x5.0mm_H4.5"
-		(at 0.032 0.065 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

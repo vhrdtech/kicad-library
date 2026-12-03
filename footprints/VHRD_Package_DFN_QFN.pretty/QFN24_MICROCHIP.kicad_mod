@@ -6,20 +6,20 @@
 	(descr "QFN, 24 Pin (http://ww1.microchip.com/downloads/en/PackagingSpec/00000049BQ.pdf#page=278), generated with kicad-footprint-generator ipc_noLead_generator.py")
 	(tags "QFN NoLead")
 	(property "Reference" "REF**"
-		(at -0.012 -0.031 0)
+		(at 0 -0.107 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "f9a2a949-cf5f-47a5-9502-a382b4c1270c")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.95 0.95)
-				(thickness 0.143)
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)
 	(property "Value" "QFN24_MICROCHIP"
-		(at 0.015 0.04 0)
+		(at 0 -0.065 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "b72d8a24-3629-42b8-abdc-fb8f6adb2619")

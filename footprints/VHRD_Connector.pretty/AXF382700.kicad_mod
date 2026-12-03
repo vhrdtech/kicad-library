@@ -6,7 +6,7 @@
 	(descr "Socket, 8 positions, center strip contacts, SMD, Panasonic AXF382700")
 	(tags "AXF382700 socket center strip")
 	(property "Reference" "REF*"
-		(at -0.013 -0.033 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "a48c8912-2b24-4138-8b86-c3c0cbcb54dd")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "AXF382700"
-		(at 0.019 0.052 0)
+		(at 0 -0.083 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "8f6cda5a-da6c-4ed6-b09f-f960a52504c3")

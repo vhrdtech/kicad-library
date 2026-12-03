@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at -0.013 -0.033 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "d00cdff0-396a-4b71-919b-352fdcb45f3b")
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "TC2050-IDC-NL"
-		(at 0.027 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "a49c56d5-5504-4ccb-8692-6c6887842c06")

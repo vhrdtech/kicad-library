@@ -4,20 +4,20 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at -0.009 -0.023 0)
+		(at 0 -0.077 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "aaa155a5-c16b-4243-a80c-1ef404d2d2a3")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.7 0.7)
-				(thickness 0.105)
+				(size 0.65 0.65)
+				(thickness 0.098)
 			)
 		)
 	)
 	(property "Value" "MURATA_LQM2"
-		(at 0.011 0.029 0)
+		(at 0 -0.048 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "dabade54-a9ca-4bc8-a619-c8a7dafb6eed")

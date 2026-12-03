@@ -6,28 +6,28 @@
 	(descr "Diode SMF (DO-219AB), http://www.vishay.com/docs/95572/smf_do-219ab.pdf")
 	(tags "Diode SMF (DO-214AB)")
 	(property "Reference" "REF**"
-		(at -0.016 -0.621 0)
+		(at 0 -0.686 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "e04e5d51-0ab3-40a2-8297-3f857212542c")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.4 0.4)
-				(thickness 0.06)
+				(size 0.3 0.3)
+				(thickness 0.045)
 			)
 		)
 	)
 	(property "Value" "D_SMF"
-		(at -0.015 -0.621 0)
+		(at 0 -0.686 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "4e8aff7a-49d1-4fe5-b61b-a76cde3c3d19")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.4 0.4)
-				(thickness 0.06)
+				(size 0.3 0.3)
+				(thickness 0.045)
 			)
 		)
 	)

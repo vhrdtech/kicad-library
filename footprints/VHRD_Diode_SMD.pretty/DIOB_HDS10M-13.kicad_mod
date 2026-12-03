@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at -1.03 -0.013 270)
+		(at -0.944 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "b35f6c6e-4127-4c64-b5c7-97ec20d0dc8b")
@@ -17,15 +17,15 @@
 		)
 	)
 	(property "Value" "DIOB_HDS10M-13"
-		(at -1.118 0.02 270)
+		(at -0.98 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "4e5b4f12-42ff-421b-8c87-b8113c58e385")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.75 0.75)
-				(thickness 0.112)
+				(size 0.7 0.7)
+				(thickness 0.105)
 			)
 		)
 	)

@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at -4.878 0.007 0)
+		(at -4.865 -0.079 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "939d3fe6-0186-4fe8-b3f4-93e02dd74ad4")
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "DM-OLED042-647"
-		(at -4.838 0.114 0)
+		(at -4.865 -0.079 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "19ef01a4-9fde-4fa3-89c4-f0137f75d6fa")

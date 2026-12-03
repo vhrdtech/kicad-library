@@ -6,20 +6,20 @@
 	(descr "Board-to-board receptacle, 4+2 contacts, P0.35mm, Hirose BM50U-4DS/2-0.35V(53)")
 	(tags "BM50U-4DS board-to-board receptacle")
 	(property "Reference" "REF**"
-		(at -0.013 -0.033 0)
+		(at 0 -0.113 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "71b43fb2-c455-41e9-8d53-68f9962c0421")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 1 1)
-				(thickness 0.15)
+				(size 0.95 0.95)
+				(thickness 0.143)
 			)
 		)
 	)
 	(property "Value" "BM50U_HIR"
-		(at 0.017 0.048 0)
+		(at 0 -0.077 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "2fcf4275-4ae9-48aa-84e8-18e599bc8ce1")

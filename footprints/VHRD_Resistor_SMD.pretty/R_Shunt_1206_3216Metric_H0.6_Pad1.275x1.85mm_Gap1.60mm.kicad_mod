@@ -5,19 +5,19 @@
 	(descr "Current-sense resistor SMD 1206 (3216 Metric), metal element, body 3.2 x 1.6 x 0.6 mm, IPC-7351B nominal land from the body and terminations: pads 1.275 x 1.85 mm, gap 1.60 mm; fits Yageo PE1206 9–100 mΩ (maker's land 2.50 x 1.84 mm, gap 1.20 mm, Yageo PE V.2 Table 7); model by kilib model chip")
 	(tags "resistor shunt current sense")
 	(property "Reference" "REF**"
-		(at -0.027 0.055 0)
+		(at 0 -0.083 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.75 0.75)
-				(thickness 0.112)
+				(size 0.7 0.7)
+				(thickness 0.105)
 			)
 		)
 	)
 	(property "Value" "R_Shunt_1206_3216Metric_H0.6_Pad1.275x1.85mm_Gap1.60mm"
-		(at -0.008 0.066 0)
+		(at 0 -0.107 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

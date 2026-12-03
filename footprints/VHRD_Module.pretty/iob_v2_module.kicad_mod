@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at 15.987 17.467 0)
+		(at 16 17.381 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "65b713e4-1379-4606-9303-3fae884d919b")
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "iob_v2_module"
-		(at 16.027 17.574 0)
+		(at 16 17.381 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "dc79c1cc-2b0a-43dd-baae-7c80de5751e2")

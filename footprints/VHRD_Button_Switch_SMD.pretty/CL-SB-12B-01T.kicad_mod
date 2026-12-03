@@ -6,7 +6,7 @@
 	(descr "Slide switch, SPDT, SMD, gull wing, Nidec CL-SB-12B-01T")
 	(tags "CL-SB-12B-01T slide switch SPDT")
 	(property "Reference" "REF**"
-		(at -0.013 -0.033 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "0ec0f53d-bfbc-486e-bcde-288515c631df")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "CL-SB-12B-01T"
-		(at 0.027 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "b9270f39-7b27-4fdc-b82d-5d993159b2fd")

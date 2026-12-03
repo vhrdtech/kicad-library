@@ -6,7 +6,7 @@
 	(descr "Through hole straight socket strip, 1x20, 2.54mm pitch, single row (from Kicad 4.0.7), script generated")
 	(tags "Through hole socket strip THT 1x20 2.54mm single row")
 	(property "Reference" "REF**"
-		(at 0.033 24.117 270)
+		(at 0.119 24.13 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "3b41e98d-b919-4cd8-9307-10417e438799")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "PinSocket_1x20_P2.54mm_Vertical"
-		(at -0.074 24.157 270)
+		(at 0.119 24.13 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "6d4fd172-46e5-4ee7-9e24-2557bb26e576")

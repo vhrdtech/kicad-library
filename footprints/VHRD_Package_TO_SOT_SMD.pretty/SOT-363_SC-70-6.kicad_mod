@@ -5,19 +5,19 @@
 	(descr "SOT, 6 Pin (https://home.jeita.or.jp/tsc/std-pdf/ED-7500A.pdf#page=170, JEDEC MO-203, variant AB, https://www.jedec.org/document_search?search_api_views_fulltext=MO-203)")
 	(tags "SOT TO_SOT_SMD SC-88 SOT-363 SC-70-6 US6 UMT6 S-Mini6 TSSOP6")
 	(property "Reference" "REF**"
-		(at 0.015 -0.006 270)
+		(at 0.048 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.45 0.45)
-				(thickness 0.068)
+				(size 0.4 0.4)
+				(thickness 0.06)
 			)
 		)
 	)
 	(property "Value" "SOT-363_SC-70-6"
-		(at -0.021 0.007 270)
+		(at 0.033 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

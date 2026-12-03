@@ -5,7 +5,7 @@
 	(descr "SOT, 3 Pin (https://home.jeita.or.jp/tsc/std-pdf/ED-7500A.pdf#page=148)")
 	(tags "SOT TO_SOT_SMD SC-70 SOT-323")
 	(property "Reference" "REF**"
-		(at 0.015 -0.006 270)
+		(at 0.054 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "SOT-323_SC-70"
-		(at -0.021 0.007 270)
+		(at 0.033 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

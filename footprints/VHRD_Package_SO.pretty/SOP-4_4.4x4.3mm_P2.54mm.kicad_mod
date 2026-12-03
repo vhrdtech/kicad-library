@@ -6,7 +6,7 @@
 	(descr "SOP-4 photorelay, 4.4x4.3 mm body, 7.0 mm lead span, P2.54: one land pattern for Vishay VO1400AEF, Panasonic AQY28xS, Omron G3VM-61VY, Comus AB37S and TI ISOM86x0 DFG (SOIC-4), 5.0 mm gap between the input and output pads")
 	(tags "SOP-4 SO-4 photorelay PhotoMOS SSR VO1400AEF AQY282S G3VM-61VY2 AB37S ISOM8600 DFG")
 	(property "Reference" "REF**"
-		(at -0.013 -0.033 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "bdb0d144-dc0f-45c8-860b-534d2eae2728")
@@ -19,15 +19,15 @@
 		)
 	)
 	(property "Value" "SOP-4_4.4x4.3mm_P2.54mm"
-		(at 0.017 0.048 0)
+		(at 0 -0.071 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "1cd79e91-07b9-4a25-9f46-465fbdd3ac92")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.65 0.65)
-				(thickness 0.098)
+				(size 0.6 0.6)
+				(thickness 0.09)
 			)
 		)
 	)

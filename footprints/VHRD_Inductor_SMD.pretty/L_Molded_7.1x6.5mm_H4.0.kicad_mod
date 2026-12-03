@@ -5,7 +5,7 @@
 	(descr "Molded power inductor, body 7.1 x 6.5 x 4.0 mm, land from Bourns SRP6540 datasheet (REV. 03/18, p.1): recommended layout 7.40 / 3.70 / 3.40 (span / gap / width); identical in TDK SPM6530, fits Bourns SRP6540 (7.2x6.5), TDK SPM6530 (7.1x6.5), Sunlord MWSA 6.6x7.0 body, model by kilib model chip")
 	(tags "inductor power molded")
 	(property "Reference" "REF**"
-		(at -0.057 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "L_Molded_7.1x6.5mm_H4.0"
-		(at 0.032 0.065 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

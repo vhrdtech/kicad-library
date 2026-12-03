@@ -6,7 +6,7 @@
 	(descr "SOT-563-6 1.6x1.2mm P0.5mm, TI DRL0006A (drawing 4223266/F), land from TI's example board layout, SCES940A page 42 (https://www.ti.com/lit/ds/symlink/txu0101.pdf#page=42)")
 	(tags "DRL0006A SOT-563 SOT-5X3 R-PDSO-N6 TO_SOT_SMD")
 	(property "Reference" "REF**"
-		(at 0.011 -0.004 270)
+		(at 0.042 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "1e1438f0-fc2a-49a9-b816-a055dfd66399")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "TI_DRL0006A_SOT-563-6"
-		(at -0.016 0.006 270)
+		(at 0.026 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "ed540428-48df-4b0a-a1ba-b902507dee36")

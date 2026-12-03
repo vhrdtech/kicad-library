@@ -6,7 +6,7 @@
 	(descr "TQFP-48 7x7mm P0.5mm, TI PFB0048A (drawing 4215157/A), land from TI's example board layout, SLUSE13B page 85 (https://www.ti.com/lit/ds/symlink/bq76952.pdf#page=85)")
 	(tags "PFB0048A TQFP QFP")
 	(property "Reference" "REF**"
-		(at -0.013 -0.033 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "d28b0425-750a-4076-9a15-e8400c830438")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "TI_PFB0048A_TQFP-48_7x7mm_P0.5mm"
-		(at 0.027 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "94c55ff0-8ad9-4bd3-bddb-2274c104b910")

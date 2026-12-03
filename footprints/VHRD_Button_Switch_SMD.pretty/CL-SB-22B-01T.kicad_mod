@@ -6,7 +6,7 @@
 	(descr "Slide switch, DPDT, SMD, gull wing, Nidec CL-SB-22B-01T")
 	(tags "CL-SB-22B-01T slide switch DPDT")
 	(property "Reference" "REF**"
-		(at -0.013 -0.033 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "0b6dd2e0-e35f-41f7-88b7-f2fc3a11fe94")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "CL-SB-22B-01T"
-		(at 0.027 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "b0841748-2430-42f1-bf88-62c29d99b646")

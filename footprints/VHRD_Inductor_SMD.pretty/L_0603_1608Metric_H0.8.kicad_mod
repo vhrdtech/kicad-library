@@ -5,7 +5,7 @@
 	(descr "Inductor SMD 0603 (1608 Metric), IPC-7351 nominal land, body 1.6 x 0.8 x 0.8 mm (height 0.8 mm), model by kilib model chip")
 	(tags "inductor")
 	(property "Reference" "REF**"
-		(at -0.02 0.026 0)
+		(at 0 -0.042 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "L_0603_1608Metric_H0.8"
-		(at 0.011 0.023 0)
+		(at 0 -0.042 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

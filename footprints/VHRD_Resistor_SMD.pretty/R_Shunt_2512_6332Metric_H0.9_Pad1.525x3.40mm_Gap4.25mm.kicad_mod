@@ -5,7 +5,7 @@
 	(descr "Current-sense resistor SMD 2512 (6332 Metric), metal element, body 6.4 x 3.2 x 0.9 mm, IPC-7351B nominal land from the body and terminations: pads 1.525 x 3.40 mm, gap 4.25 mm; fits Bourns CRA2512 10–100 mΩ (maker's land 2.10 x 4.00 mm, gap 4.10 mm, Bourns CRA REV 07/26); TT Electronics LRMAP2512 5–750 mΩ (maker's land 2.10 x 4.00 mm, gap 4.10 mm, TT LRMA 06.26 p.3); model by kilib model chip")
 	(tags "resistor shunt current sense")
 	(property "Reference" "REF**"
-		(at -0.036 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "R_Shunt_2512_6332Metric_H0.9_Pad1.525x3.40mm_Gap4.25mm"
-		(at -0.008 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

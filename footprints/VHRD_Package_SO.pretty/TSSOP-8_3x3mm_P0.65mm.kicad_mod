@@ -6,20 +6,20 @@
 	(descr "TSSOP8: plastic thin shrink small outline package; 8 leads; body width 3 mm; (see NXP SSOP-TSSOP-VSO-REFLOW.pdf and sot505-1_po.pdf)")
 	(tags "SSOP 0.65")
 	(property "Reference" "REF**"
-		(at -0.009 -0.023 0)
+		(at 0 -0.077 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "5557087d-6543-46c3-892b-31540c7a943c")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.7 0.7)
-				(thickness 0.105)
+				(size 0.65 0.65)
+				(thickness 0.098)
 			)
 		)
 	)
 	(property "Value" "TSSOP-8_3x3mm_P0.65mm"
-		(at 0.011 0.029 0)
+		(at 0 -0.048 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "78535aa7-c151-45d1-b965-20b926ced21d")

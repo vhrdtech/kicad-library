@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at -0.013 -0.033 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "fac81072-9656-4d46-872b-939bf9c7a7e5")
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "BIVAR_SLP3-200-100-F"
-		(at 0.017 0.048 0)
+		(at 0 -0.077 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "dbdd09a6-0831-4e3d-b39a-e8b6ea1a4889")

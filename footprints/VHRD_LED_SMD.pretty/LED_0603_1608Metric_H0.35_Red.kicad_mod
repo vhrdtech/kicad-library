@@ -6,7 +6,7 @@
 	(descr "LED SMD 0603 (1608 Metric), red, IPC-7351 nominal land, body 1.6 x 0.8 x 0.35 mm, model by kilib model chip")
 	(tags "LED")
 	(property "Reference" "REF**"
-		(at -0.012 0.022 0)
+		(at 0 -0.036 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "bc12e7b6-0f46-4318-b063-d80445567356")
@@ -19,15 +19,15 @@
 		)
 	)
 	(property "Value" "LED_0603_1608Metric_H0.35_Red"
-		(at -0.009 0.018 0)
+		(at 0 -0.027 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "f51327c0-bbe4-4e29-b48e-da8129e731fa")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.24 0.24)
-				(thickness 0.036)
+				(size 0.23 0.23)
+				(thickness 0.035)
 			)
 		)
 	)

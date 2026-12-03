@@ -5,7 +5,7 @@
 	(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 	(tags "SOT TO_SOT_SMD")
 	(property "Reference" "REF**"
-		(at 0.021 -0.008 270)
+		(at 0.077 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "SOT-23"
-		(at -0.029 0.011 270)
+		(at 0.048 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

@@ -6,7 +6,7 @@
 	(descr "Net tie, 2 pin, 0.15mm square SMD pads")
 	(tags "net tie")
 	(property "Reference" "REF**"
-		(at -0.008 -0.328 0)
+		(at 0 -0.436 0)
 		(unlocked yes)
 		(layer "User.11")
 		(uuid "2032224a-283b-4cf2-bb7f-07dab0754c68")

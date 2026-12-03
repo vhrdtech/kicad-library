@@ -5,26 +5,26 @@
 	(descr "Shielded power inductor, body 3.0 x 3.0 x 1.2 mm, land from Bourns SRN3012TA datasheet (REV. 06/25, p.1): recommended layout 3.2 / 1.0 / 3.2 (span / gap / width); the most conservative land, covers all listed electrodes, fits Bourns SRN3010TA/3012TA/3015, Sunlord SWPA3010S/3012S/3015S, Sunlord WPN3010HS/3012H/HS, Taiyo Yuden LSXN3030 (old NR/NRS 30xx), TDK VLS3010CX-1/3012CX-1/3015CX-1, VLS3012HBX, Würth WE-LQS 3015 (74404032...), model by kilib model chip")
 	(tags "inductor power shielded")
 	(property "Reference" "REF**"
-		(at -0.04 0.052 0)
+		(at 0 -0.077 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.7 0.7)
-				(thickness 0.105)
+				(size 0.65 0.65)
+				(thickness 0.098)
 			)
 		)
 	)
 	(property "Value" "L_Shielded_3.0x3.0mm_H1.2"
-		(at 0.023 0.046 0)
+		(at 0 -0.077 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.7 0.7)
-				(thickness 0.105)
+				(size 0.65 0.65)
+				(thickness 0.098)
 			)
 		)
 	)

@@ -6,7 +6,7 @@
 	(descr "SO8L, Toshiba TLP2270")
 	(tags "SO8L TLP2270 optocoupler")
 	(property "Reference" "REF**"
-		(at -0.013 -0.033 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "3f1fe31f-d902-420f-925e-63964943a37e")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "SO8L_TOS"
-		(at 0.027 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "ebc11aac-8c3b-4295-be74-246b64640e94")

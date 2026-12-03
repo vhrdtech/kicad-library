@@ -5,7 +5,7 @@
 	(descr "Current-sense resistor SMD 0805 (2012 Metric), metal element, body 2.03 x 1.27 x 0.55 mm, IPC-7351B nominal land from the body and terminations: pads 1.025 x 1.55 mm, gap 0.95 mm; fits Yageo PE_L0805 51–910 mΩ (maker's land 1.02 x 1.27 mm, gap 0.50 mm, Yageo PE_L V.10 Table 7); Yageo PA0805 2.5–20 mΩ (maker's land 1.80 x 1.44 mm, gap 1.00 mm, Yageo PA Rev 11 Table 7); model by kilib model chip")
 	(tags "resistor shunt current sense")
 	(property "Reference" "REF**"
-		(at -0.016 0.033 0)
+		(at 0 -0.054 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "R_Shunt_0805_2012Metric_H0.55_Pad1.025x1.55mm_Gap0.95mm"
-		(at -0.005 0.04 0)
+		(at 0 -0.065 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

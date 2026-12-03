@@ -5,7 +5,7 @@
 	(descr "Capacitor SMD 1812 (4532 Metric), IPC-7351 nominal land, body 4.5 x 3.2 x 2.5 mm (height 2.5 mm), model by kilib model chip")
 	(tags "capacitor")
 	(property "Reference" "REF**"
-		(at -0.016 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "C_1812_4532Metric_H2.5"
-		(at 0.025 0.074 0)
+		(at 0 -0.119 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects

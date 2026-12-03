@@ -6,28 +6,28 @@
 	(descr "SC-70-5 SOT-353 2x1.25mm P0.65mm, TI DCK0005A (drawing 4214834/G), land from TI's example board layout, SCES351Y page 49 (https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf#page=49)")
 	(tags "DCK0005A SC-70-5 SOT-353 R-PDSO-G5 TO_SOT_SMD")
 	(property "Reference" "REF**"
-		(at 0.013 -0.005 270)
+		(at 0.042 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "79b7b447-0e28-4c98-b659-0ec7d5f058b5")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.4 0.4)
-				(thickness 0.06)
+				(size 0.35 0.35)
+				(thickness 0.053)
 			)
 		)
 	)
 	(property "Value" "TI_DCK0005A_SC-70-5"
-		(at -0.021 0.007 270)
+		(at 0.032 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "91d30185-1675-4630-8019-ab2236d913f0")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.28 0.28)
-				(thickness 0.042)
+				(size 0.27 0.27)
+				(thickness 0.041)
 			)
 		)
 	)

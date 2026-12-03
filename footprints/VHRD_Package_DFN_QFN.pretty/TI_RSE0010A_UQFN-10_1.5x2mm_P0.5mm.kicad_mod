@@ -6,7 +6,7 @@
 	(descr "UQFN-10 1.5x2mm P0.5mm, TI RSE0010A (drawing 4220307/A), land from TI's example board layout, SCDS277C page 25 (https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf#page=25)")
 	(tags "RSE0010A UQFN NoLead")
 	(property "Reference" "REF**"
-		(at 0.015 -0.006 270)
+		(at 0.054 0 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "0912fc52-3885-4ec0-9377-a0783632d8c2")
@@ -19,7 +19,7 @@
 		)
 	)
 	(property "Value" "TI_RSE0010A_UQFN-10_1.5x2mm_P0.5mm"
-		(at -0.021 0.007 270)
+		(at 0.033 0 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "d73af01f-c410-447d-a5c4-e72ad92c6ac7")

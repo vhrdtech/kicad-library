@@ -6,7 +6,7 @@
 	(descr "Optocoupler, 4-pin flat lead (SON 1-1-F3), Renesas PS2911-1")
 	(tags "PS2911 optocoupler")
 	(property "Reference" "REF**"
-		(at -0.283 -0.033 0)
+		(at -0.27 -0.119 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "62231481-b695-43bf-b976-17d8620dda84")
@@ -19,15 +19,15 @@
 		)
 	)
 	(property "Value" "PS2911"
-		(at -0.246 0.066 0)
+		(at -0.27 -0.101 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "a4663ecc-9d69-48af-8153-ca6b9395a112")
 		(effects
 			(font
 				(face "IBM Plex Mono")
-				(size 0.9 0.9)
-				(thickness 0.135)
+				(size 0.85 0.85)
+				(thickness 0.128)
 			)
 		)
 	)
