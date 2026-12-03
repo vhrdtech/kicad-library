@@ -6,24 +6,26 @@
 	(descr "10/100Base-T RJ45 ethernet magnetic transformer connector horizontal with green/yellow LEDs http://www.kycon.com/Pub_Eng_Draw/G7LX-A88S7-BP-GY.pdf")
 	(tags "RJ45 ethernet magnetic")
 	(property "Reference" "REF**"
-		(at -0.024 9.036 0)
+		(at -0.013 8.982 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "789297ae-06bd-4316-a4bf-807f832e5a07")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "RJ45_Abracon_ARJM11_7POE_LED"
-		(at 0.048 9.084 0)
+		(at 0.027 9.089 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "995fc33c-26a9-47b2-9e29-ff30dddb6667")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

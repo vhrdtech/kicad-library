@@ -6,24 +6,26 @@
 	(descr "Molex Pico-Lock series connector, 504050-0491 (http://www.molex.com/pdm_docs/sd/5040500891_sd.pdf), generated with kicad-footprint-generator")
 	(tags "connector Molex Pico-Lock horizontal")
 	(property "Reference" "REF**"
-		(at -0.024 0.286 0)
+		(at -0.013 0.232 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "f9252eae-6f3a-4f87-b91f-df40581d115a")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "Molex_Pico-Lock_504050-0491_1x04-1MP_P1.50mm_Horizontal"
-		(at 0.048 0.334 0)
+		(at 0.027 0.339 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "449ecbf6-3c8a-4804-a2dd-a723eafad707")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

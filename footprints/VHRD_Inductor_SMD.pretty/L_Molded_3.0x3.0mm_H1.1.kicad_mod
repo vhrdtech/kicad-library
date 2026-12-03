@@ -5,22 +5,24 @@
 	(descr "Molded power inductor, body 3.0 x 3.0 x 1.1 mm, land from Würth WE-MAPI 3015 datasheet 74438335010 (004.001, 2024-03-12, p.1): recommended land 3.4 / 0.8 / 3.4 (span / gap / width); the most conservative land, covers Coilcraft XFL/XGL electrodes too, fits Würth WE-MAPI 3010/3012/3015/3020 (74438333.../34.../35.../36...), Coilcraft XFL3010/3012, Coilcraft XGL3014/3020, model by kilib model chip")
 	(tags "inductor power molded")
 	(property "Reference" "REF**"
-		(at -0.031 0.045 0)
+		(at -0.04 0.052 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.65 0.65)
-				(thickness 0.098)
+				(face "IBM Plex Mono")
+				(size 0.7 0.7)
+				(thickness 0.105)
 			)
 		)
 	)
 	(property "Value" "L_Molded_3.0x3.0mm_H1.1"
-		(at 0.017 0.048 0)
+		(at 0.023 0.046 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 0.7 0.7)
 				(thickness 0.105)
 			)

@@ -6,26 +6,28 @@
 	(descr "PowerDI,Diode,Vishay,https://www.diodes.com/assets/Package-Files/PowerDI5.pdf")
 	(tags "PowerDI diode vishay")
 	(property "Reference" "REF**"
-		(at -0.048 -1.081 0)
+		(at -0.04 1.124 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "c3d652a5-8bc2-4c40-9245-e6ff23bcaf4f")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "D_PowerDI-5"
-		(at -0.038 -1.014 0)
+		(at -0.033 -0.934 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "0e3cf3bd-2ac0-4a32-af92-01aefbc208c1")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(face "IBM Plex Mono")
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)

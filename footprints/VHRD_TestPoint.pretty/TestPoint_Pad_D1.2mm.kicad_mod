@@ -6,14 +6,15 @@
 	(descr "SMD pad as test Point, diameter 1.2mm")
 	(tags "test point SMD pad")
 	(property "Reference" "REF**"
-		(at 0.012 0.012 0)
+		(at 0.008 0.021 0)
 		(unlocked yes)
 		(layer "User.9")
 		(uuid "37904963-d2df-4f9b-a496-d7a8537dd045")
 		(effects
 			(font
-				(size 0.26 0.26)
-				(thickness 0.039)
+				(face "IBM Plex Mono")
+				(size 0.28 0.28)
+				(thickness 0.042)
 			)
 		)
 	)

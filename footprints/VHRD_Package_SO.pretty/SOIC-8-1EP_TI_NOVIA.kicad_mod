@@ -6,26 +6,28 @@
 	(descr "PowerPAD SOIC8 TI, Add thermal vias manually!")
 	(tags "SOIC SO")
 	(property "Reference" "REF**"
-		(at -0.021 -0.024 270)
+		(at 0.033 -0.013 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "fba715d8-bc49-400b-a63f-ff02988f5685")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "SOIC-8-1EP_TI_NOVIA"
-		(at -0.045 0.031 270)
+		(at -0.052 0.019 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "631f6aad-ae07-41b7-ba14-c7ae5a417da8")
 		(effects
 			(font
-				(size 0.65 0.65)
-				(thickness 0.098)
+				(face "IBM Plex Mono")
+				(size 0.7 0.7)
+				(thickness 0.105)
 			)
 		)
 	)

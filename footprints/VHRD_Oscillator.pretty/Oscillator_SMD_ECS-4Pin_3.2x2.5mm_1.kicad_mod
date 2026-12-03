@@ -5,26 +5,28 @@
 	(layer "F.Cu")
 	(tags "SMD SMT crystal oscillator symmetric")
 	(property "Reference" "REF**"
-		(at -0.017 0.015 0)
+		(at -0.01 -0.026 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "5afc384d-e1cc-4b9a-bf54-1efe0ddf1180")
 		(effects
 			(font
-				(size 0.7 0.7)
-				(thickness 0.105)
+				(face "IBM Plex Mono")
+				(size 0.8 0.8)
+				(thickness 0.12)
 			)
 		)
 	)
 	(property "Value" "Oscillator_SMD_ECS-4Pin_3.2x2.5mm_1"
-		(at 0.021 0.031 0)
+		(at 0.013 0.037 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "5e33e577-92d0-4cee-a432-07e1e580761d")
 		(effects
 			(font
-				(size 0.45 0.45)
-				(thickness 0.068)
+				(face "IBM Plex Mono")
+				(size 0.5 0.5)
+				(thickness 0.075)
 			)
 		)
 	)

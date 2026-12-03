@@ -6,24 +6,26 @@
 	(descr "SOT-883, https://assets.nexperia.com/documents/outline-drawing/SOT883.pdf")
 	(tags "SOT-883")
 	(property "Reference" "REF**"
-		(at -0.005 0.004 0)
+		(at -0.003 -0.007 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "c7eeb668-4f75-40f6-8ab9-6211e26a289c")
 		(effects
 			(font
-				(size 0.19 0.19)
-				(thickness 0.028)
+				(face "IBM Plex Mono")
+				(size 0.22 0.22)
+				(thickness 0.033)
 			)
 		)
 	)
 	(property "Value" "SOT-883"
-		(at 0.01 0.014 0)
+		(at 0.005 0.015 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "e13ac711-4f0e-4ec8-822d-2fa31135cbb6")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 0.2 0.2)
 				(thickness 0.03)
 			)

@@ -4,26 +4,28 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at -0.015 0.014 0)
+		(at -0.009 -0.025 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "922f15da-f2ca-4b4a-805c-7ba66060f277")
 		(effects
 			(font
-				(size 0.65 0.65)
-				(thickness 0.098)
+				(face "IBM Plex Mono")
+				(size 0.75 0.75)
+				(thickness 0.112)
 			)
 		)
 	)
 	(property "Value" "ECX-.327-CDX-1293"
-		(at 0.019 0.028 0)
+		(at 0.012 0.033 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "bfc49720-2e87-4224-a39b-e5c596ffdc2d")
 		(effects
 			(font
-				(size 0.4 0.4)
-				(thickness 0.06)
+				(face "IBM Plex Mono")
+				(size 0.45 0.45)
+				(thickness 0.068)
 			)
 		)
 	)

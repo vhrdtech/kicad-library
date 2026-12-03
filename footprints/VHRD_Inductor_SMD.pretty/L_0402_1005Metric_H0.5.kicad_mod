@@ -5,22 +5,24 @@
 	(descr "Inductor SMD 0402 (1005 Metric), IPC-7351 nominal land, body 1.0 x 0.5 x 0.5 mm (height 0.5 mm), model by kilib model chip")
 	(tags "inductor")
 	(property "Reference" "REF**"
-		(at -0.01 0.014 0)
+		(at -0.013 0.016 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.2 0.2)
-				(thickness 0.03)
+				(face "IBM Plex Mono")
+				(size 0.22 0.22)
+				(thickness 0.033)
 			)
 		)
 	)
 	(property "Value" "L_0402_1005Metric_H0.5"
-		(at 0.005 0.015 0)
+		(at 0.007 0.014 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 0.22 0.22)
 				(thickness 0.033)
 			)

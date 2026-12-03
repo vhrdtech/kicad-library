@@ -5,24 +5,26 @@
 	(layer "F.Cu")
 	(descr "Nano-Fit Right-Angle Header, Surface Mount, 2.50mm Pitch, Single Row, 4 Circuits, 0.38µm Gold (Au) Plating, Black, Glow-Wire Capable")
 	(property "Reference" "REF**"
-		(at -0.324 0.034 0)
+		(at -0.313 -0.02 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "cf77ec30-b2a1-4ec6-bd9f-e21a6b35ad1e")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "1054301204"
-		(at -0.252 0.082 0)
+		(at -0.273 0.087 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "be6bd879-2e94-48d2-bce2-83a50c3c2b0a")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

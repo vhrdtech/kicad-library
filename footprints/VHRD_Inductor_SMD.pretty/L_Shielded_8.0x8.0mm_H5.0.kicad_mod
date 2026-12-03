@@ -5,22 +5,24 @@
 	(descr "Shielded power inductor, body 8.0 x 8.0 x 5.0 mm, land from Sunlord SWPA series datasheet (Revised 2019/04/01, p.2), SWPA8040: recommended land a 3.8 / b 2.2 / c 7.5; Würth WE-LQS 8040 (3.8 / 2.4 / 7.5) and Taiyo Yuden LSXN8080 (C 7.5) agree, fits Sunlord SWPA8040S/8050S/8060S/8065S, Würth WE-LQS 8040 (74404084...), Taiyo Yuden LSXN8080 (old NR/NRS 80xx), model by kilib model chip")
 	(tags "inductor power shielded")
 	(property "Reference" "REF**"
-		(at -0.048 0.069 0)
+		(at -0.057 0.074 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "L_Shielded_8.0x8.0mm_H5.0"
-		(at 0.024 0.069 0)
+		(at 0.032 0.065 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

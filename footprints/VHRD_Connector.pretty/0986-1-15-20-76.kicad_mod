@@ -6,26 +6,28 @@
 	(descr "Spring-loaded pin, SMD, Mill-Max 0986-1-15-20-76")
 	(tags "0986-1-15-20-76 Mill-Max spring pin pogo")
 	(property "Reference" "REF**"
-		(at 1.221 0.021 0)
+		(at 1.232 -0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "fd473d74-453d-4b3c-b9f8-a75bc285623f")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "0986-1-15-20-76"
-		(at 1.281 0.052 0)
+		(at 1.266 0.059 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "68944f39-2fbd-41b3-9f72-3dfd96ab5619")
 		(effects
 			(font
-				(size 0.75 0.75)
-				(thickness 0.112)
+				(face "IBM Plex Mono")
+				(size 0.8 0.8)
+				(thickness 0.12)
 			)
 		)
 	)

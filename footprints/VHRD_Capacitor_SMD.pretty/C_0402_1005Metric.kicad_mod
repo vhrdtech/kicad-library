@@ -5,24 +5,26 @@
 	(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 	(tags "capacitor")
 	(property "Reference" "REF**"
-		(at 0 0.009 0)
+		(at -0.004 0.016 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.19 0.19)
-				(thickness 0.028)
+				(face "IBM Plex Mono")
+				(size 0.22 0.22)
+				(thickness 0.033)
 			)
 		)
 	)
 	(property "Value" "C_0402_1005Metric"
-		(at -0.005 0.014 0)
+		(at 0.006 0.016 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
-				(size 0.2 0.2)
-				(thickness 0.03)
+				(face "IBM Plex Mono")
+				(size 0.22 0.22)
+				(thickness 0.033)
 			)
 		)
 	)

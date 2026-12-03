@@ -5,24 +5,26 @@
 	(descr "Resistor SMD 0201 (0603 Metric), IPC-7351 nominal land, body 0.6 x 0.3 x 0.23 mm (height 0.23 mm), model by kilib model chip")
 	(tags "resistor")
 	(property "Reference" "REF**"
-		(at -0.01 0.014 0)
+		(at -0.007 0.015 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 0.2 0.2)
 				(thickness 0.03)
 			)
 		)
 	)
 	(property "Value" "R_0201_0603Metric_H0.23"
-		(at 0 0.014 0)
+		(at -0.001 0.011 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
-				(size 0.2 0.2)
-				(thickness 0.03)
+				(face "IBM Plex Mono")
+				(size 0.15 0.15)
+				(thickness 0.025)
 			)
 		)
 	)
@@ -38,7 +40,7 @@
 		)
 	)
 	(property "Layout_Critical" ""
-		(at -0.557 -0.002 270)
+		(at -0.507 -0.002 270)
 		(unlocked yes)
 		(layer "User.25")
 		(effects
@@ -49,7 +51,7 @@
 		)
 	)
 	(property "Layout_Important" ""
-		(at 0.543 -0.002 270)
+		(at 0.493 -0.002 270)
 		(unlocked yes)
 		(layer "User.27")
 		(effects

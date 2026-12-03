@@ -6,26 +6,28 @@
 	(descr "DIP switch, SPST, 2 positions, slide, SMD, Nidec CHS-02TB")
 	(tags "CHS-02TB DIP switch slide")
 	(property "Reference" "REF**"
-		(at -0.024 -0.001 0)
+		(at -0.013 -0.055 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "53404f41-0c55-449a-b276-deefb6dbca9b")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "CHS-02TB"
-		(at 0.033 0.026 0)
+		(at 0.021 0.037 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "c12902bb-4499-47c8-9d06-9f56fbca407a")
 		(effects
 			(font
-				(size 0.7 0.7)
-				(thickness 0.105)
+				(face "IBM Plex Mono")
+				(size 0.8 0.8)
+				(thickness 0.12)
 			)
 		)
 	)

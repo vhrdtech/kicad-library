@@ -5,24 +5,26 @@
 	(descr "SOT-23-5 2.9x1.6mm P0.95mm, TI DBV0005A (drawing 4214839/K), land from TI's example board layout, SLVSAG6D page 32 (https://www.ti.com/lit/ds/symlink/tlv702.pdf#page=32)")
 	(tags "DBV0005A SOT-23-5 SOT TO_SOT_SMD")
 	(property "Reference" "REF**"
-		(at -0.012 -0.013 270)
+		(at 0.021 -0.008 270)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.55 0.55)
-				(thickness 0.083)
+				(face "IBM Plex Mono")
+				(size 0.65 0.65)
+				(thickness 0.098)
 			)
 		)
 	)
 	(property "Value" "TI_DBV0005A_SOT-23-5"
-		(at -0.024 0.017 270)
+		(at -0.029 0.011 270)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
-				(size 0.35 0.35)
-				(thickness 0.053)
+				(face "IBM Plex Mono")
+				(size 0.4 0.4)
+				(thickness 0.06)
 			)
 		)
 	)

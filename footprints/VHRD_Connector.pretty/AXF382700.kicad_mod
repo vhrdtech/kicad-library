@@ -6,26 +6,28 @@
 	(descr "Socket, 8 positions, center strip contacts, SMD, Panasonic AXF382700")
 	(tags "AXF382700 socket center strip")
 	(property "Reference" "REF*"
-		(at -0.024 0.021 0)
+		(at -0.013 -0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "a48c8912-2b24-4138-8b86-c3c0cbcb54dd")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "AXF382700"
-		(at 0.029 0.041 0)
+		(at 0.019 0.052 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "8f6cda5a-da6c-4ed6-b09f-f960a52504c3")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.09)
+				(face "IBM Plex Mono")
+				(size 0.7 0.7)
+				(thickness 0.105)
 			)
 		)
 	)

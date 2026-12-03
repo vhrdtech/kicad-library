@@ -5,22 +5,24 @@
 	(descr "Through hole straight socket strip, 2x03, 2.54mm pitch, double rows (from Kicad 4.0.7), script generated")
 	(tags "Through hole socket strip THT 2x03 2.54mm double row")
 	(property "Reference" "REF**"
-		(at -1.294 2.561 0)
+		(at -1.283 2.507 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "PinSocket_2x03_P2.54mm_Vertical"
-		(at -1.339 2.588 270)
+		(at -1.344 2.567 270)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

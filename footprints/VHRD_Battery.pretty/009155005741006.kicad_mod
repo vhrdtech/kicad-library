@@ -6,26 +6,28 @@
 	(descr "Battery spring contact connector, 5 positions, right angle, Kyocera AVX 009155005741006")
 	(tags "009155005741006 battery spring contact")
 	(property "Reference" "REF**"
-		(at -2.923 1.92 0)
+		(at -2.713 1.867 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "10a47946-045c-4f88-b5ed-b9b0e0d82510")
 		(effects
 			(font
-				(size 0.95 0.95)
-				(thickness 0.143)
+				(face "IBM Plex Mono")
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "009155005741006"
-		(at -2.471 0.641 0)
+		(at 0.019 0.552 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "58ee3f77-3302-4b7d-8bc8-ebdaacbce34d")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.09)
+				(face "IBM Plex Mono")
+				(size 0.7 0.7)
+				(thickness 0.105)
 			)
 		)
 	)

@@ -6,24 +6,26 @@
 	(descr "PCIexpress Bus Edge Connector x1 http://www.ritrontek.com/uploadfile/2016/1026/20161026105231124.pdf#page=70")
 	(tags "PCIe")
 	(property "Reference" "REF**"
-		(at 24.976 -0.729 0)
+		(at 24.987 -0.783 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "90d2ece2-1fcf-48ad-91aa-e613364c29b6")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "BUS_PCIexpress_x8"
-		(at 25.048 -0.681 0)
+		(at 25.027 -0.676 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "d7a1d620-8b34-4deb-84a9-68478967814c")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

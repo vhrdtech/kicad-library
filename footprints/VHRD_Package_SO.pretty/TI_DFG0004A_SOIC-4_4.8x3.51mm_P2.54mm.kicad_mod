@@ -6,26 +6,28 @@
 	(descr "SOIC-4 4.8x3.51mm P2.54mm, TI DFG0004A (drawing 4229025/C), the HV/isolation land for 5 mm clearance and creepage, land from TI's example board layout, SLLSFZ4 page 17 (https://www.ti.com/lit/ds/symlink/isom8600.pdf#page=17)")
 	(tags "DFG0004A SOIC SO")
 	(property "Reference" "REF**"
-		(at -0.024 0.021 0)
+		(at -0.013 -0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "0b3ebde5-43ec-4d34-a16d-b59c23ad9bf9")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "TI_DFG0004A_SOIC-4_4.8x3.51mm_P2.54mm"
-		(at 0.031 0.045 0)
+		(at 0.019 0.052 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "199c5cf1-1bd7-4ddc-a34c-bfe383e9c316")
 		(effects
 			(font
-				(size 0.65 0.65)
-				(thickness 0.098)
+				(face "IBM Plex Mono")
+				(size 0.7 0.7)
+				(thickness 0.105)
 			)
 		)
 	)

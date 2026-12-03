@@ -6,25 +6,27 @@
 	(descr "http://toshiba.semicon-storage.com/info/docget.jsp?did=5879&prodName=RN1104MFV")
 	(tags "sot 723")
 	(property "Reference" "REF**"
-		(at -0.005 -0.005 270)
+		(at 0.009 -0.003 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "516d3e89-34d3-4b82-bafb-f5dc4f43ef1e")
 		(effects
 			(font
-				(size 0.23 0.23)
-				(thickness 0.035)
+				(face "IBM Plex Mono")
+				(size 0.27 0.27)
+				(thickness 0.041)
 			)
 		)
 	)
 	(property "Value" "SOT-723"
-		(at -0.01 0.007 270)
+		(at -0.012 0.004 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "22c2d087-e368-48e2-92c4-b554ef7431d0")
 		(effects
 			(font
-				(size 0.15 0.15)
+				(face "IBM Plex Mono")
+				(size 0.16 0.16)
 				(thickness 0.025)
 			)
 		)

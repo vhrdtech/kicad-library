@@ -5,24 +5,26 @@
 	(descr "Current-sense resistor SMD 0603 (1608 Metric), metal element, body 1.6 x 0.76 x 0.35 mm, IPC-7351B nominal land from the body and terminations: pads 1.025 x 1.00 mm, gap 0.45 mm; fits Yageo PE_L0603 5–50 mΩ (maker's land 1.01 x 1.01 mm, gap 0.50 mm, Yageo PE_L V.10 Table 7); model by kilib model chip")
 	(tags "resistor shunt current sense")
 	(property "Reference" "REF**"
-		(at -0.014 0.021 0)
+		(at -0.013 0.026 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.3 0.3)
-				(thickness 0.045)
+				(face "IBM Plex Mono")
+				(size 0.35 0.35)
+				(thickness 0.053)
 			)
 		)
 	)
 	(property "Value" "R_Shunt_0603_1608Metric_H0.35_Pad1.025x1.00mm_Gap0.45mm"
-		(at 0 0.028 0)
+		(at -0.004 0.033 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
-				(size 0.4 0.4)
-				(thickness 0.06)
+				(face "IBM Plex Mono")
+				(size 0.45 0.45)
+				(thickness 0.068)
 			)
 		)
 	)

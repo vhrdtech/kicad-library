@@ -5,24 +5,26 @@
 	(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 	(tags "capacitor")
 	(property "Reference" "REF**"
-		(at 0 0.029 0)
+		(at -0.012 0.055 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.65 0.65)
-				(thickness 0.098)
+				(face "IBM Plex Mono")
+				(size 0.75 0.75)
+				(thickness 0.112)
 			)
 		)
 	)
 	(property "Value" "C_1206_3216Metric"
-		(at -0.017 0.048 0)
+		(at 0.019 0.055 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
-				(size 0.7 0.7)
-				(thickness 0.105)
+				(face "IBM Plex Mono")
+				(size 0.75 0.75)
+				(thickness 0.112)
 			)
 		)
 	)

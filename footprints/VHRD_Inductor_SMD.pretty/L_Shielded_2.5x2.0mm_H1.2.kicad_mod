@@ -5,22 +5,24 @@
 	(descr "Shielded power inductor, body 2.5 x 2.0 x 1.2 mm, land from Sunlord SWPA series datasheet (Revised 2019/04/01, p.2), SWPA2520: recommended land a 0.8 / b 0.85 / c 2.0; the same land as Sunlord WPN2520H and TDK VLS252010CX-1 (0.85 / 0.8 / 0.85, 2.0), fits Sunlord SWPA252010S/252012S, Sunlord WPN252010H/HS, WPN252012H/HS/E, Bourns SRN2510/2512, TDK VLS252010CX-1/252012CX-1, VLS252010HBX-1/252012HBX-1, Würth WE-LQS 2512 (74404024...), model by kilib model chip")
 	(tags "inductor power shielded")
 	(property "Reference" "REF**"
-		(at -0.024 0.034 0)
+		(at -0.034 0.044 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.5 0.5)
-				(thickness 0.075)
+				(face "IBM Plex Mono")
+				(size 0.6 0.6)
+				(thickness 0.09)
 			)
 		)
 	)
 	(property "Value" "L_Shielded_2.5x2.0mm_H1.2"
-		(at 0.013 0.038 0)
+		(at 0.018 0.036 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 0.55 0.55)
 				(thickness 0.083)
 			)

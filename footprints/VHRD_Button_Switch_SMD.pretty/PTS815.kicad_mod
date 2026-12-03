@@ -6,26 +6,28 @@
 	(descr "Tactile switch, SMD, C&K PTS815 SJM 250 SMTR LFS")
 	(tags "PTS815 tactile switch")
 	(property "Reference" "REF**"
-		(at -0.021 0.019 0)
+		(at -0.013 -0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "08c3cfe8-51c2-472b-b44a-3d3433469ea0")
 		(effects
 			(font
-				(size 0.9 0.9)
-				(thickness 0.135)
+				(face "IBM Plex Mono")
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "SW4_PTS815_SJM_250_SMTR_LFS_CNK"
-		(at 0.026 0.038 0)
+		(at 0.017 0.048 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "1c0800e7-c27c-40c9-9af8-ed383c328a2a")
 		(effects
 			(font
-				(size 0.55 0.55)
-				(thickness 0.083)
+				(face "IBM Plex Mono")
+				(size 0.65 0.65)
+				(thickness 0.098)
 			)
 		)
 	)

@@ -5,24 +5,26 @@
 	(descr "VQFN, 16 Pin (http://www.ti.com/lit/ds/sbos354a/sbos354a.pdf, JEDEC MO-220 variant VEED-6)")
 	(tags "VQFN NoLead")
 	(property "Reference" "REF**"
-		(at -0.014 0.013 0)
+		(at -0.009 -0.023 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.09)
+				(face "IBM Plex Mono")
+				(size 0.7 0.7)
+				(thickness 0.105)
 			)
 		)
 	)
 	(property "Value" "VQFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm"
-		(at 0.017 0.024 0)
+		(at 0.011 0.029 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
-				(size 0.35 0.35)
-				(thickness 0.053)
+				(face "IBM Plex Mono")
+				(size 0.4 0.4)
+				(thickness 0.06)
 			)
 		)
 	)

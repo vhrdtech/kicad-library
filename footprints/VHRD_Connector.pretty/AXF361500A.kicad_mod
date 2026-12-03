@@ -6,26 +6,28 @@
 	(descr "Socket, 6 positions, center strip contacts, SMD, Panasonic AXF361500")
 	(tags "AXF361500 socket center strip")
 	(property "Reference" "REF**"
-		(at -0.023 0.02 0)
+		(at -0.013 -0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "19b518fe-9b4e-4cba-82b5-70fe402eaf34")
 		(effects
 			(font
-				(size 0.95 0.95)
-				(thickness 0.143)
+				(face "IBM Plex Mono")
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "AXF361500A"
-		(at 0.029 0.041 0)
+		(at 0.017 0.048 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "64ffae7c-1f52-4730-8dd5-e49959ef2705")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.09)
+				(face "IBM Plex Mono")
+				(size 0.65 0.65)
+				(thickness 0.098)
 			)
 		)
 	)

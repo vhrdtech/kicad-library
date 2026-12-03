@@ -6,24 +6,26 @@
 	(descr "Molex Nano-Fit vertical header, SMD, P2.50mm, 1x04, 105431-1204")
 	(tags "1054311204 Nano-Fit power connector")
 	(property "Reference" "REF**"
-		(at -3.774 -0.804 0)
+		(at -3.763 -0.858 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "47cc92de-3bcd-4e98-a310-d919dd9f3460")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "1054311204"
-		(at -3.702 -0.756 0)
+		(at -3.723 -0.751 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "5a7959dd-b0d6-44f8-94d7-45b58e33daa8")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

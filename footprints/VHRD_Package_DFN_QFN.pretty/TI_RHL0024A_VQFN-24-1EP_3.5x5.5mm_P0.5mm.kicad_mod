@@ -6,26 +6,28 @@
 	(descr "VQFN-24-1EP 3.5x5.5mm P0.5mm EP2.05x4.05mm, TI RHL0024A (drawing 4225250/C), land from TI's example board layout, SCES916A page 31 (https://www.ti.com/lit/ds/symlink/sn74lxc8t245.pdf#page=31)")
 	(tags "RHL0024A VQFN NoLead")
 	(property "Reference" "REF**"
-		(at -0.021 -0.024 270)
+		(at 0.033 -0.013 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "90703b69-f00a-4798-9b1b-179db487f85d")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "TI_RHL0024A_VQFN-24-1EP_3.5x5.5mm_P0.5mm"
-		(at -0.052 0.036 270)
+		(at -0.059 0.021 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "eeeee9e6-da15-45cd-8fb1-8301eb58f448")
 		(effects
 			(font
-				(size 0.75 0.75)
-				(thickness 0.112)
+				(face "IBM Plex Mono")
+				(size 0.8 0.8)
+				(thickness 0.12)
 			)
 		)
 	)

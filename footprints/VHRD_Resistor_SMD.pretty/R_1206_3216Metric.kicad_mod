@@ -5,24 +5,26 @@
 	(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 	(tags "resistor")
 	(property "Reference" "REF**"
-		(at -0.031 0.045 0)
+		(at -0.027 0.055 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.65 0.65)
-				(thickness 0.098)
+				(face "IBM Plex Mono")
+				(size 0.75 0.75)
+				(thickness 0.112)
 			)
 		)
 	)
 	(property "Value" "R_1206_3216Metric"
-		(at 0 0.059 0)
+		(at -0.008 0.066 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
-				(size 0.85 0.85)
-				(thickness 0.128)
+				(face "IBM Plex Mono")
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)

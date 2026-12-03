@@ -6,24 +6,26 @@
 	(descr "SOIC-8 wide body (RI-8-1), Analog Devices ADM3050E")
 	(tags "SOIC RI-8-1 ADM3050E")
 	(property "Reference" "REF**"
-		(at -0.024 0.021 0)
+		(at -0.013 -0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "949357a1-475d-4b9d-af0d-bb4378de0c80")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "RI-8-1_ADI"
-		(at 0.048 0.069 0)
+		(at 0.027 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "816995b2-17a1-4cdc-90bd-d3c23ca4f178")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

@@ -6,26 +6,28 @@
 	(descr "WQFN-20-1EP 3x3mm P0.4mm EP1.7x1.7mm, TI RUK0020B (drawing 4222676/A), land from TI's example board layout, SLVSEL8 page 34 (https://www.ti.com/lit/ds/symlink/tpd6s300a.pdf#page=34)")
 	(tags "RUK0020B WQFN NoLead")
 	(property "Reference" "REF**"
-		(at -0.014 0.013 0)
+		(at -0.009 -0.023 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "e8d8daba-b943-4637-a40b-b4b1664b4f36")
 		(effects
 			(font
-				(size 0.6 0.6)
-				(thickness 0.09)
+				(face "IBM Plex Mono")
+				(size 0.7 0.7)
+				(thickness 0.105)
 			)
 		)
 	)
 	(property "Value" "TI_RUK0020B_WQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm_ThermalVias"
-		(at 0.017 0.024 0)
+		(at 0.011 0.029 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "951b2246-adfc-4afd-a47b-d5acd5ae1f02")
 		(effects
 			(font
-				(size 0.35 0.35)
-				(thickness 0.053)
+				(face "IBM Plex Mono")
+				(size 0.4 0.4)
+				(thickness 0.06)
 			)
 		)
 	)

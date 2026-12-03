@@ -5,22 +5,24 @@
 	(descr "Molded power inductor, body 6.4 x 6.6 x 6.1 mm, land from Coilcraft XAL60xx datasheet (Document 887-4, 02/25/26): recommended land 1.43 x 5.50, 4.04 centre to centre; the same in XGL6030 and within 0.03 mm in Würth WE-XHMI 6030 (1.45 / 2.55 / 5.5), fits Coilcraft XAL6020/6030/6060 (6.36x6.56), Coilcraft XEL6030, XGL6030 (6.51x6.71), Würth WE-XHMI 6030/6060 (74439344.../46..., 6.45x6.65), model by kilib model chip")
 	(tags "inductor power molded")
 	(property "Reference" "REF**"
-		(at -0.048 0.069 0)
+		(at -0.057 0.074 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "L_Molded_6.4x6.6mm_H6.1"
-		(at 0.024 0.069 0)
+		(at 0.032 0.065 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

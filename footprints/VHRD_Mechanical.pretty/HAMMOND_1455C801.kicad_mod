@@ -13,6 +13,7 @@
 		(uuid "bc7e8c87-b773-4dd5-8d6d-b0bf9f110de5")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

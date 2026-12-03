@@ -5,22 +5,24 @@
 	(descr "Molded power inductor, body 4.0 x 4.0 x 3.1 mm, land from Coilcraft XAL40xx datasheet (Document 806-4, 02/25/26): recommended land 0.98 x 3.4, 2.37 centre to centre; Würth WE-MAPI 4020/4030 gives the same (3.35 / 1.39, width 3.7), fits Coilcraft XAL4020/4030/4040, Coilcraft XFL4015/4020/4030, Coilcraft XEL4020/4030, XGL4020/4030, Würth WE-MAPI 4020/4030 (74438356.../57..., 4.1x4.1), Würth WE-XHMI 4020/4030 (74439323.../24..., 4.3x4.3), model by kilib model chip")
 	(tags "inductor power molded")
 	(property "Reference" "REF**"
-		(at -0.04 0.059 0)
+		(at -0.055 0.07 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.85 0.85)
-				(thickness 0.128)
+				(face "IBM Plex Mono")
+				(size 0.95 0.95)
+				(thickness 0.143)
 			)
 		)
 	)
 	(property "Value" "L_Molded_4.0x4.0mm_H3.1"
-		(at 0.023 0.066 0)
+		(at 0.031 0.062 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 0.95 0.95)
 				(thickness 0.143)
 			)

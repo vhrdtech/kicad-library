@@ -6,26 +6,28 @@
 	(descr "TVS_SOD-123F")
 	(tags "SOD")
 	(property "Reference" "REF**"
-		(at -1.058 -0.008 270)
+		(at -1.037 -0.005 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "87baa7d8-6538-4343-9331-ec2a187f593e")
 		(effects
 			(font
-				(size 0.35 0.35)
-				(thickness 0.053)
+				(face "IBM Plex Mono")
+				(size 0.4 0.4)
+				(thickness 0.06)
 			)
 		)
 	)
 	(property "Value" "TVS_SOD-123F"
-		(at -0.966 0.011 270)
+		(at -0.968 0.007 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "2e60d6e3-992e-495d-bf9d-913218a820e9")
 		(effects
 			(font
-				(size 0.23 0.23)
-				(thickness 0.035)
+				(face "IBM Plex Mono")
+				(size 0.25 0.25)
+				(thickness 0.038)
 			)
 		)
 	)

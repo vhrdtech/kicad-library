@@ -6,26 +6,28 @@
 	(descr "Tactile switch, THT, CS1102V5.85F260, tight courtyard, no edge")
 	(tags "CS1102 tactile switch")
 	(property "Reference" "S**"
-		(at -0.024 -1.25 0)
+		(at -0.013 -1.304 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "bc604176-64d5-4624-a473-b15e4bc72920")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "CS1102V585_TIGHT"
-		(at 0.045 -1.205 0)
+		(at 0.027 -1.197 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "0d870033-0da1-47e5-8139-fd772ac175c7")
 		(effects
 			(font
-				(size 0.95 0.95)
-				(thickness 0.143)
+				(face "IBM Plex Mono")
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)

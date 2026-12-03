@@ -5,24 +5,26 @@
 	(descr "Resistor SMD 0402 (1005 Metric), IPC-7351 nominal land, body 1.0 x 0.5 x 0.35 mm (height 0.35 mm), model by kilib model chip")
 	(tags "resistor")
 	(property "Reference" "REF**"
-		(at -0.01 0.014 0)
+		(at -0.008 0.017 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.2 0.2)
-				(thickness 0.03)
+				(face "IBM Plex Mono")
+				(size 0.23 0.23)
+				(thickness 0.035)
 			)
 		)
 	)
 	(property "Value" "R_0402_1005Metric_H0.35"
-		(at 0 0.018 0)
+		(at -0.002 0.021 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
-				(size 0.26 0.26)
-				(thickness 0.039)
+				(face "IBM Plex Mono")
+				(size 0.29 0.29)
+				(thickness 0.044)
 			)
 		)
 	)

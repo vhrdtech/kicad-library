@@ -6,24 +6,26 @@
 	(descr "LQFP-100, 14x14mm, P0.5mm, ST STM32H7R3V8T6")
 	(tags "LQFP STM32H7R3V8T6")
 	(property "Reference" "REF**"
-		(at -0.024 0.021 0)
+		(at -0.013 -0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "1dc05b69-d093-454c-82bf-ce293e55d860")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "STM32H7R3V8T6"
-		(at 0.048 0.069 0)
+		(at 0.027 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "82868c0d-e898-480f-b353-030efe40b014")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

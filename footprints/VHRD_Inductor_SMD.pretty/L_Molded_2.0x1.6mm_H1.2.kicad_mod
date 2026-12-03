@@ -5,22 +5,24 @@
 	(descr "Molded power inductor, body 2.0 x 1.6 x 1.2 mm, land from Murata DFE201610E reference specification (JETE243A-0001E-01, p.5): recommended PCB pattern 2.4 / 0.8 / 1.8 (span / gap / width), fits Murata DFE201610E/P, DFE201612E, TDK TFM201610ALM, TFM201612ALMA, Bourns SRP2010, Würth WE-MAPI 2010 (74438343...), Taiyo Yuden LSEN2016, LSAN2016 (old MEKK, MAKK), model by kilib model chip")
 	(tags "inductor power molded")
 	(property "Reference" "REF**"
-		(at -0.019 0.028 0)
+		(at -0.026 0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.4 0.4)
-				(thickness 0.06)
+				(face "IBM Plex Mono")
+				(size 0.45 0.45)
+				(thickness 0.068)
 			)
 		)
 	)
 	(property "Value" "L_Molded_2.0x1.6mm_H1.2"
-		(at 0.011 0.031 0)
+		(at 0.014 0.029 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 0.45 0.45)
 				(thickness 0.068)
 			)

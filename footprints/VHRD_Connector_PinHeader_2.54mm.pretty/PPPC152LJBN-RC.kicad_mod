@@ -6,24 +6,26 @@
 	(descr "Socket strip, 2x15, P2.54mm, THT, Sullins PPPC152LJBN-RC")
 	(tags "PPPC152LJBN-RC socket female header")
 	(property "Reference" "REF**"
-		(at -6.306 17.756 270)
+		(at -6.298 17.747 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "c96be9e9-f196-4679-96bc-c259cf07c988")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "PPPC152LJBN-RC"
-		(at -6.354 17.828 270)
+		(at -6.359 17.807 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "2a4fadfe-53a0-4fb0-9320-432f27549333")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

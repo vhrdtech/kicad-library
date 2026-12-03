@@ -5,22 +5,24 @@
 	(descr "VSSOP-8 2.3x2mm P0.5mm, TI DCU0008A (drawing 4225266/A), land from TI's example board layout, SCES516N page 32 (https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf#page=32)")
 	(tags "DCU0008A VSSOP US8 SO")
 	(property "Reference" "REF**"
-		(at -0.011 0.01 0)
+		(at -0.006 -0.016 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.45 0.45)
-				(thickness 0.068)
+				(face "IBM Plex Mono")
+				(size 0.5 0.5)
+				(thickness 0.075)
 			)
 		)
 	)
 	(property "Value" "TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm"
-		(at 0.014 0.021 0)
+		(at 0.008 0.022 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 0.3 0.3)
 				(thickness 0.045)
 			)

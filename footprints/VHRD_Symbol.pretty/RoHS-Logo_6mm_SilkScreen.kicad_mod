@@ -13,6 +13,7 @@
 		(uuid "cef2bc9d-4434-4e40-a769-dae5352a6bd9")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
@@ -202,7 +203,7 @@
 		(start -1.3 0)
 		(end 1.3 0)
 		(stroke
-			(width 0.1)
+			(width 0.05)
 			(type default)
 		)
 		(layer "F.Fab")
@@ -212,7 +213,7 @@
 		(start 0 -1.3)
 		(end 0 1.3)
 		(stroke
-			(width 0.1)
+			(width 0.05)
 			(type default)
 		)
 		(layer "F.Fab")
@@ -222,7 +223,7 @@
 		(center 0 0)
 		(end 0 -0.8)
 		(stroke
-			(width 0.1)
+			(width 0.05)
 			(type default)
 		)
 		(fill no)

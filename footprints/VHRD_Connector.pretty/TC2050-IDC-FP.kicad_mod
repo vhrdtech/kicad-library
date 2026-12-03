@@ -6,24 +6,26 @@
 	(descr "Tag-Connect programming header; http://www.tag-connect.com/Materials/TC2050-IDC-430%20Datasheet.pdf")
 	(tags "tag connect programming header pogo pins")
 	(property "Reference" "REF**"
-		(at -0.399 0.021 0)
+		(at -0.388 -0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "fba54e13-284d-4206-8c45-4be2fd185a31")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "TC2050-IDC-FP"
-		(at -0.327 0.069 0)
+		(at -0.348 0.074 0)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "afd5401f-d2d7-4c79-b75e-29364200fc5d")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)

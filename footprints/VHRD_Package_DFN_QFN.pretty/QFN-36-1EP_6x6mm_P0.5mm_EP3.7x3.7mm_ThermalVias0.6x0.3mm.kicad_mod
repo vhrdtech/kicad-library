@@ -5,24 +5,26 @@
 	(descr "QFN, 36 Pin (http://ww1.microchip.com/downloads/en/DeviceDoc/36L_QFN_6x6_with_3_7x3_7_EP_Punch_Dimpled_4E_C04-0241A.pdf); 4 tented 0.6/0.3 mm thermal vias in the exposed pad")
 	(tags "QFN NoLead")
 	(property "Reference" "REF**"
-		(at -0.024 0.021 0)
+		(at -0.013 -0.033 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
+				(face "IBM Plex Mono")
 				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm"
-		(at 0.038 0.055 0)
+		(at 0.023 0.063 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(face "IBM Plex Mono")
+				(size 0.85 0.85)
+				(thickness 0.128)
 			)
 		)
 	)

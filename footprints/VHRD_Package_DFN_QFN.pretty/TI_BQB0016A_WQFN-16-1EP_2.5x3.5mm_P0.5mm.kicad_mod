@@ -6,26 +6,28 @@
 	(descr "WQFN-16-1EP 2.5x3.5mm P0.5mm EP1x2mm, TI BQB0016A (drawing 4224640/B), land from TI's example board layout, SCLSA24 page 29 (https://www.ti.com/lit/ds/symlink/sn74ac595.pdf#page=29)")
 	(tags "BQB0016A WQFN DHVQFN NoLead")
 	(property "Reference" "REF**"
-		(at -0.015 -0.017 270)
+		(at 0.026 -0.01 270)
 		(unlocked yes)
 		(layer "User.23")
 		(uuid "7986de09-5cac-4f83-abb7-4d0f1982fc15")
 		(effects
 			(font
-				(size 0.7 0.7)
-				(thickness 0.105)
+				(face "IBM Plex Mono")
+				(size 0.8 0.8)
+				(thickness 0.12)
 			)
 		)
 	)
 	(property "Value" "TI_BQB0016A_WQFN-16-1EP_2.5x3.5mm_P0.5mm"
-		(at -0.031 0.021 270)
+		(at -0.037 0.013 270)
 		(unlocked yes)
 		(layer "User.17")
 		(uuid "9bd48e30-7503-458f-a050-40ce19c7d8c2")
 		(effects
 			(font
-				(size 0.45 0.45)
-				(thickness 0.068)
+				(face "IBM Plex Mono")
+				(size 0.5 0.5)
+				(thickness 0.075)
 			)
 		)
 	)

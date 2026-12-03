@@ -5,24 +5,26 @@
 	(descr "Current-sense resistor SMD 1206 (3216 Metric), metal element, body 3.2 x 1.6 x 0.64 mm, IPC-7351B nominal land from the body and terminations: pads 1.75 x 1.85 mm, gap 0.65 mm; fits Vishay WSL1206/Vishay WSLP1206 0.5–0.99 mΩ (maker's land 2.26 x 1.93 mm, gap 0.58 mm, Vishay doc 30100); Vishay WSL1206/Vishay WSLP1206 1–1.9 mΩ (maker's land 2.18 x 1.93 mm, gap 0.74 mm, Vishay doc 30100); model by kilib model chip")
 	(tags "resistor shunt current sense")
 	(property "Reference" "REF**"
-		(at -0.031 0.045 0)
+		(at -0.027 0.055 0)
 		(unlocked yes)
 		(layer "User.23")
 		(effects
 			(font
-				(size 0.65 0.65)
-				(thickness 0.098)
+				(face "IBM Plex Mono")
+				(size 0.75 0.75)
+				(thickness 0.112)
 			)
 		)
 	)
 	(property "Value" "R_Shunt_1206_3216Metric_H0.64_Pad1.75x1.85mm_Gap0.65mm"
-		(at 0 0.059 0)
+		(at -0.008 0.066 0)
 		(unlocked yes)
 		(layer "User.17")
 		(effects
 			(font
-				(size 0.85 0.85)
-				(thickness 0.128)
+				(face "IBM Plex Mono")
+				(size 0.9 0.9)
+				(thickness 0.135)
 			)
 		)
 	)
