@@ -5,6 +5,7 @@
 ### Added
 
 - Vhrd Default template: a Legend sheet with one box per note kind, read by better_erc, and an example of each (LIB-4 project-template).
+- `TVS_Avalanche20V_SOD-123F`: generic unidirectional avalanche TVS for a 20 V VBUS; `Requirements` rule out snap-back parts, four SMF20A makers meet them (LIB-41 requirements-field).
 - `NMOS_Logic40V_SOT-323`: generic N-MOSFET; `Requirements` (parseable) and `Requirements_Why` fields, five `Mpn` alternates meeting them (LIB-41 requirements-field).
 - Templates leave KiCad's ERC tests that better_erc covers off and turn on better_erc's own codes.
 - `kilib lint --rule datasheet-link`: an `mx3:` Datasheet referencing exactly the symbol's `Mpn` fields, with its fix (LIB-40 datasheet-link-lint).
@@ -20,6 +21,7 @@
 - Designators and real parts' Values drawn in IBM Plex Mono, measured with the face's own glyph outlines (LIB-42 fab-text-mono).
 - `kilib designators --board`: values move beside a crowded body like designators; designators at most 0.6 mm, values 0.4 mm (LIB-42 fab-text-mono).
 - `kilib designators --board`: text keeps off other parts' Body and courtyard, other labels and its own Body outline (LIB-42 fab-text-mono).
+- Vhrd Default legend: a Spec kind (green `rgb(56, 142, 60)`, dashed) replaces the solid grey parameter box; the DC-DC 3V3 example is a Spec note (better_erc DRAW-32).
 - Vhrd Default template: ERC warns on 4-way junctions, small hop-overs, `berc.toml` measuring text in IBM Plex Sans (LIB-4 project-template).
 - Vhrd Default template: sheet titles name the sheet, status `Draft`, mechanical headings bold, ground from `VHRD_power` (LIB-4 project-template).
 - `just install` installs kilib through binkeep (`deploy/binkeep.toml`): `tpm install` refuses once `binkeep adopt` took the stack.
