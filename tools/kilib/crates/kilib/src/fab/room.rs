@@ -1,18 +1,17 @@
-//! Room round a real part on a board, for its designator or Value ([`Surroundings::roomier`]).
+//! Room for a real part's designator or Value on a board ([`Surroundings::on_body`], [`Surroundings::off_body`]).
 //!
-//! On a board the designator need not stay on the body, nor the Value. Wherever it goes, its ink keeps
-//! [`NEIGHBOUR_GAP_MIN`] from every other part's Body drawing and courtyard on its side and from the texts of its
-//! kind placed before it (designators and values keep their own [`Surroundings`]: they are shown one at a time), and
-//! never crosses its own Body drawing: it lies wholly on its body or wholly off it. Where the body holds it only
-//! small (a diode's symbol fills its outline, an 0402 is narrow), it takes the part's own courtyard round the body
-//! when it grows there by [`COURTYARD_GROWTH`], or free board beside the courtyard when it grows there by
-//! [`NEAR_GROWTH`]: a larger text fits only where the board is open, so the designator drifts towards the most room.
-//! Beside the courtyard it also keeps [`EDGE_GAP`] from the board's edge and holes and [`LABEL_GAP_MIN`] from the
-//! texts placed, and grows to [`NEAR_SIZE_MAX`] at most. It reads as its own part's: it sits beside a side of the
-//! courtyard (not off a corner), within [`OWN_GAP_MAX`], and every other courtyard is [`NEIGHBOUR_RATIO`] times as
-//! far from its middle. Text that fits nowhere at [`MIN_SIZE`] shrinks on its body; where it fits nowhere clean, it
-//! sits on the body's centre, as large as stays clear of its neighbours, at [`TINY_SIZE`] at least. The parts whose
-//! body holds the smallest text choose first.
+//! On a board the text stays on its own body at the largest size that fits there, down to [`TINY_SIZE`], so parts
+//! of the same footprint with texts of the same length get the same label. Its ink keeps [`NEIGHBOUR_GAP_MIN`] from
+//! every other part's Body drawing and courtyard on its side and from the texts of its kind placed before it
+//! (designators and values keep their own [`Surroundings`]: they are shown one at a time). Only where the body holds
+//! no clean spot at all, even at [`TINY_SIZE`], does it leave: into the part's own courtyard round the body, or onto
+//! free board beside the courtyard, whichever holds it larger, never across its own Body drawing. Beside the
+//! courtyard it also keeps [`EDGE_GAP`] from the board's edge and holes and [`LABEL_GAP_MIN`] from the texts placed,
+//! and grows to [`NEAR_SIZE_MAX`] at most. It reads as its own part's: it sits beside a side of the courtyard (not
+//! off a corner), within [`OWN_GAP_MAX`], and every other courtyard is [`NEIGHBOUR_RATIO`] times as far from its
+//! middle. Where it fits nowhere clean, it sits on the body's centre, as large as stays clear of its neighbours, at
+//! [`TINY_SIZE`] at least. The texts that stay on their bodies are placed first, so the ones that leave keep clear
+//! of them.
 
 use super::{
     EPS, MIN_SIZE, Placement, Prim, Rect, Shape, TINY_SIZE, centred, inside_polygon, place, place_where,
@@ -21,10 +20,6 @@ use super::{
 use crate::footprint::{Pt, turner};
 use crate::sexpr::Node;
 
-/// The growth that takes a designator off the body into the part's own courtyard.
-pub(crate) const COURTYARD_GROWTH: f64 = 1.25;
-/// The growth that takes a designator out of the part's courtyard, beside it.
-pub(crate) const NEAR_GROWTH: f64 = 1.5;
 /// How far beside the courtyard the ink may reach.
 pub(crate) const NEAR_REACH: f64 = 1.0;
 /// The ink beside the courtyard stays this close to it, so it reads as the part's.
@@ -121,6 +116,19 @@ fn bounds(pts: &[Pt]) -> Option<Rect> {
     Rect::of_points(pts.iter().copied())
 }
 
+/// How far round a part what its text keeps clear of is gathered: [`NEAR_REACH`] round the farthest it may go.
+fn reach(shape: &Shape) -> Rect {
+    outline_of(shape).expand(2.0 * NEAR_REACH)
+}
+
+/// `shape` with its text kept inside `region`, off its own drawing, its Body drawing and `crowd`.
+fn with_obstacles(shape: &Shape, region: Rect, crowd: &[Prim]) -> Shape {
+    let mut graphics = shape.graphics.clone();
+    graphics.extend(shape.body_lines.iter().cloned());
+    graphics.extend(crowd.iter().cloned());
+    Shape { region, graphics, ..shape.clone() }
+}
+
 impl Surroundings {
     /// Reads the board's Edge.Cuts (its own and its footprints') and takes `parts`: each footprint's index, frame
     /// and shape.
@@ -201,42 +209,46 @@ impl Surroundings {
             .collect()
     }
 
-    /// Where part `idx` (in `frame`) shows its designator or Value. Wherever it goes, its ink keeps clear of the
-    /// other parts' Body and courtyard boxes on its side, of the texts of its kind placed before it, and of its own
-    /// Body drawing: it lies wholly on or wholly off its own body. On the body at the largest size that fits; in
-    /// the courtyard round it where it grows by [`COURTYARD_GROWTH`], or beside the courtyard where it grows by
-    /// [`NEAR_GROWTH`]. Only where none of these holds [`MIN_SIZE`] does it shrink on the body to
-    /// [`TINY_SIZE`]; where that fails too, it sits on the body's centre, not clean ([`unfitted_clear`]). The texts
-    /// that choose after it keep clear of it.
-    pub(crate) fn roomier(&mut self, idx: usize, frame: Frame, shape: &Shape) -> Placement {
-        let own = outline_of(shape);
-        let region = own.expand(NEAR_REACH);
-        let area = region.expand(NEAR_REACH);
-        let with = |region: Rect, crowd: &[Prim]| {
-            let mut graphics = shape.graphics.clone();
-            graphics.extend(shape.body_lines.iter().cloned());
-            graphics.extend(crowd.iter().cloned());
-            Shape { region, graphics, ..shape.clone() }
-        };
+    /// Where part `idx` (in `frame`) shows its designator or Value on its own body: the largest size from the
+    /// shape's maximum down to [`TINY_SIZE`] whose ink keeps clear of the other parts' Body and courtyard boxes on its
+    /// side and of the texts of its kind placed so far. `None` where the body holds no clean spot at all; else the
+    /// texts that choose after it keep clear of it.
+    pub(crate) fn on_body(&mut self, idx: usize, frame: Frame, shape: &Shape) -> Option<Placement> {
+        let crowd = self.crowd(idx, frame, shape.back, reach(shape), (NEIGHBOUR_GAP_MIN, NEIGHBOUR_GAP_MIN));
+        let s = with_obstacles(shape, shape.region, &crowd);
+        let p = place(&s, &sizes(shape.size_max)).or_else(|| place(&s, &tiny_sizes(TINY_SIZE)))?;
+        self.keep(frame, shape, p);
+        Some(p)
+    }
+
+    /// Where part `idx` (in `frame`) shows text its body holds nowhere clean ([`Surroundings::on_body`]): the larger
+    /// of what fits in its own courtyard round the body and beside the courtyard (at most [`NEAR_SIZE_MAX`]), the
+    /// courtyard on a tie, down to [`TINY_SIZE`] either way. The ink keeps clear of the other parts' Body and
+    /// courtyard boxes on its side, of the texts of its kind placed so far, and of its own Body drawing: it never
+    /// straddles its own body. Where neither holds it, it sits on the body's centre, not clean
+    /// ([`unfitted_clear`]). The texts that choose after it keep clear of it.
+    pub(crate) fn off_body(&mut self, idx: usize, frame: Frame, shape: &Shape) -> Placement {
+        let area = reach(shape);
         let crowd = self.crowd(idx, frame, shape.back, area, (NEIGHBOUR_GAP_MIN, NEIGHBOUR_GAP_MIN));
-        let on_body = with(shape.region, &crowd);
-        let mut best = place(&on_body, &sizes(shape.size_max));
-        let size = |p: &Option<Placement>| p.map_or(0.0, |p| p.size);
-        let at_least = |floor: f64| sizes(shape.size_max).into_iter().filter(|&s| s >= floor - EPS).collect::<Vec<_>>();
-        if let Some(c) = shape.courtyard.filter(|_| size(&best) < shape.size_max - EPS) {
-            best = place(&with(c, &crowd), &at_least(size(&best) * COURTYARD_GROWTH)).or(best);
-        }
-        let near: Vec<f64> =
-            at_least(size(&best) * NEAR_GROWTH).into_iter().filter(|&s| s <= NEAR_SIZE_MAX + EPS).collect();
-        if size(&best) < shape.size_max - EPS && !near.is_empty() {
-            best = self.beside(idx, frame, shape, &with(region, &[]), &near).or(best);
-        }
-        let p = best.or_else(|| place(&on_body, &tiny_sizes(TINY_SIZE))).unwrap_or_else(|| {
-            let crowd = self.crowd(idx, frame, shape.back, area, (0.0, 0.0));
-            unfitted_clear(shape, &crowd)
-        });
-        self.placed.push((shape.back, frame, shape.text_rect(p.x, p.y, p.angle, p.size)));
+        let all: Vec<f64> = sizes(shape.size_max).into_iter().chain(tiny_sizes(TINY_SIZE)).collect();
+        let courtyard = shape.courtyard.and_then(|c| place(&with_obstacles(shape, c, &crowd), &all));
+        let near: Vec<f64> = all.iter().copied().filter(|&s| s <= NEAR_SIZE_MAX + EPS).collect();
+        let region = outline_of(shape).expand(NEAR_REACH);
+        let beside = self.beside(idx, frame, shape, &with_obstacles(shape, region, &[]), &near);
+        let p = match (courtyard, beside) {
+            (Some(c), Some(b)) if b.size > c.size + EPS => b,
+            (c, b) => c.or(b).unwrap_or_else(|| {
+                let crowd = self.crowd(idx, frame, shape.back, area, (0.0, 0.0));
+                unfitted_clear(shape, &crowd)
+            }),
+        };
+        self.keep(frame, shape, p);
         p
+    }
+
+    /// Takes text placed at `p` on the part in `frame`: the texts that choose after it keep clear of its ink.
+    fn keep(&mut self, frame: Frame, shape: &Shape, p: Placement) {
+        self.placed.push((shape.back, frame, shape.text_rect(p.x, p.y, p.angle, p.size)));
     }
 
     /// The largest of `near` that fits beside part `idx`'s courtyard (`s`: its shape round it, its own drawing in

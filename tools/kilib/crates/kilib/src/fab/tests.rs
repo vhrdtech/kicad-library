@@ -596,41 +596,60 @@ fn board_ink(board: &str, plan: &BoardPlan, i: usize) -> (Shape, Rect) {
     (shape, Rect { x0: r.x0 + x, y0: r.y0 + y, x1: r.x1 + x, y1: r.y1 + y })
 }
 
+/// A filled box over the whole inside of each crowded 0402's fab body: the body holds no text at all.
+const FULL_MARK: &str = "\t(fp_rect\n\t\t(start -0.45 -0.2)\n\t\t(end 0.45 0.2)\n\t\t(stroke\n\t\t\t(width 0.05)\n\t\t\t(type solid)\n\t\t)\n\t\t(fill yes)\n\t\t(layer \"F.Fab\")\n\t)\n";
+
+/// Footprint `i`'s courtyard on `board`, in board coordinates (no turn).
+fn board_courtyard(board: &str, plan: &BoardPlan, i: usize) -> Rect {
+    let (shape, _) = board_ink(board, plan, i);
+    let pcb = sexpr::parse(board).unwrap();
+    let (x, y) = xy(pcb.children("footprint").nth(i).unwrap().child("at").unwrap()).unwrap();
+    let c = shape.courtyard.unwrap();
+    Rect { x0: c.x0 + x, y0: c.y0 + y, x1: c.x1 + x, y1: c.y1 + y }
+}
+
 #[test]
-fn a_crowded_body_with_free_board_beside_it_takes_larger_text_there() {
-    let board = crowded_board(&[(10.0, 10.0)]);
+fn a_column_of_identical_parts_gets_identical_labels_on_their_bodies() {
+    // Eight crowded 0402s in a column, courtyards touching, all named R1: the two at the ends have open board
+    // beside them, the others none, and all eight keep the same small text on their bodies.
+    let at: Vec<(f64, f64)> = (0..8).map(|i| (10.0, 6.0 + f64::from(i))).collect();
+    let board = (2..=8).fold(crowded_board(&at), |b, i| b.replace(&format!("\"R{i}\""), "\"R1\""));
     let plan = plan_board(&board).unwrap();
     let pcb = sexpr::parse(&board).unwrap();
     let node = pcb.children("footprint").next().unwrap();
     let (_, inside, _) =
         board_text(node, &read_node(node, "VHRD_Resistor_SMD:R_0402", true), Shown::Designator).unwrap();
+    for (i, &(x, y)) in at.iter().enumerate() {
+        let p = designator(&plan, i);
+        assert_eq!(p, designator(&plan, 0), "{i}: {:?}", plan.items);
+        assert!(p.clean && (p.size - inside.size).abs() < EPS, "{i}: {p:?} vs {inside:?}");
+        let (_, ink) = board_ink(&board, &plan, i);
+        assert!(Rect::around(x, y, 0.5, 0.25).contains(&ink), "{i}: {ink:?} off its body");
+        assert!(!plan.items[i].designator_off_body, "{i}");
+    }
+    assert_eq!(plan_board(&plan.new).unwrap().new, plan.new, "a second run changes nothing");
+}
+
+#[test]
+fn a_body_that_holds_nothing_puts_its_text_beside_it() {
+    let board = crowded_board_with(&[(10.0, 10.0)], FULL_MARK);
+    let plan = plan_board(&board).unwrap();
     let p = designator(&plan, 0);
-    assert!(p.size >= inside.size * room::NEAR_GROWTH - EPS, "{p:?} vs {inside:?}");
-    assert!(p.size <= room::NEAR_SIZE_MAX + EPS, "{p:?}");
-    let (shape, ink) = board_ink(&board, &plan, 0);
-    let own = shape.courtyard.unwrap();
-    let own = Rect { x0: own.x0 + 10.0, y0: own.y0 + 10.0, x1: own.x1 + 10.0, y1: own.y1 + 10.0 };
+    assert!(p.clean && p.size >= MIN_SIZE && p.size <= room::NEAR_SIZE_MAX + EPS, "{p:?}");
+    assert!(plan.items[0].designator_off_body, "{:?}", plan.items[0]);
+    let (_, ink) = board_ink(&board, &plan, 0);
+    assert!(!Rect::around(10.0, 10.0, 0.55, 0.3).overlaps(&ink), "{ink:?} on its body");
+    let own = board_courtyard(&board, &plan, 0);
     assert!(own.gap(&ink) <= room::OWN_GAP_MAX + EPS, "{ink:?} beside {own:?}");
     assert_eq!(plan_board(&plan.new).unwrap().new, plan.new, "a second run changes nothing");
 }
 
 #[test]
-fn a_crowded_body_hemmed_in_by_neighbours_stays_in_its_courtyard() {
-    let at = [(10.0, 9.0), (10.0, 10.0), (10.0, 11.0), (8.5, 10.0), (11.5, 10.0)];
-    let board = crowded_board(&at);
-    let plan = plan_board(&board).unwrap();
-    let (shape, ink) = board_ink(&board, &plan, 1);
-    let own = shape.courtyard.unwrap();
-    let own = Rect { x0: own.x0 + 10.0, y0: own.y0 + 10.0, x1: own.x1 + 10.0, y1: own.y1 + 10.0 };
-    assert!(own.contains(&ink), "{ink:?} in {own:?}");
-}
-
-#[test]
 fn designators_moved_out_keep_clear_of_each_other_and_the_edge() {
-    let board = crowded_board(&[(10.0, 10.0), (11.8, 10.0), (0.8, 10.0)]);
+    let board = crowded_board_with(&[(10.0, 10.0), (11.8, 10.0), (0.8, 10.0)], FULL_MARK);
     let plan = plan_board(&board).unwrap();
     let ink: Vec<Rect> = (0..3).map(|i| board_ink(&board, &plan, i).1).collect();
-    // Each moved out: its body alone holds about 0.2 mm.
+    assert!((0..3).all(|i| plan.items[i].designator_off_body), "{:?}", plan.items);
     assert!((0..3).all(|i| designator(&plan, i).size >= 0.4), "{:?}", plan.items);
     assert!(ink[0].gap(&ink[1]) >= room::LABEL_GAP_MIN - 1e-3, "{ink:?}");
     assert!(ink[2].x0 >= room::EDGE_GAP, "{:?}", ink[2]);
@@ -644,25 +663,30 @@ fn value(plan: &BoardPlan, i: usize) -> Placement {
 }
 
 #[test]
-fn a_value_its_body_holds_only_small_moves_beside_it_clear_of_other_values() {
-    // Two crowded 0402s side by side, each valued 100nF 50V: the body holds that only at the smallest size.
+fn a_value_its_body_holds_only_small_stays_there_and_one_it_holds_nowhere_moves_beside() {
+    // Crowded 0402s valued 10k: the body holds that only small, and keeps it.
     let board = crowded_board(&[(10.0, 10.0), (11.8, 10.0)])
+        .replace("(property \"Value\" \"T\"", "(property \"Value\" \"10k\"");
+    let plan = plan_board(&board).unwrap();
+    for i in 0..2 {
+        let (ink, clean) = shown_ink(&board, &plan, i, Shown::Value);
+        let (x, y) = (10.0 + 1.8 * f64::from(u8::try_from(i).unwrap()), 10.0);
+        assert!(clean && Rect::around(x, y, 0.5, 0.25).contains(&ink), "{i}: {ink:?} {:?}", value(&plan, i));
+        assert!(!plan.items[i].value_off_body, "{i}");
+    }
+    // Their bodies filled: each value moves beside its part, clear of the other.
+    let board = crowded_board_with(&[(10.0, 10.0), (11.8, 10.0)], FULL_MARK)
         .replace("(property \"Value\" \"T\"", "(property \"Value\" \"100nF 50V\"");
     let plan = plan_board(&board).unwrap();
-    let pcb = sexpr::parse(&board).unwrap();
-    let node = pcb.children("footprint").next().unwrap();
-    let (_, inside, _) = board_text(node, &read_node(node, "VHRD_Resistor_SMD:R_0402", true), Shown::Value).unwrap();
     let ink: Vec<Rect> = (0..2)
         .map(|i| {
-            let node = pcb.children("footprint").nth(i).unwrap();
-            let (shape, _, _) =
-                board_text(node, &read_node(node, "VHRD_Resistor_SMD:R_0402", true), Shown::Value).unwrap();
             let p = value(&plan, i);
-            assert!(p.clean && p.size >= inside.size * room::COURTYARD_GROWTH - EPS, "{p:?} vs {inside:?}");
-            assert!(p.size <= BOARD_VALUE_SIZE_MAX + EPS, "{p:?}");
-            let r = shape.text_rect(p.x, p.y, p.angle, p.size);
-            let (x, y) = xy(node.child("at").unwrap()).unwrap();
-            Rect { x0: r.x0 + x, y0: r.y0 + y, x1: r.x1 + x, y1: r.y1 + y }
+            assert!(p.clean && p.size <= BOARD_VALUE_SIZE_MAX + EPS, "{p:?}");
+            assert!(plan.items[i].value_off_body, "{i}");
+            let (ink, _) = shown_ink(&board, &plan, i, Shown::Value);
+            let (x, y) = (10.0 + 1.8 * f64::from(u8::try_from(i).unwrap()), 10.0);
+            assert!(!Rect::around(x, y, 0.55, 0.3).overlaps(&ink), "{i}: {ink:?} on its body");
+            ink
         })
         .collect();
     assert!(!ink[0].overlaps(&ink[1]), "{ink:?}");
@@ -715,9 +739,14 @@ const LEADS_BODY: &str = "\t(fp_rect\n\t\t(start -0.7 -0.35)\n\t\t(end 0.7 0.35)
 fn board_text_stays_off_other_parts_and_labels_and_never_straddles_its_own_body() {
     let at: Vec<(f64, f64)> =
         (0..3).flat_map(|j| (0..3).map(move |i| (8.0 + 1.9 * f64::from(i), 8.0 + 1.4 * f64::from(j)))).collect();
-    let board =
-        crowded_board_with(&at, LEADS_BODY).replace("(property \"Value\" \"T\"", "(property \"Value\" \"100nF 50V\"");
+    let board = crowded_board_with(&at, &format!("{LEADS_BODY}{FULL_MARK}"))
+        .replace("(property \"Value\" \"T\"", "(property \"Value\" \"100nF 50V\"");
     let plan = plan_board(&board).unwrap();
+    // The bodies hold nothing: the texts that are clean sit off them.
+    for (i, item) in plan.items.iter().enumerate() {
+        assert_eq!(item.designator_off_body, designator(&plan, i).clean, "{item:?}");
+        assert_eq!(item.value_off_body, value(&plan, i).clean, "{item:?}");
+    }
     let boxed = |(x, y): (f64, f64), hw: f64, hh: f64| Rect::around(x, y, hw, hh);
     for which in [Shown::Designator, Shown::Value] {
         let ink: Vec<(Rect, bool)> = (0..at.len()).map(|i| shown_ink(&board, &plan, i, which)).collect();

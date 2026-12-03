@@ -19,8 +19,9 @@
 ### Changed
 
 - Designators and real parts' Values drawn in IBM Plex Mono, measured with the face's own glyph outlines (LIB-42 fab-text-mono).
-- `kilib designators --board`: values move beside a crowded body like designators; designators at most 0.6 mm, values 0.4 mm (LIB-42 fab-text-mono).
+- `kilib designators --board`: values move beside a body that holds none like designators; designators at most 0.6 mm, values 0.4 mm (LIB-42 fab-text-mono).
 - `kilib designators --board`: text keeps off other parts' Body and courtyard, other labels and its own Body outline (LIB-42 fab-text-mono).
+- `kilib designators --board`: text leaves its body only where the body holds none; listed as off their bodies (LIB-42 fab-text-mono).
 - Vhrd Default legend: a Spec kind (green `rgb(56, 142, 60)`, dashed) replaces the solid grey parameter box; the DC-DC 3V3 example is a Spec note (better_erc DRAW-32).
 - Vhrd Default template: ERC warns on 4-way junctions, small hop-overs, `berc.toml` measuring text in IBM Plex Sans (LIB-4 project-template).
 - Vhrd Default template: sheet titles name the sheet, status `Draft`, mechanical headings bold, ground from `VHRD_power` (LIB-4 project-template).

@@ -11,8 +11,8 @@
 //! KiCad's stroke font ([`crate::stroke`]). Ref.Des and Value are both centred, so they are shown one at a time. A
 //! library footprint is sized for the longest realistic designator of its kind ([`library_refs`]: `R1004`, `C1001`,
 //! `TP526`, `U1004`); on a board ([`plan_board`]) each footprint's own designator and Value are fitted, so a short
-//! one gets larger text, up to [`BOARD_REF_SIZE_MAX`] and [`BOARD_VALUE_SIZE_MAX`], and a real part whose body
-//! holds either only small takes the room round it (module `room`). To fit, it gets
+//! one gets larger text, up to [`BOARD_REF_SIZE_MAX`] and [`BOARD_VALUE_SIZE_MAX`]; a real part's stays on its
+//! body unless the body holds no clean spot at all, and only then takes the room round it (module `room`). To fit, it gets
 //! smaller (from [`MAX_SIZE`] down to [`MIN_SIZE`]) or turns to read top to bottom; where neither fits at the centre it moves to the
 //! largest free spot inside the body nearest the centre. Only where nothing fits at [`MIN_SIZE`] (0201, 01005) does
 //! it go down to [`TINY_SIZE`], reported as tiny. Where nothing fits at all it stays on the centre at [`MIN_SIZE`]
@@ -1483,6 +1483,10 @@ pub struct BoardItem {
     pub outcome: BoardOutcome,
     /// The Value's, centred on its own layer (a real part's only).
     pub value: BoardOutcome,
+    /// The designator sits off its body: the body holds it nowhere clean.
+    pub designator_off_body: bool,
+    /// The Value sits off its body: the body holds it nowhere clean.
+    pub value_off_body: bool,
     /// The layout notes that are set (`Layout_Critical`, `Layout_Important`), each fitted to its own text on its
     /// layer ([`crate::lint::layout`]); an empty one is not listed.
     pub notes: Vec<(&'static str, BoardOutcome)>,
@@ -1513,11 +1517,11 @@ pub fn plan_board(text: &str) -> Result<BoardPlan, String> {
     }
     let footprints: Vec<(&Node, Footprint)> =
         pcb.children("footprint").map(|node| (node, read_node(node, node.arg(0).unwrap_or(""), true))).collect();
-    let designators = roomier_texts(&pcb, &footprints, Shown::Designator);
-    let values = roomier_texts(&pcb, &footprints, Shown::Value);
+    let (designators, designators_off) = texts_in_room(&pcb, &footprints, Shown::Designator);
+    let (values, values_off) = texts_in_room(&pcb, &footprints, Shown::Value);
     let mut items = Vec::new();
     let mut edits = Vec::new();
-    for (((node, fp), designator), value) in footprints.iter().zip(&designators).zip(&values) {
+    for (k, (((node, fp), designator), value)) in footprints.iter().zip(&designators).zip(&values).enumerate() {
         let (node, fp) = (*node, fp);
         let id = node.arg(0).unwrap_or("").to_string();
         let reference = fp.reference.as_ref().map(|r| r.value.clone()).unwrap_or_default();
@@ -1563,7 +1567,16 @@ pub fn plan_board(text: &str) -> Result<BoardPlan, String> {
         let phi = node.child("at").and_then(|a| num(a.items().get(3))).unwrap_or(0.0);
         let (pins, e) = crate::lint::pins::board(node, fp.back, phi);
         edits.extend(e);
-        items.push(BoardItem { reference, id, outcome, value, notes, pins });
+        items.push(BoardItem {
+            reference,
+            id,
+            outcome,
+            value,
+            designator_off_body: designators_off[k],
+            value_off_body: values_off[k],
+            notes,
+            pins,
+        });
     }
     edits.sort_by_key(|e| (e.range.start, e.range.end));
     Ok(BoardPlan { items, old: text.to_string(), new: apply_edits(text, &edits) })
@@ -1587,33 +1600,37 @@ impl Shown {
     }
 }
 
-/// Each footprint's designator or Value ([`board_text`]), a real part's moved off its body where there is more room
-/// round it ([`room::Surroundings::roomier`]), the parts whose body holds the smallest text first. Designators and
-/// values each keep clear of their own kind only: they are shown one at a time.
-fn roomier_texts(
-    pcb: &Node,
-    footprints: &[(&Node, Footprint)],
-    which: Shown,
-) -> Vec<Result<(Shape, Placement, f64), String>> {
+/// Each footprint's designator or Value ([`board_text`]), a real part's kept clear of the other parts and of the texts
+/// of its kind: on its own body where the body holds it at all ([`room::Surroundings::on_body`]), else beside it
+/// ([`room::Surroundings::off_body`]), these last in the order of their designators. Designators and values each keep
+/// clear of their own kind only: they are shown one at a time. Also says which sit off their bodies.
+fn texts_in_room(pcb: &Node, footprints: &[(&Node, Footprint)], which: Shown) -> (Vec<Fitted>, Vec<bool>) {
     let mut texts: Vec<_> = footprints.iter().map(|(node, fp)| board_text(node, fp, which)).collect();
     let frames: Vec<room::Frame> = footprints.iter().map(|(node, _)| room::Frame::of(node)).collect();
     let shapes = footprints.iter().enumerate().filter_map(|(i, (_, fp))| Some((i, frames[i], fp.shape.as_ref()?)));
     let mut around = room::Surroundings::read(pcb, shapes);
-    let size = |p: &Placement| if p.clean { p.size } else { 0.0 };
-    let mut order: Vec<(usize, f64, &str)> = texts
-        .iter()
-        .enumerate()
-        .filter(|&(i, _)| footprints[i].1.class == Class::Part)
-        .filter_map(|(i, d)| Some((i, size(&d.as_ref().ok()?.1), footprints[i].1.reference.as_ref()?.value.as_str())))
-        .collect();
-    order.sort_by(|a, b| a.1.total_cmp(&b.1).then_with(|| a.2.cmp(b.2)));
-    for (i, _, _) in order {
+    let mut off: Vec<(&str, usize)> = Vec::new();
+    for (i, (_, fp)) in footprints.iter().enumerate().filter(|(_, (_, fp))| fp.class == Class::Part) {
         if let Ok((shape, p, _)) = &mut texts[i] {
-            *p = around.roomier(i, frames[i], shape);
+            match around.on_body(i, frames[i], shape) {
+                Some(q) => *p = q,
+                None => off.push((fp.reference.as_ref().map_or("", |r| r.value.as_str()), i)),
+            }
         }
     }
-    texts
+    off.sort_unstable();
+    let mut off_body = vec![false; texts.len()];
+    for (_, i) in off {
+        if let Ok((shape, p, _)) = &mut texts[i] {
+            *p = around.off_body(i, frames[i], shape);
+            off_body[i] = p.clean;
+        }
+    }
+    (texts, off_body)
 }
+
+/// A footprint's shape on a board, its designator's or Value's placement and the footprint's angle.
+type Fitted = Result<(Shape, Placement, f64), String>;
 
 fn board_edits(
     text: &str,

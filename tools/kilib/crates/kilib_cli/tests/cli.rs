@@ -537,10 +537,9 @@ fn designators_board_fits_each_designator_and_value_to_its_own_text() {
     let out = kilib(&dir, &["designators", "--board", "b.kicad_pcb"]);
     let t = text(&out);
     assert_eq!(out.status.code(), Some(1), "{t}");
-    // Alone on the board, R806 takes the free board beside it at the board's largest designator, 0.6 mm; R1 fits
-    // its body at 0.45 mm, too large to grow by half again, and is written at 270°: the part's 90° and the text's
-    // read top to bottom.
-    assert!(t.contains("R806: 0.6 mm 0° at (-0.011, -0.656)"), "{t}");
+    // Alone on the board, R806 keeps its body at 0.3 mm, free board beside it or not; R1 fits its body at 0.45 mm
+    // and is written at 270°: the part's 90° and the text's read top to bottom.
+    assert!(t.contains("R806: 0.3 mm 0° at (-0.005, 0.022)"), "{t}");
     assert!(t.contains("R1: 0.45 mm 270° at (0.014, -0.033)"), "{t}");
     // Each 10K value centred on its own body.
     assert!(
@@ -548,7 +547,7 @@ fn designators_board_fits_each_designator_and_value_to_its_own_text() {
         "{t}"
     );
     assert!(t.contains("1 skipped; 2 values to change, 1 layout notes"), "{t}");
-    assert!(t.contains("sizes: 0.6 mm ×1, 0.45 mm ×1\nvalue sizes: 0.35 mm ×2"), "{t}");
+    assert!(t.contains("sizes: 0.45 mm ×1, 0.3 mm ×1\nvalue sizes: 0.35 mm ×2"), "{t}");
     assert!(t.contains("R806 Layout_Critical: 0.35 mm 0° at (0, 0.016)"), "{t}");
     assert!(!t.contains("Layout_Important"), "{t}");
     assert!(t.contains("3 footprints: 2 to change, 0 already fine, 1 skipped"), "{t}");
@@ -561,7 +560,7 @@ fn designators_board_fits_each_designator_and_value_to_its_own_text() {
     let out = kilib(&dir, &["designators", "--board", "b.kicad_pcb", "--write"]);
     assert_eq!(out.status.code(), Some(0), "{}", text(&out));
     let new = std::fs::read_to_string(&path).unwrap();
-    let font = "(font\n\t\t\t\t\t(face \"IBM Plex Mono\")\n\t\t\t\t\t(size 0.6 0.6)\n\t\t\t\t\t(thickness 0.09)";
+    let font = "(font\n\t\t\t\t\t(face \"IBM Plex Mono\")\n\t\t\t\t\t(size 0.3 0.3)\n\t\t\t\t\t(thickness 0.045)";
     assert!(new.contains(font), "{new}");
     // Only the Reference's and the Value's at, face, size and thickness changed; the note keeps the stroke font.
     let strip = |s: &str| {

@@ -150,14 +150,16 @@ same under `footprints/<name>.pretty` for footprints.
   real part's designator or Value goes, its ink stays 0.15 mm clear of every other part's Body drawing and
   courtyard on its side and of the texts of its kind placed before it (designators of designators, values of
   values: they show one at a time), and never crosses the part's own Body drawing: it lies wholly on the body or
-  wholly off it. Where the body holds the text only small (a diode whose symbol fills the outline, an 0402), it
-  takes the part's courtyard round the body when it grows there by 1.25x, or free board beside the courtyard when
-  it grows there by 1.5x, up to 0.6 mm: a larger text fits only where the board is open, so it drifts towards the
-  most room. Beside the courtyard it must read as that part's: alongside one of its sides within 0.3 mm, every
-  other courtyard three times as far from its middle, 0.5 mm clear of other texts of its kind, 0.2 mm inside the
-  board edge. The parts whose body holds the smallest text choose first. A text with no clean spot at 0.2 mm
-  shrinks on its body down to 0.15 mm; one that fits nowhere (a long part number on a small part) sits on the
-  body's centre, along it or across, as large as stays clear of other parts and texts (0.2 mm down to 0.15 mm).
+  wholly off it. The text stays on its body at the largest size that fits there, down to 0.15 mm, however much
+  free board lies beside the part: parts of one footprint with texts of one length get the same label. Only where
+  the body holds no clean spot at all (a diode whose symbol fills the outline) does it leave, into the part's
+  courtyard round the body or onto free board beside the courtyard, whichever holds it larger (beside, up to
+  0.6 mm); the report lists these "off their bodies". Beside the courtyard it must read as that part's: alongside
+  one of its sides within 0.3 mm, every other courtyard three times as far from its middle, 0.5 mm clear of other
+  texts of its kind, 0.2 mm inside the board edge. The texts that stay on their bodies are placed first, the ones
+  that leave after them in designator order. One that fits nowhere (a long part number on a small part) sits on
+  the body's centre, along it or across, as large as stays clear of other parts and texts (0.2 mm down to
+  0.15 mm).
   It touches only footprints whose Reference (and Value) is already on its layer (as the library puts it), and of
   those only the two properties' position, angle, face, size and thickness; the angle is written so the text reads left to right or top to bottom, as the editor shows it from
   its side (0° or 270° on the front, 0° or 90° on the back, a part's rotation included; see "Text direction" below). A `Layout_Critical` or `Layout_Important` note that is set gets the same on `Crit`/`Imp`, fitted to its own

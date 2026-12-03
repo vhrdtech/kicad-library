@@ -305,10 +305,11 @@ Examples:
     /// footprint that already follows these rules is left as it is; every other byte stays. With --board, each
     /// footprint on that board whose Reference is already on its designator layer gets its own designator fitted
     /// the same way, at most 0.6 mm, and a real part whose Value is on Value its own value, at most 0.4 mm (a short
-    /// one gets larger text; a real part whose body holds either only small takes its courtyard or free board beside
-    /// it where the text grows, plainly nearer it than any other part). A real part's text never crosses another
-    /// part's Body drawing or courtyard, nor its own Body drawing, and keeps clear of the texts of its kind (values of
-    /// values, designators of designators); one that fits nowhere sits on its body's centre at 0.2 mm down to
+    /// one gets larger text). A real part's text stays on its own body at the largest size that fits there, so
+    /// parts alike get labels alike; only where its body holds no clean spot even at 0.15 mm does it take its
+    /// courtyard or free board beside it, plainly nearer it than any other part (listed as "off their bodies"). A
+    /// real part's text never crosses another part's Body drawing or courtyard, nor its own Body drawing, and keeps
+    /// clear of the texts of its kind (values of values, designators of designators); one that fits nowhere sits on its body's centre at 0.2 mm down to
     /// 0.15 mm, clear of the others where it can. Only the properties' position, angle, face, size and thickness
     /// change. A
     /// Layout_Critical or Layout_Important note, in the stroke font, that is
@@ -1360,8 +1361,15 @@ fn run_fab_board(path: &Path, write: bool, verbose: bool) -> Result<ExitCode, St
     let (mut values, mut notes, mut pins, mut labels) = (0, 0, 0, 0);
     let mut pins_left = Vec::new();
     let (mut placements, mut value_placements) = (Vec::new(), Vec::new());
+    let (mut off, mut values_off) = (Vec::new(), Vec::new());
     for i in &plan.items {
         let name = if i.reference.is_empty() { i.id.as_str() } else { i.reference.as_str() };
+        if i.designator_off_body {
+            off.push(name);
+        }
+        if i.value_off_body {
+            values_off.push(name);
+        }
         if let fab::BoardOutcome::Fine(p) | fab::BoardOutcome::Change { placement: p, .. } = &i.value {
             value_placements.push((name, *p));
         }
@@ -1475,6 +1483,12 @@ fn run_fab_board(path: &Path, write: bool, verbose: bool) -> Result<ExitCode, St
     }
     report_sizes(false, &placements);
     report_sizes(true, &value_placements);
+    for (what, names) in [("off their bodies", &mut off), ("values off their bodies", &mut values_off)] {
+        if !names.is_empty() {
+            names.sort_unstable();
+            eprintln!("{CYAN}{what}{CYAN:#} ({}: no clean spot on the body): {}", names.len(), names.join(", "));
+        }
+    }
     if !pins_left.is_empty() {
         eprintln!(
             "{YELLOW}pin numbers left{YELLOW:#} ({}: not level or vertical, or no room on the pad): {}",
