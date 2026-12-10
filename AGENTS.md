@@ -112,9 +112,9 @@ touches the designator or the Value.
 
 ## FEATURES.md and CHANGELOG.md
 
-[FEATURES.md](FEATURES.md) tracks what exists with stable IDs (`LIB-1`); new ids come from `tpm work claim LIB`.
-[CHANGELOG.md](CHANGELOG.md) gets an entry under `## [Unreleased]` for every visible change; `tpm land --version
-x.y.z` writes the version heading and the tag (there is no manifest to bump).
+[FEATURES.md](FEATURES.md) tracks what exists with stable IDs (`LIB-1`); new ids come from `perch id LIB`.
+[CHANGELOG.md](CHANGELOG.md) gets an entry under `## [Unreleased]` for every visible change; a release, the driver's step, writes
+the version heading and the tag (there is no manifest to bump).
 
 ## Commands
 
@@ -129,4 +129,5 @@ just install           # builds kilib and puts it on PATH
 
 ## Commits
 
-Small commits saying what changed and why; CHANGELOG entries under `[Unreleased]`; sessions land with `tpm land`.
+Small commits saying what changed and why; CHANGELOG entries under `[Unreleased]`. A session pushes its branch once
+and the driver lands it (tpm rule "Landing is the driver's").
