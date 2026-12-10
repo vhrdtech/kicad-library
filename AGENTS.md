@@ -57,6 +57,15 @@ it (`VHRD_Device:R_0402`, `Footprint` and `ki_fp_filters` at the footprint), so 
 ... BOARD` lists a board's placed generics, `kilib migrate --map ... BOARD` moves it (`tests/per_package.rs` keeps map
 and library in step). A new package: a line in the map, then `kilib per-package --write`.
 
+## Pins of a symbol
+
+- Pins of the same meaning may be stacked hidden under one visible pin (extra GND pins and the exposed pad under GND).
+- Pins of different meaning are never hidden. A pin that differs between variants is drawn visibly with a name that
+  says both (`NC/D3`): KiCad's stock TPD6S300A hides its N.C. pins 16/17 under GND, which TPD8S300A uses as D4/D3.
+- One group of pins per kind (CC, SBU, D, RPD), one empty row between groups. A connector-side pin faces its
+  system-side pin on the same row.
+- A symbol copied from KiCad's stock libraries is checked for both before it is added.
+
 ## Designator layers
 
 User.5-34 are the library's: front/back pairs `Body` (User.5/6, a part's full top view, its 3D model's
