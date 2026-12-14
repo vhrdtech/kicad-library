@@ -1,0 +1,317 @@
+(footprint "L_Bourns_SRP1265C"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Bourns SRP1265C and SRP1265CC shielded power inductors, 13.5x12.5x6.2 mm; land from the SRP1265CC datasheet page 2 (https://www.bourns.com/docs/Product-Datasheets/SRP1265CC.pdf#page=2)")
+	(tags "inductor Bourns SRP1265C SRP1265CC")
+	(property "Reference" "REF**"
+		(at 0 0.074 0)
+		(unlocked yes)
+		(layer "User.23")
+		(uuid "86598279-3b17-4276-a449-32c5c972bb1f")
+		(effects
+			(font
+				(face "IBM Plex Mono")
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_Bourns_SRP1265C"
+		(at 0 0.074 0)
+		(unlocked yes)
+		(layer "User.17")
+		(uuid "e13587f4-15d0-4aa4-8998-6dc9b5a9417a")
+		(effects
+			(font
+				(face "IBM Plex Mono")
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "50b889a3-f36f-4c44-9780-06b57fdd738d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "da44f56d-fb9b-4e9e-b3f0-e070bb0ac7b4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Layout_Critical" ""
+		(at -7.078 -0.01 270)
+		(unlocked yes)
+		(layer "User.25")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(property "Layout_Important" ""
+		(at 7.022 -0.01 270)
+		(unlocked yes)
+		(layer "User.27")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -6.25 -6.25)
+		(end 6.25 -6.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1118bd30-53a4-4833-b94f-11c4132fb7f3")
+	)
+	(fp_line
+		(start 6.25 -6.25)
+		(end 6.25 -2.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "63e9dc24-6411-433d-b4e0-5b8508054fba")
+	)
+	(fp_line
+		(start 6.25 -2.35)
+		(end 6.75 -2.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f7de6645-13d9-4bfe-a462-9bc3f1fcb102")
+	)
+	(fp_line
+		(start 6.75 -2.35)
+		(end 6.75 2.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3b72c820-04f5-4f3d-8a0b-40d3b14f288e")
+	)
+	(fp_line
+		(start 6.75 2.35)
+		(end 6.25 2.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "888b719e-7c70-423d-a75b-557c2ac1703c")
+	)
+	(fp_line
+		(start 6.25 2.35)
+		(end 6.25 6.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8b37f7e0-ea1d-4ec4-8f2f-e4b39735012b")
+	)
+	(fp_line
+		(start 6.25 6.25)
+		(end -6.25 6.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2759fa53-bcb3-49e1-ac3e-d3bd4c2d2671")
+	)
+	(fp_line
+		(start -6.25 6.25)
+		(end -6.25 2.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "75ddb148-c210-4bd7-a139-9a64daff6191")
+	)
+	(fp_line
+		(start -6.25 2.35)
+		(end -6.75 2.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "72dfa856-46d1-443c-9dff-b8f1a2f10ef2")
+	)
+	(fp_line
+		(start -6.75 2.35)
+		(end -6.75 -2.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "cb360912-2822-42f9-afe1-6bf2d870c1d5")
+	)
+	(fp_line
+		(start -6.75 -2.35)
+		(end -6.25 -2.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "dad8bb9b-fa61-49cc-926a-0b4ecf8f5d02")
+	)
+	(fp_line
+		(start -6.25 -2.35)
+		(end -6.25 -6.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0d6d1b18-bb7e-4a10-b526-d21029065d14")
+	)
+	(fp_line
+		(start -6.36 -6.36)
+		(end 6.36 -6.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c827f0c8-3bde-479f-83ee-51310acebb84")
+	)
+	(fp_line
+		(start -6.36 -6.36)
+		(end -6.36 -2.72)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "22ac0a5b-4d27-4d5e-9040-021b823a14c7")
+	)
+	(fp_line
+		(start 6.36 -6.36)
+		(end 6.36 -2.72)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5dea412c-266f-4b5a-940b-2a9f1e5a6fbb")
+	)
+	(fp_line
+		(start -6.36 6.36)
+		(end 6.36 6.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "543095a3-e5d4-44ff-8039-0671627decc2")
+	)
+	(fp_line
+		(start -6.36 6.36)
+		(end -6.36 2.72)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a84bdead-84bb-4a81-8866-e9c828831f0c")
+	)
+	(fp_line
+		(start 6.36 6.36)
+		(end 6.36 2.72)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e71d3e32-4271-498a-b7fc-90c06ba0519b")
+	)
+	(fp_rect
+		(start -7.35 -6.5)
+		(end 7.35 6.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "864f295e-b8f1-4bfb-8da4-bbb8d8733559")
+	)
+	(fp_line
+		(start -0.25 0)
+		(end 0.25 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.21")
+	)
+	(fp_line
+		(start 0 -0.25)
+		(end 0 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.21")
+	)
+	(pad "1" smd rect
+		(at -5.55 0)
+		(size 3.1 5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "cf265bce-1457-45ac-bd38-f874a617ee6d")
+	)
+	(pad "2" smd rect
+		(at 5.55 0)
+		(size 3.1 5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f210401b-7154-4732-a862-bee4697d8580")
+	)
+	(embedded_fonts no)
+	(model "${VHRD_3DMODEL_DIR}/own/VHRD_Inductor_SMD.3dshapes/L_Bourns_SRP1265C.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

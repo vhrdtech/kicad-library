@@ -172,6 +172,7 @@
 "VHRD_Inductor_SMD:L_1210_3225Metric_H2.2" = "VHRD_Device:L_1210_H2.2"
 
 [per_package."VHRD_Device:L_Iron"]
+"VHRD_Inductor_SMD:L_Bourns_SRP1265C" = "VHRD_Device:L_Iron_SRP1265C"
 "VHRD_Inductor_SMD:LMLP07A7" = "VHRD_Device:L_Iron_LMLP07A7"
 "VHRD_Inductor_SMD:NRS5030T100MMGJ" = "VHRD_Device:L_Iron_NRS5030"
 "VHRD_Inductor_SMD:L_Shielded_2.0x1.6mm_H1.0" = "VHRD_Device:L_Iron_Shielded_2.0x1.6mm_H1.0"
@@ -284,3 +285,9 @@
 
 [per_package."VHRD_Connector:USB_C_Receptacle"]
 "VHRD_Connector_USB:SameSky_UJ31-CH-314-SMT-TR" = "VHRD_Connector:USB_C_Receptacle_UJ31-CH-314-SMT-TR"
+
+[per_package."VHRD_Device:Fuse"]
+"VHRD_Fuse:Fuse_1206_3216Metric" = "VHRD_Device:Fuse_1206"
+
+[per_package."VHRD_Device:C_Polarized"]
+"VHRD_Capacitor_SMD:CP_Elec_6.3x7.7" = "VHRD_Device:C_Polarized_6.3x7.7"

@@ -28,6 +28,7 @@
 "VHRD_Crystal" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Crystal.pretty"
 "VHRD_Diode_SMD" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Diode_SMD.pretty"
 "VHRD_Display" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Display.pretty"
+"VHRD_Fuse" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Fuse.pretty"
 "VHRD_Inductor_SMD" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Inductor_SMD.pretty"
 "VHRD_Jumper" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Jumper.pretty"
 "VHRD_LED_SMD" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_LED_SMD.pretty"
