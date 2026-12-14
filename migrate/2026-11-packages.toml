@@ -172,6 +172,7 @@
 "VHRD_Inductor_SMD:L_1210_3225Metric_H2.2" = "VHRD_Device:L_1210_H2.2"
 
 [per_package."VHRD_Device:L_Iron"]
+"VHRD_Inductor_SMD:LMLP07A7" = "VHRD_Device:L_Iron_LMLP07A7"
 "VHRD_Inductor_SMD:NRS5030T100MMGJ" = "VHRD_Device:L_Iron_NRS5030"
 "VHRD_Inductor_SMD:L_Shielded_2.0x1.6mm_H1.0" = "VHRD_Device:L_Iron_Shielded_2.0x1.6mm_H1.0"
 "VHRD_Inductor_SMD:L_Shielded_2.0x1.6mm_H1.2" = "VHRD_Device:L_Iron_Shielded_2.0x1.6mm_H1.2"
@@ -264,3 +265,22 @@
 
 [per_package."VHRD_Connector:USB_C_Plug"]
 "VHRD_Connector_USB:PLUG-USBC-241SMT-4BC2SS" = "VHRD_Connector:USB_C_Plug_241SMT-4BC2SS"
+
+[per_package."VHRD_Connector:Conn_01x02"]
+"VHRD_Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal" = "VHRD_Connector:Conn_01x02_XT30PW-M"
+"VHRD_Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal" = "VHRD_Connector:Conn_01x02_Micro-Fit_43650-0200"
+
+[per_package."VHRD_Connector:Conn_01x02_MountingPin"]
+"VHRD_Connector_Molex:Molex_Micro-Fit_3.0_43650-0210_1x02-1MP_P3.00mm_Horizontal" = "VHRD_Connector:Conn_01x02_MountingPin_Micro-Fit_43650-0210"
+
+[per_package."VHRD_Connector:Conn_01x20_MountingPin"]
+"VHRD_Connector_FFC-FPC:Amphenol_SFV20R-2STxE1HLF_1x20-1MP_P0.50mm_Horizontal" = "VHRD_Connector:Conn_01x20_MountingPin_SFV20R-2STxE1HLF"
+
+[per_package."VHRD_Connector:Conn_01x30_MountingPin"]
+"VHRD_Connector_FFC-FPC:Amphenol_SFV30R-2STxE1HLF_1x30-1MP_P0.50mm_Horizontal" = "VHRD_Connector:Conn_01x30_MountingPin_SFV30R-2STxE1HLF"
+
+[per_package."VHRD_Connector:Conn_02x25_Odd_Even"]
+"VHRD_Connector_IDC:IDC-Header_2x25_P2.54mm_Vertical" = "VHRD_Connector:Conn_02x25_Odd_Even_IDC-Header_P2.54mm_Vertical"
+
+[per_package."VHRD_Connector:USB_C_Receptacle"]
+"VHRD_Connector_USB:SameSky_UJ31-CH-314-SMT-TR" = "VHRD_Connector:USB_C_Receptacle_UJ31-CH-314-SMT-TR"

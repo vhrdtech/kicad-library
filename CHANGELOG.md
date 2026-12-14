@@ -4,6 +4,10 @@
 
 ### Added
 
+- Footprints for a test fixture: XT30PW-M, Micro-Fit 43650-0200/-0210, SFV20R and SFV30R FFC, UJ31 USB-C, 2x25 IDC (LIB-43 fixture-parts).
+- TI lands from their datasheets: DGK0008A, PW0024A, PWP0028A, DDC0006A, RJR0014A; LQFP-64, TO-263-2, QFN-64 and VQFN-16 EP1.1 (LIB-43 fixture-parts).
+- Symbols: STM32G474RETx, FT2232HQ, LM61460, LV2862X, INA226, PAC1953 (4MX), LMP90080, REF5025, TLV9004 (RUC), CD74HC4067 (LIB-43 fixture-parts).
+- Symbols: SN74LVC595ABQBR, EE2-5TNUH relay, PSMN015-60BS, USB-C receptacle, 20 and 30 pin FFC; per-package ones for the connectors (LIB-43 fixture-parts).
 - Vhrd Default template: a Legend sheet with one box per note kind, read by better_erc, and an example of each (LIB-4 project-template).
 - `TVS_Avalanche20V_SOD-123F`: generic unidirectional avalanche TVS for a 20 V VBUS; `Requirements` rule out snap-back parts, four SMF20A makers meet them (LIB-41 requirements-field).
 - `NMOS_Logic40V_SOT-323`: generic N-MOSFET; `Requirements` (parseable) and `Requirements_Why` fields, five `Mpn` alternates meeting them (LIB-41 requirements-field).

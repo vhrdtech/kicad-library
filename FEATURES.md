@@ -207,3 +207,6 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea · 🐛 bug
   designators are at most 0.6 mm and values 0.4 mm, and a Value its body holds nowhere takes the LIB-12 room
   search beside the part, clear of other values. There a real part's text never crosses another part's Body
   drawing or courtyard, a text of its kind or its own Body drawing; one that fits nowhere stays centred on its body
+- ✅ LIB-43 fixture-parts: symbols, footprints and 3D models for a production test fixture (STM32G4 controller, USB to
+  JTAG, power metering, analog multiplexing, 24 V supply, FFC, Micro-Fit and XT30 connectors); TI parts on TI's own
+  lands, models without a vendor download drawn from the datasheets into `own/`
