@@ -334,7 +334,8 @@
 "vhrd_transformer:750315125" = "VHRD_Transformer"
 "vhrd_transformer:PA1134NL" = "VHRD_Transformer"
 "vhrd_transistor_fet:FDN358P" = "VHRD_Transistor_FET"
-"vhrd_transistor_fet:SSM3J35MFV,L3F" = "VHRD_Transistor_FET"
+# SOT-723 part SSM3J35AMFV,L3F in its place
+"vhrd_transistor_fet:SSM3J35MFV,L3F" = ""
 "vhrd_transistor_fet:SSM3K16FV,L3F" = "VHRD_Transistor_FET"
 "vhrd_visual:BOARD_ID" = "VHRD_Graphic"
 "vhrd_visual:DATE" = "VHRD_Graphic"
