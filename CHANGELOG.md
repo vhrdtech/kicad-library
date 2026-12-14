@@ -30,6 +30,10 @@
 - Floorplan.F/B/FB presets show the side's Rooms; Silk.F/B show the side's Fab (LIB-33 layer-presets).
 - Floorplan.F/B/FB presets keep tracks on, so F.Cu or B.Cu switched on by hand shows them (LIB-33 layer-presets).
 
+### Fixed
+
+- Test point, net tie and spark gap symbols carry no datasheet link: they have no part number (LIB-39 mx3-datasheet).
+
 ## [0.5.15] - 2026-11-20
 
 ### Added
