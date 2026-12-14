@@ -10,6 +10,7 @@
 "VHRD_Connector_Molex" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Connector_Molex.pretty"
 "VHRD_Connector_PCBEdge" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Connector_PCBEdge.pretty"
 "VHRD_Connector_PinSocket_2.54mm" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Connector_PinSocket_2.54mm.pretty"
+"VHRD_Diode_SMD" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Diode_SMD.pretty"
 "VHRD_Fuse" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Fuse.pretty"
 "VHRD_Jumper" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Jumper.pretty"
 "VHRD_MountingHole" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_MountingHole.pretty"
@@ -33,7 +34,9 @@
 "Connector_Molex:Molex_Micro-Fit_3.0_43650-0210_1x02-1MP_P3.00mm_Horizontal" = "VHRD_Connector_Molex"
 "Connector_PCBEdge:BUS_PCIexpress_x8" = "VHRD_Connector_PCBEdge"
 "Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical" = "VHRD_Connector_PinSocket_2.54mm"
+"Diode_SMD:Nexperia_CFP3_SOD-123W" = "VHRD_Diode_SMD"
 "Fuse:Fuse_1206_3216Metric" = "VHRD_Fuse"
+"Fuse:Fuseholder_Blade_Mini_Keystone_3568" = "VHRD_Fuse"
 "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm" = "VHRD_Jumper"
 "MountingHole:MountingHole_2.2mm_M2" = "VHRD_MountingHole"
 "MountingHole:MountingHole_3.2mm_M3" = "VHRD_MountingHole"
@@ -53,6 +56,7 @@
 "Package_SO:PowerPAK_SO-8_Single" = "VHRD_Package_SO"
 "Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm" = "VHRD_Package_SO"
 "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm_ThermalVias" = "VHRD_Package_SO"
+"Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" = "VHRD_Package_SO"
 "Package_SO:TSSOP-8_3x3mm_P0.65mm" = "VHRD_Package_SO"
 "Package_SO:VSSOP-10_3x3mm_P0.5mm" = "VHRD_Package_SO"
 "Package_SO:VSSOP-8_2.3x2mm_P0.5mm" = "VHRD_Package_SO"
@@ -66,6 +70,7 @@
 "Package_TO_SOT_SMD:SOT-363_SC-70-6" = "VHRD_Package_TO_SOT_SMD"
 "Package_TO_SOT_SMD:SOT-416" = "VHRD_Package_TO_SOT_SMD"
 "Package_TO_SOT_SMD:SOT-563" = "VHRD_Package_TO_SOT_SMD"
+"Package_TO_SOT_SMD:TDSON-8-1" = "VHRD_Package_TO_SOT_SMD"
 "Package_TO_SOT_SMD:Texas_R-PDSO-G5_DCK-5" = "VHRD_Package_TO_SOT_SMD"
 "Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6" = "VHRD_Package_TO_SOT_SMD"
 "Package_TO_SOT_SMD:TO-263-2" = "VHRD_Package_TO_SOT_SMD"
@@ -73,6 +78,7 @@
 "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" = "VHRD_Resistor_SMD"
 "Resistor_SMD:R_0805_2012Metric" = "VHRD_Resistor_SMD"
 "Resistor_SMD:R_1206_3216Metric" = "VHRD_Resistor_SMD"
+"Resistor_SMD:R_Array_Convex_4x0402" = "VHRD_Resistor_SMD"
 "TestPoint:TestPoint_Pad_D1.5mm" = "VHRD_TestPoint"
 
 # Stock symbols, copied with `kilib stock import --symbols`: standalone, the Footprint field at our footprint copy,
@@ -118,7 +124,9 @@
 "Device:L_Iron" = "VHRD_Device"
 "Device:NetTie_2" = "VHRD_Device"
 "Device:R" = "VHRD_Device"
+"Device:R_Pack04" = "VHRD_Device"
 "Device:SparkGap" = "VHRD_Device"
+"Device:Thermistor_NTC" = "VHRD_Device"
 "Diode:BAS16TW" = "VHRD_Diode"
 "Diode:BAT54CW" = "VHRD_Diode"
 "Diode:BAT54S" = "VHRD_Diode"
@@ -136,6 +144,7 @@
 "Transistor_BJT:BC847BPN" = "VHRD_Transistor_BJT"
 "Transistor_BJT:BC847BS" = "VHRD_Transistor_BJT"
 "power:PWR_FLAG" = "VHRD_power"
+"Transistor_BJT:MMBTA42" = "VHRD_Transistor_BJT"
 
 [filter_lib]
 # The library part of ki_fp_filters patterns in stock symbols (and boards' copies of them): the VHRD_ library

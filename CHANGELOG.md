@@ -9,6 +9,8 @@
 - Symbols: STM32G474RETx, FT2232HQ, LM61460, LV2862X, INA226, PAC1953 (4MX), LMP90080, REF5025, TLV9004 (RUC), CD74HC4067 (LIB-43 fixture-parts).
 - Symbols: SN74LVC595ABQBR, EE2-5TNUH relay, PSMN015-60BS, USB-C receptacle, 20 and 30 pin FFC; per-package ones for the connectors (LIB-43 fixture-parts).
 - Symbols and footprints for a 24 V input: SI7461DP, TVS_Avalanche24V_SOD-123F, Fuse_1206, C_Polarized_6.3x7.7, L_Iron_SRP1265C (LIB-43 fixture-parts).
+- Symbols and footprints: BSC027N06LS5, PSMN4R8-100BSE, Keystone 3568 fuse holder, ULN2003APW, SN74LVC125APW, LM358DT, MMBT4403, MMBTA42 (LIB-43 fixture-parts).
+- Per-package symbols: D_Schottky_SOD-123W, R_Pack04_4x0402, Thermistor_NTC_0402 (LIB-43 fixture-parts).
 - Vhrd Default template: a Legend sheet with one box per note kind, read by better_erc, and an example of each (LIB-4 project-template).
 - `TVS_Avalanche20V_SOD-123F`: generic unidirectional avalanche TVS for a 20 V VBUS; `Requirements` rule out snap-back parts, four SMF20A makers meet them (LIB-41 requirements-field).
 - `NMOS_Logic40V_SOT-323`: generic N-MOSFET; `Requirements` (parseable) and `Requirements_Why` fields, five `Mpn` alternates meeting them (LIB-41 requirements-field).

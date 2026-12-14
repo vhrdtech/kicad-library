@@ -94,6 +94,7 @@
 "VHRD_Oscillator:Oscillator_SMD_ECS-4Pin_3.2x2.5mm_1" = "VHRD_Device:Crystal_GND24_3.2x2.5mm"
 
 [per_package."VHRD_Device:D_Schottky"]
+"VHRD_Diode_SMD:Nexperia_CFP3_SOD-123W" = "VHRD_Device:D_Schottky_SOD-123W"
 "VHRD_Diode_SMD:D_SOD-323" = "VHRD_Device:D_Schottky_SOD-323"
 
 [per_package."VHRD_Device:D_Zener"]
@@ -287,7 +288,14 @@
 "VHRD_Connector_USB:SameSky_UJ31-CH-314-SMT-TR" = "VHRD_Connector:USB_C_Receptacle_UJ31-CH-314-SMT-TR"
 
 [per_package."VHRD_Device:Fuse"]
+"VHRD_Fuse:Fuseholder_Blade_Mini_Keystone_3568" = "VHRD_Device:Fuse_Holder_Mini_Keystone_3568"
 "VHRD_Fuse:Fuse_1206_3216Metric" = "VHRD_Device:Fuse_1206"
 
 [per_package."VHRD_Device:C_Polarized"]
 "VHRD_Capacitor_SMD:CP_Elec_6.3x7.7" = "VHRD_Device:C_Polarized_6.3x7.7"
+
+[per_package."VHRD_Device:R_Pack04"]
+"VHRD_Resistor_SMD:R_Array_Convex_4x0402" = "VHRD_Device:R_Pack04_4x0402"
+
+[per_package."VHRD_Device:Thermistor_NTC"]
+"VHRD_Resistor_SMD:R_0402_1005Metric_H0.35" = "VHRD_Device:Thermistor_NTC_0402"
