@@ -39,6 +39,7 @@
 
 ### Fixed
 
+- Vhrd Default template: wires cross without hop-overs, as KiCad draws by default.
 - Test point, net tie and spark gap symbols carry no datasheet link: they have no part number (LIB-39 mx3-datasheet).
 
 ## [0.5.15] - 2026-11-20
