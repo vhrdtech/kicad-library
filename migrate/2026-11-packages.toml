@@ -90,6 +90,9 @@
 "VHRD_Capacitor_SMD:C_1812_4532Metric_H2.0" = "VHRD_Device:C_1812_H2.0"
 "VHRD_Capacitor_SMD:C_1812_4532Metric_H2.5" = "VHRD_Device:C_1812_H2.5"
 
+[per_package."VHRD_Device:Buzzer"]
+"VHRD_Buzzer_Beeper:Buzzer_12x9.5RM7.6" = "VHRD_Device:Buzzer_12x9.5RM7.6"
+
 [per_package."VHRD_Device:Crystal_GND24"]
 "VHRD_Oscillator:Oscillator_SMD_ECS-4Pin_3.2x2.5mm_1" = "VHRD_Device:Crystal_GND24_3.2x2.5mm"
 
@@ -274,6 +277,9 @@
 
 [per_package."VHRD_Connector:Conn_01x02_MountingPin"]
 "VHRD_Connector_Molex:Molex_Micro-Fit_3.0_43650-0210_1x02-1MP_P3.00mm_Horizontal" = "VHRD_Connector:Conn_01x02_MountingPin_Micro-Fit_43650-0210"
+
+[per_package."VHRD_Connector:Conn_01x06_MountingPin"]
+"VHRD_Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical" = "VHRD_Connector:Conn_01x06_MountingPin_JST_GH_BM06B-GHS-TBT"
 
 [per_package."VHRD_Connector:Conn_01x12_MountingPin"]
 "VHRD_Connector_FFC-FPC:GCT_FFC2A32-12-T_1x12-1MP_P0.50mm_Vertical" = "VHRD_Connector:Conn_01x12_MountingPin_FFC2A32-12-T"
