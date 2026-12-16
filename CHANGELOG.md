@@ -7,7 +7,7 @@
 - Per-package symbols for the JST GH BM06B-GHS-TBT header and the CMI-1295 magnetic buzzer (LIB-43 fixture-parts).
 - GCT FFC2A32-12/20/30-T vertical FFC footprints from the GCT drawing, with per-package symbols (LIB-43 fixture-parts).
 - Power symbols `+5V0_PI` and `+3V3_PI` for a CM4 host supply (LIB-43 fixture-parts).
-- Raspberry_Pi_CM4: symbol in 8 units by function and its footprint on two DF40C-100DS sockets (LIB-43 fixture-parts).
+- Raspberry_Pi_CM4: symbol in 8 units and its footprint on two DF40C-100DS sockets, antenna keep-out included (LIB-43 fixture-parts).
 - Symbols: AP22653AW6-7, TPD4E1U06DCKR, TPD12S016PW, ARJM11D7-502 (no footprint yet), MEM2061 microSD (LIB-43 fixture-parts).
 - Stock copies: stacked USB-A, PJ-063AH barrel jack, 12 mm buzzer, JST GH 6-pin, FH12 12-pin FFC (LIB-43 fixture-parts).
 - Footprints for a test fixture: XT30PW-M, Micro-Fit 43650-0200/-0210, SFV20R and SFV30R FFC, UJ31 USB-C, 2x25 IDC (LIB-43 fixture-parts).

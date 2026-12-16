@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Raspberry Pi Compute Module 4 on two Hirose DF40C-100DS-0.4V(51); pads checked against RP-008168-DS-4 figure 4 and the DF40 catalog PCB pattern, 100 pos.")
+	(descr "Raspberry Pi Compute Module 4 on two Hirose DF40C-100DS-0.4V(51); pads checked against RP-008168-DS-4 figure 4 and the DF40 catalog PCB pattern, 100 pos.; no copper under the PCB antenna, the 6.5 x 11 mm wireless cutout of figure 4")
 	(tags "Raspberry Pi CM4 DF40")
 	(property "Reference" "REF**"
 		(at 0 -0.466 0)
@@ -31,7 +31,7 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
+	(property "Datasheet" "https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -1963,6 +1963,48 @@
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
 		(uuid "1dfa53d3-864d-4934-9ed7-72b4f134b1c2")
+	)
+	(fp_text user "No metal"
+		(at -24.25 -4 90)
+		(layer "Cmts.User")
+		(uuid "4587f5a2-f82a-54c3-8645-486af5d6222b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(zone
+		(layers "*.Cu")
+		(uuid "1ef92200-922b-50bb-ae01-b461c5e462b6")
+		(name "CM4 antenna")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -27.5 -9.5) (xy -21.0 -9.5) (xy -21.0 1.5) (xy -27.5 1.5)
+			)
+		)
 	)
 	(embedded_fonts no)
 )
