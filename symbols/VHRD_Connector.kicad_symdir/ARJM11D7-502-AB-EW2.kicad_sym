@@ -33,7 +33,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "VHRD_Connector_RJ:ARJM11D7-502-AB-EW2"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

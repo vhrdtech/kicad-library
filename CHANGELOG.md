@@ -4,6 +4,7 @@
 
 ### Added
 
+- Abracon ARJM11D7-502-AB-EW2 RJ45 footprint from the ARJM11 drawing, assigned to its symbol (LIB-43 fixture-parts).
 - GCT FFC2A32-50-T vertical FFC footprint from the GCT drawing, with a 50-pin connector symbol (LIB-43 fixture-parts).
 - E-Switch 200MSP1T1B2M6QE miniature toggle switch: symbol, right-angle THT footprint from its drawing, vendor STEP (LIB-43 fixture-parts).
 - Symbol 2N7002ET1G: onsemi N-MOSFET 60 V 310 mA, SOT-23 (LIB-43 fixture-parts).

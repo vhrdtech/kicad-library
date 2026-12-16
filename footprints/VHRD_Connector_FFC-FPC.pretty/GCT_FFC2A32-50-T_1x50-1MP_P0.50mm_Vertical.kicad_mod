@@ -1101,5 +1101,16 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "58ca239e-b26c-440f-95af-989defcb6a5e")
 	)
+	(model "${VHRD_3DMODEL_DIR}/vendor/VHRD_Connector_FFC-FPC.3dshapes/FFC2A32-50-T.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 	(embedded_fonts no)
 )
