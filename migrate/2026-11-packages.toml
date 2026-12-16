@@ -275,11 +275,16 @@
 [per_package."VHRD_Connector:Conn_01x02_MountingPin"]
 "VHRD_Connector_Molex:Molex_Micro-Fit_3.0_43650-0210_1x02-1MP_P3.00mm_Horizontal" = "VHRD_Connector:Conn_01x02_MountingPin_Micro-Fit_43650-0210"
 
+[per_package."VHRD_Connector:Conn_01x12_MountingPin"]
+"VHRD_Connector_FFC-FPC:GCT_FFC2A32-12-T_1x12-1MP_P0.50mm_Vertical" = "VHRD_Connector:Conn_01x12_MountingPin_FFC2A32-12-T"
+
 [per_package."VHRD_Connector:Conn_01x20_MountingPin"]
 "VHRD_Connector_FFC-FPC:Amphenol_SFV20R-2STxE1HLF_1x20-1MP_P0.50mm_Horizontal" = "VHRD_Connector:Conn_01x20_MountingPin_SFV20R-2STxE1HLF"
+"VHRD_Connector_FFC-FPC:GCT_FFC2A32-20-T_1x20-1MP_P0.50mm_Vertical" = "VHRD_Connector:Conn_01x20_MountingPin_FFC2A32-20-T"
 
 [per_package."VHRD_Connector:Conn_01x30_MountingPin"]
 "VHRD_Connector_FFC-FPC:Amphenol_SFV30R-2STxE1HLF_1x30-1MP_P0.50mm_Horizontal" = "VHRD_Connector:Conn_01x30_MountingPin_SFV30R-2STxE1HLF"
+"VHRD_Connector_FFC-FPC:GCT_FFC2A32-30-T_1x30-1MP_P0.50mm_Vertical" = "VHRD_Connector:Conn_01x30_MountingPin_FFC2A32-30-T"
 
 [per_package."VHRD_Connector:Conn_02x25_Odd_Even"]
 "VHRD_Connector_IDC:IDC-Header_2x25_P2.54mm_Vertical" = "VHRD_Connector:Conn_02x25_Odd_Even_IDC-Header_P2.54mm_Vertical"
