@@ -4,6 +4,7 @@
 
 ### Added
 
+- Raspberry_Pi_CM4: symbol in 8 units by function and its footprint on two DF40C-100DS sockets (LIB-43 fixture-parts).
 - Footprints for a test fixture: XT30PW-M, Micro-Fit 43650-0200/-0210, SFV20R and SFV30R FFC, UJ31 USB-C, 2x25 IDC (LIB-43 fixture-parts).
 - TI lands from their datasheets: DGK0008A, PW0024A, PWP0028A, DDC0006A, RJR0014A; LQFP-64, TO-263-2, QFN-64 and VQFN-16 EP1.1 (LIB-43 fixture-parts).
 - Symbols: STM32G474RETx, FT2232HQ, LM61460, LV2862X, INA226, PAC1953 (4MX), LMP90080, REF5025, TLV9004 (RUC), CD74HC4067 (LIB-43 fixture-parts).
