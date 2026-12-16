@@ -280,16 +280,16 @@
 		(remove_unused_layers no)
 		(uuid "5a7db85d-36d3-4539-bdd5-d08a2f62e6c6")
 	)
-	(embedded_fonts no)
 	(model "${VHRD_3DMODEL_DIR}/vendor/VHRD_Connector_AMASS.3dshapes/XT30UPB-M.step"
 		(offset
-			(xyz 0 0 0)
+			(xyz 2.5 -0.2 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 0)
+			(xyz -90 0 0)
 		)
 	)
+	(embedded_fonts no)
 )

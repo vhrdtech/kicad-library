@@ -4,7 +4,7 @@
 
 ### Added
 
-- 3D models aligned for CM4, FFC2A32-12/20/30/50-T, ARJM11D7-502, a mini blade fuse in Keystone 3568, 61400826021 (LIB-43 fixture-parts).
+- 3D models aligned for CM4, FFC2A32-12/20/30/50-T, ARJM11D7-502, XT30UPB-M, a mini blade fuse, 61400826021 (LIB-43 fixture-parts).
 - Würth 1313210530000 side-view addressable RGB LED, symbol and footprint, in new library VHRD_LED (LIB-43 fixture-parts).
 - TI OPT4048 colour sensor symbol in new library VHRD_Sensor_Optical, DTS0008A footprint from TI's land (LIB-43 fixture-parts).
 - 200MSP1T1B2M6QE symbol gets an MP pin for the frame legs its footprint has (LIB-43 fixture-parts).
