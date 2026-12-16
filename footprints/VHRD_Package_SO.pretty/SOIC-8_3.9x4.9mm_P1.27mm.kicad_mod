@@ -293,16 +293,6 @@
 		)
 		(layer "User.21")
 	)
-	(fp_circle
-		(center -2.475 -1.905)
-		(end -2.3 -1.905)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill yes)
-		(layer "User.29")
-	)
 	(fp_poly
 		(pts
 			(xy -3 -2.11) (xy -3 -1.7) (xy -1.95 -1.7) (xy -1.95 -0.84) (xy -3 -0.84) (xy -3 -0.43)
@@ -906,6 +896,16 @@
 		)
 		(fill no)
 		(layer "User.7")
+	)
+	(fp_circle
+		(center -2.475 -1.905)
+		(end -2.25 -1.905)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "User.29")
 	)
 	(pad "1" smd roundrect
 		(at -2.475 -1.905)
