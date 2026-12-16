@@ -4,6 +4,7 @@
 
 ### Added
 
+- E-Switch 200MSP1T1B2M6QE miniature toggle switch: symbol, right-angle THT footprint from its drawing, vendor STEP (LIB-43 fixture-parts).
 - Symbol 2N7002ET1G: onsemi N-MOSFET 60 V 310 mA, SOT-23 (LIB-43 fixture-parts).
 - Per-package symbols for the JST GH BM06B-GHS-TBT header and the CMI-1295 magnetic buzzer (LIB-43 fixture-parts).
 - GCT FFC2A32-12/20/30-T vertical FFC footprints from the GCT drawing, with per-package symbols (LIB-43 fixture-parts).
