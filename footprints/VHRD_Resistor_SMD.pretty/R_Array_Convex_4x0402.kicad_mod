@@ -219,6 +219,571 @@
 		)
 		(layer "User.21")
 	)
+	(fp_poly
+		(pts
+			(xy -0.5 -0.6) (xy -0.307 -0.59) (xy -0.269 -0.559) (xy -0.252 -0.519) (xy -0.254 -0.471) (xy -0.279 -0.43)
+			(xy -0.321 -0.404) (xy -0.5 -0.4) (xy -0.5 -0.1) (xy -0.307 -0.09) (xy -0.262 -0.047) (xy -0.251 0.016)
+			(xy -0.273 0.064) (xy -0.318 0.095) (xy -0.5 0.1) (xy -0.5 0.4) (xy -0.311 0.408) (xy -0.265 0.447)
+			(xy -0.25 0.508) (xy -0.269 0.559) (xy -0.316 0.594) (xy -0.5 0.6) (xy -0.5 1) (xy 0.5 1)
+			(xy 0.5 0.6) (xy 0.316 0.594) (xy 0.269 0.559) (xy 0.25 0.5) (xy 0.269 0.441) (xy 0.316 0.406)
+			(xy 0.5 0.4) (xy 0.5 0.1) (xy 0.316 0.094) (xy 0.269 0.059) (xy 0.25 0) (xy 0.269 -0.059)
+			(xy 0.316 -0.094) (xy 0.5 -0.1) (xy 0.5 -0.4) (xy 0.316 -0.406) (xy 0.269 -0.441) (xy 0.25 -0.5)
+			(xy 0.269 -0.559) (xy 0.316 -0.594) (xy 0.5 -0.6) (xy 0.5 -1) (xy -0.5 -1)
+		)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "User.5")
+		(uuid "5f18c08d-7eae-4270-8197-98540c4b1c2d")
+	)
+	(fp_line
+		(start -0.5 -1)
+		(end 0.5 -1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.5 -0.6)
+		(end -0.35 -0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.5 -0.4)
+		(end -0.35 -0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.5 -0.1)
+		(end -0.35 -0.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.5 0.1)
+		(end -0.35 0.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.5 0.4)
+		(end -0.35 0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.5 0.6)
+		(end -0.35 0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.5 1)
+		(end 0.5 1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.42 -0.92)
+		(end -0.25 -0.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.42 -0.68)
+		(end -0.25 -0.68)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.42 -0.34)
+		(end -0.25 -0.34)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.42 -0.16)
+		(end -0.25 -0.16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.42 0.16)
+		(end -0.25 0.16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.42 0.34)
+		(end -0.25 0.34)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.42 0.68)
+		(end -0.25 0.68)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.42 0.92)
+		(end -0.25 0.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.4 -1)
+		(end -0.4 -0.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.4 -0.68)
+		(end -0.4 -0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.4 -0.4)
+		(end -0.4 -0.34)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.4 -0.16)
+		(end -0.4 -0.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.4 0.1)
+		(end -0.4 0.16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.4 0.34)
+		(end -0.4 0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.4 0.6)
+		(end -0.4 0.68)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.4 0.92)
+		(end -0.4 1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.25 -0.92)
+		(end -0.25 -0.68)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.25 -0.34)
+		(end -0.25 -0.16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.25 0.16)
+		(end -0.25 0.34)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start -0.25 0.68)
+		(end -0.25 0.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 -0.92)
+		(end 0.25 -0.68)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 -0.92)
+		(end 0.42 -0.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 -0.68)
+		(end 0.42 -0.68)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 -0.34)
+		(end 0.25 -0.16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 -0.34)
+		(end 0.42 -0.34)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 -0.16)
+		(end 0.42 -0.16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 0.16)
+		(end 0.25 0.34)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 0.16)
+		(end 0.42 0.16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 0.34)
+		(end 0.42 0.34)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 0.68)
+		(end 0.25 0.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 0.68)
+		(end 0.42 0.68)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.25 0.92)
+		(end 0.42 0.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.35 -0.6)
+		(end 0.5 -0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.35 -0.4)
+		(end 0.5 -0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.35 -0.1)
+		(end 0.5 -0.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.35 0.1)
+		(end 0.5 0.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.35 0.4)
+		(end 0.5 0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.35 0.6)
+		(end 0.5 0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.4 -1)
+		(end 0.4 -0.92)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.4 -0.68)
+		(end 0.4 -0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.4 -0.4)
+		(end 0.4 -0.34)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.4 -0.16)
+		(end 0.4 -0.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.4 0.1)
+		(end 0.4 0.16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.4 0.34)
+		(end 0.4 0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.4 0.6)
+		(end 0.4 0.68)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_line
+		(start 0.4 0.92)
+		(end 0.4 1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_arc
+		(start -0.35 -0.6)
+		(mid -0.25 -0.5)
+		(end -0.35 -0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_arc
+		(start -0.35 -0.1)
+		(mid -0.25 0)
+		(end -0.35 0.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_arc
+		(start -0.35 0.4)
+		(mid -0.25 0.5)
+		(end -0.35 0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_arc
+		(start 0.35 -0.4)
+		(mid 0.25 -0.5)
+		(end 0.35 -0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_arc
+		(start 0.35 0.1)
+		(mid 0.25 0)
+		(end 0.35 -0.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
+	(fp_arc
+		(start 0.35 0.6)
+		(mid 0.25 0.5)
+		(end 0.35 0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.7")
+	)
 	(pad "1" smd rect
 		(at -0.5 -0.75)
 		(size 0.5 0.4)
