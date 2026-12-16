@@ -2006,5 +2006,16 @@
 			)
 		)
 	)
+	(model "${VHRD_3DMODEL_DIR}/vendor/VHRD_Module.3dshapes/Raspberry_Pi_CM4.step"
+		(offset
+			(xyz -27.5 -36 1.5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 	(embedded_fonts no)
 )

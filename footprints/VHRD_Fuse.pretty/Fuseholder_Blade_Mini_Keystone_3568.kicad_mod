@@ -281,6 +281,17 @@
 		(remove_unused_layers no)
 		(uuid "e8667a3d-0ff6-4fb6-8288-69f8c2d305f4")
 	)
+	(model "${VHRD_3DMODEL_DIR}/vendor/VHRD_Fuse.3dshapes/Fuse_Blade_Mini.step"
+		(offset
+			(xyz 4.96 -1.7 7.5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 0 0)
+		)
+	)
 	(embedded_fonts no)
 	(model "${VHRD_3DMODEL_DIR}/vendor/VHRD_Fuse.3dshapes/Fuseholder_Blade_Mini_Keystone_3568.step"
 		(offset

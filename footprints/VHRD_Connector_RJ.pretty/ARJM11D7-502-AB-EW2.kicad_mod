@@ -11852,13 +11852,13 @@
 	)
 	(model "${VHRD_3DMODEL_DIR}/vendor/VHRD_Connector_RJ.3dshapes/ARJM11D7-502-AB-EW2.step"
 		(offset
-			(xyz 0 0 0)
+			(xyz 0 -8.89 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 0)
+			(xyz -90 0 0)
 		)
 	)
 	(embedded_fonts no)
