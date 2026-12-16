@@ -66,7 +66,7 @@
 				)
 			)
 		)
-		(property "Mpn1" "TPD12S016PW"
+		(property "Mpn1" "TPD12S016PWR"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -48,7 +48,7 @@
 				(hide yes)
 			)
 		)
-		(property "Mpn1" "BM06B-GHS-TBT(LF)(SN)"
+		(property "Mpn1" "BM06B-GHS-TBT"
 			(at 0 0 0)
 			(effects
 				(font
