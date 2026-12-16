@@ -4,6 +4,9 @@
 
 ### Added
 
+- Würth 1313210530000 side-view addressable RGB LED, symbol and footprint, in new library VHRD_LED (LIB-43 fixture-parts).
+- TI OPT4048 colour sensor symbol in new library VHRD_Sensor_Optical, DTS0008A footprint from TI's land (LIB-43 fixture-parts).
+- 200MSP1T1B2M6QE symbol gets an MP pin for the frame legs its footprint has (LIB-43 fixture-parts).
 - Abracon ARJM11D7-502-AB-EW2 RJ45 footprint from the ARJM11 drawing, assigned to its symbol (LIB-43 fixture-parts).
 - GCT FFC2A32-50-T vertical FFC footprint from the GCT drawing, with a 50-pin connector symbol (LIB-43 fixture-parts).
 - E-Switch 200MSP1T1B2M6QE miniature toggle switch: symbol, right-angle THT footprint from its drawing, vendor STEP (LIB-43 fixture-parts).
