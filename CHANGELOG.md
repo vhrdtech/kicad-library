@@ -4,6 +4,7 @@
 
 ### Added
 
+- Symbol 74AHCT1G126: stock copy, SC-70-5, SN74AHCT1G126DCKR, a 5 V LED data buffer (LIB-43 fixture-parts).
 - SMD 2.54 mm 1x03 pin header footprint, stock copy, for servo plugs (LIB-43 fixture-parts).
 - 3D models aligned for CM4, FFC2A32-12/20/30/50-T, ARJM11D7-502, XT30UPB-M, a mini blade fuse, 61400826021 (LIB-43 fixture-parts).
 - Würth 1313210530000 side-view addressable RGB LED, symbol and footprint, in new library VHRD_LED (LIB-43 fixture-parts).
