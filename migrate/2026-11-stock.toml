@@ -114,6 +114,7 @@
 "Connector_Generic:Conn_02x03_Odd_Even" = "VHRD_Connector"
 "Connector_Generic_MountingPin:Conn_01x20_MountingPin" = "VHRD_Connector"
 "Connector_Generic_MountingPin:Conn_01x30_MountingPin" = "VHRD_Connector"
+"Connector_Generic_MountingPin:Conn_01x50_MountingPin" = "VHRD_Connector"
 "Device:C" = "VHRD_Device"
 "Device:C_Polarized" = "VHRD_Device"
 "Device:Crystal_GND24" = "VHRD_Device"
