@@ -42,6 +42,7 @@
 
 ### Changed
 
+- `STM32G474RETx` to the STM32G0B1CETx standard: port-named alternates, GPIO modes, bootloader, Rd and SK marks, legend (LIB-43 fixture-parts).
 - Designators and real parts' Values drawn in IBM Plex Mono, measured with the face's own glyph outlines (LIB-42 fab-text-mono).
 - `kilib designators --board`: values move beside a body that holds none like designators; designators at most 0.6 mm, values 0.4 mm (LIB-42 fab-text-mono).
 - `kilib designators --board`: text keeps off other parts' Body and courtyard, other labels and its own Body outline (LIB-42 fab-text-mono).
