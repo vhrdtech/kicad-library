@@ -138,6 +138,7 @@
 "Jumper:SolderJumper_2_Open" = "VHRD_Jumper"
 "MCU_ST_STM32G4:STM32G474RETx" = "VHRD_MCU_ST_STM32G4"
 "Mechanical:MountingHole" = "VHRD_Mechanical"
+"Mechanical:MountingHole_Pad" = "VHRD_Mechanical"
 "Power_Protection:RCLAMP0502BA" = "VHRD_Diode"
 "Regulator_Linear:TLV75533PDBV" = "VHRD_Regulator_Linear"
 "Regulator_Switching:LV2862XDDC" = "VHRD_Regulator_Switching"
