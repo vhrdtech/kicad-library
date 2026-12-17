@@ -43,6 +43,7 @@
 "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm" = "VHRD_Jumper"
 "MountingHole:MountingHole_2.2mm_M2" = "VHRD_MountingHole"
 "MountingHole:MountingHole_3.2mm_M3" = "VHRD_MountingHole"
+"Mounting_Wuerth:Mounting_Wuerth_WA-SMSI-M2_H2mm_9774020243" = "VHRD_Mounting_Wuerth"
 "Mounting_Wuerth:Mounting_Wuerth_WA-SMSI-M3_H2mm_9774020360" = "VHRD_Mounting_Wuerth"
 "MountingHole:MountingHole_4.3mm_M4" = "VHRD_MountingHole"
 "NetTie:NetTie-2_SMD_Pad2.0mm" = "VHRD_NetTie"
