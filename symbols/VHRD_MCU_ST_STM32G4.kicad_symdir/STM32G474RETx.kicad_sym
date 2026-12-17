@@ -183,7 +183,7 @@
 			(pin bidirectional line
 				(at -17.78 -17.78 0)
 				(length 2.54)
-				(name "PC14"
+				(name "PC14-OSC32_IN"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -206,7 +206,7 @@
 			(pin bidirectional line
 				(at -17.78 -20.32 0)
 				(length 2.54)
-				(name "PC15"
+				(name "PC15-OSC32_OUT"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -231,7 +231,7 @@
 			(pin bidirectional line
 				(at -17.78 30.48 0)
 				(length 2.54)
-				(name "PF0"
+				(name "PF0-OSC_IN"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -259,7 +259,7 @@
 			(pin bidirectional line
 				(at -17.78 27.94 0)
 				(length 2.54)
-				(name "PF1"
+				(name "PF1-OSC_OUT"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -286,7 +286,7 @@
 			(pin bidirectional line
 				(at -17.78 35.56 0)
 				(length 2.54)
-				(name "PG10"
+				(name "PG10-NRST"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -300,15 +300,15 @@
 						)
 					)
 				)
-				(alternate "PG10/DAC1_EXTI10" bidirectional line)
-				(alternate "PG10/DAC2_EXTI10" bidirectional line)
-				(alternate "PG10/DAC3_EXTI10" bidirectional line)
-				(alternate "PG10/DAC4_EXTI10" bidirectional line)
-				(alternate "PG10/FX" bidirectional line)
-				(alternate "PG10/IN" input line)
-				(alternate "PG10/OD" open_collector line)
-				(alternate "PG10/PP" output line)
-				(alternate "PG10/RCC_MCO" bidirectional line)
+				(alternate "PG10-NRST/DAC1_EXTI10" bidirectional line)
+				(alternate "PG10-NRST/DAC2_EXTI10" bidirectional line)
+				(alternate "PG10-NRST/DAC3_EXTI10" bidirectional line)
+				(alternate "PG10-NRST/DAC4_EXTI10" bidirectional line)
+				(alternate "PG10-NRST/FX" bidirectional line)
+				(alternate "PG10-NRST/IN" input line)
+				(alternate "PG10-NRST/OD" open_collector line)
+				(alternate "PG10-NRST/PP" output line)
+				(alternate "PG10-NRST/RCC_MCO" bidirectional line)
 			)
 			(pin bidirectional line
 				(at -17.78 17.78 0)
@@ -1407,7 +1407,7 @@
 			(pin bidirectional line
 				(at 17.78 17.78 180)
 				(length 2.54)
-				(name "PA9"
+				(name "PA9-DBC/UCPD1_DBCC1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1421,31 +1421,31 @@
 						)
 					)
 				)
-				(alternate "PA9/ADC5_IN2" bidirectional line)
-				(alternate "PA9/COMP5_OUT" bidirectional line)
-				(alternate "PA9/DAC1_EXTI9" bidirectional line)
-				(alternate "PA9/DAC2_EXTI9" bidirectional line)
-				(alternate "PA9/DAC3_EXTI9" bidirectional line)
-				(alternate "PA9/DAC4_EXTI9" bidirectional line)
-				(alternate "PA9/FX" bidirectional line)
-				(alternate "PA9/HRTIM1_CHA2" bidirectional line)
-				(alternate "PA9/I2C2_SCL" bidirectional line)
-				(alternate "PA9/I2C3_SMBA" bidirectional line)
-				(alternate "PA9/I2S3_MCK" bidirectional line)
-				(alternate "PA9/IN" input line)
-				(alternate "PA9/OD" open_collector line)
-				(alternate "PA9/PP" output line)
-				(alternate "PA9/SAI1_FS_A" bidirectional line)
-				(alternate "PA9/TIM15_BKIN" bidirectional line)
-				(alternate "PA9/TIM1_CH2" bidirectional line)
-				(alternate "PA9/TIM2_CH3" bidirectional line)
-				(alternate "PA9/UCPD1_DBCC1" bidirectional line)
-				(alternate "PA9/USART1_TX" bidirectional line)
+				(alternate "PA9-DBC/ADC5_IN2" bidirectional line)
+				(alternate "PA9-DBC/COMP5_OUT" bidirectional line)
+				(alternate "PA9-DBC/DAC1_EXTI9" bidirectional line)
+				(alternate "PA9-DBC/DAC2_EXTI9" bidirectional line)
+				(alternate "PA9-DBC/DAC3_EXTI9" bidirectional line)
+				(alternate "PA9-DBC/DAC4_EXTI9" bidirectional line)
+				(alternate "PA9-DBC/FX" bidirectional line)
+				(alternate "PA9-DBC/HRTIM1_CHA2" bidirectional line)
+				(alternate "PA9-DBC/I2C2_SCL" bidirectional line)
+				(alternate "PA9-DBC/I2C3_SMBA" bidirectional line)
+				(alternate "PA9-DBC/I2S3_MCK" bidirectional line)
+				(alternate "PA9-DBC/IN" input line)
+				(alternate "PA9-DBC/OD" open_collector line)
+				(alternate "PA9-DBC/PP" output line)
+				(alternate "PA9-DBC/SAI1_FS_A" bidirectional line)
+				(alternate "PA9-DBC/TIM15_BKIN" bidirectional line)
+				(alternate "PA9-DBC/TIM1_CH2" bidirectional line)
+				(alternate "PA9-DBC/TIM2_CH3" bidirectional line)
+				(alternate "PA9-DBC/UCPD1_DBCC1" bidirectional line)
+				(alternate "PA9-DBC/USART1_TX" bidirectional line)
 			)
 			(pin bidirectional line
 				(at 17.78 15.24 180)
 				(length 2.54)
-				(name "PA10"
+				(name "PA10-DBC/UCPD1_DBCC2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1459,28 +1459,28 @@
 						)
 					)
 				)
-				(alternate "PA10/COMP6_OUT" bidirectional line)
-				(alternate "PA10/CRS_SYNC" bidirectional line)
-				(alternate "PA10/DAC1_EXTI10" bidirectional line)
-				(alternate "PA10/DAC2_EXTI10" bidirectional line)
-				(alternate "PA10/DAC3_EXTI10" bidirectional line)
-				(alternate "PA10/DAC4_EXTI10" bidirectional line)
-				(alternate "PA10/FX" bidirectional line)
-				(alternate "PA10/HRTIM1_CHB1" bidirectional line)
-				(alternate "PA10/I2C2_SMBA" bidirectional line)
-				(alternate "PA10/IN" input line)
-				(alternate "PA10/OD" open_collector line)
-				(alternate "PA10/PP" output line)
-				(alternate "PA10/SAI1_D1" bidirectional line)
-				(alternate "PA10/SAI1_SD_A" bidirectional line)
-				(alternate "PA10/SPI2_MISO" bidirectional line)
-				(alternate "PA10/SYS_PVD_IN" bidirectional line)
-				(alternate "PA10/TIM17_BKIN" bidirectional line)
-				(alternate "PA10/TIM1_CH3" bidirectional line)
-				(alternate "PA10/TIM2_CH4" bidirectional line)
-				(alternate "PA10/TIM8_BKIN" bidirectional line)
-				(alternate "PA10/UCPD1_DBCC2" bidirectional line)
-				(alternate "PA10/USART1_RX" bidirectional line)
+				(alternate "PA10-DBC/COMP6_OUT" bidirectional line)
+				(alternate "PA10-DBC/CRS_SYNC" bidirectional line)
+				(alternate "PA10-DBC/DAC1_EXTI10" bidirectional line)
+				(alternate "PA10-DBC/DAC2_EXTI10" bidirectional line)
+				(alternate "PA10-DBC/DAC3_EXTI10" bidirectional line)
+				(alternate "PA10-DBC/DAC4_EXTI10" bidirectional line)
+				(alternate "PA10-DBC/FX" bidirectional line)
+				(alternate "PA10-DBC/HRTIM1_CHB1" bidirectional line)
+				(alternate "PA10-DBC/I2C2_SMBA" bidirectional line)
+				(alternate "PA10-DBC/IN" input line)
+				(alternate "PA10-DBC/OD" open_collector line)
+				(alternate "PA10-DBC/PP" output line)
+				(alternate "PA10-DBC/SAI1_D1" bidirectional line)
+				(alternate "PA10-DBC/SAI1_SD_A" bidirectional line)
+				(alternate "PA10-DBC/SPI2_MISO" bidirectional line)
+				(alternate "PA10-DBC/SYS_PVD_IN" bidirectional line)
+				(alternate "PA10-DBC/TIM17_BKIN" bidirectional line)
+				(alternate "PA10-DBC/TIM1_CH3" bidirectional line)
+				(alternate "PA10-DBC/TIM2_CH4" bidirectional line)
+				(alternate "PA10-DBC/TIM8_BKIN" bidirectional line)
+				(alternate "PA10-DBC/UCPD1_DBCC2" bidirectional line)
+				(alternate "PA10-DBC/USART1_RX" bidirectional line)
 			)
 			(pin bidirectional line
 				(at 17.78 12.7 180)
@@ -1591,7 +1591,7 @@
 			(pin bidirectional line
 				(at 17.78 7.62 180)
 				(length 2.54)
-				(name "PA13"
+				(name "PA13-SWDIO"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1605,24 +1605,24 @@
 						)
 					)
 				)
-				(alternate "PA13/FX" bidirectional line)
-				(alternate "PA13/I2C1_SCL" bidirectional line)
-				(alternate "PA13/I2C4_SCL" bidirectional line)
-				(alternate "PA13/IN" input line)
-				(alternate "PA13/IR_OUT" bidirectional line)
-				(alternate "PA13/OD" open_collector line)
-				(alternate "PA13/PP" output line)
-				(alternate "PA13/SAI1_SD_B" bidirectional line)
-				(alternate "PA13/SYS_JTMS-SWDIO" bidirectional line)
-				(alternate "PA13/TIM16_CH1N" bidirectional line)
-				(alternate "PA13/TIM4_CH3" bidirectional line)
-				(alternate "PA13/USART3_CTS" bidirectional line)
-				(alternate "PA13/USART3_NSS" bidirectional line)
+				(alternate "PA13-SWDIO/FX" bidirectional line)
+				(alternate "PA13-SWDIO/I2C1_SCL" bidirectional line)
+				(alternate "PA13-SWDIO/I2C4_SCL" bidirectional line)
+				(alternate "PA13-SWDIO/IN" input line)
+				(alternate "PA13-SWDIO/IR_OUT" bidirectional line)
+				(alternate "PA13-SWDIO/OD" open_collector line)
+				(alternate "PA13-SWDIO/PP" output line)
+				(alternate "PA13-SWDIO/SAI1_SD_B" bidirectional line)
+				(alternate "PA13-SWDIO/SYS_JTMS-SWDIO" bidirectional line)
+				(alternate "PA13-SWDIO/TIM16_CH1N" bidirectional line)
+				(alternate "PA13-SWDIO/TIM4_CH3" bidirectional line)
+				(alternate "PA13-SWDIO/USART3_CTS" bidirectional line)
+				(alternate "PA13-SWDIO/USART3_NSS" bidirectional line)
 			)
 			(pin bidirectional line
 				(at 17.78 5.08 180)
 				(length 2.54)
-				(name "PA14"
+				(name "PA14-SWCLK"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1636,18 +1636,18 @@
 						)
 					)
 				)
-				(alternate "PA14/FX" bidirectional line)
-				(alternate "PA14/I2C1_SDA" bidirectional line)
-				(alternate "PA14/I2C4_SMBA" bidirectional line)
-				(alternate "PA14/IN" input line)
-				(alternate "PA14/LPTIM1_OUT" bidirectional line)
-				(alternate "PA14/OD" open_collector line)
-				(alternate "PA14/PP" output line)
-				(alternate "PA14/SAI1_FS_B" bidirectional line)
-				(alternate "PA14/SYS_JTCK-SWCLK" bidirectional line)
-				(alternate "PA14/TIM1_BKIN" bidirectional line)
-				(alternate "PA14/TIM8_CH2" bidirectional line)
-				(alternate "PA14/USART2_TX" bidirectional line)
+				(alternate "PA14-SWCLK/FX" bidirectional line)
+				(alternate "PA14-SWCLK/I2C1_SDA" bidirectional line)
+				(alternate "PA14-SWCLK/I2C4_SMBA" bidirectional line)
+				(alternate "PA14-SWCLK/IN" input line)
+				(alternate "PA14-SWCLK/LPTIM1_OUT" bidirectional line)
+				(alternate "PA14-SWCLK/OD" open_collector line)
+				(alternate "PA14-SWCLK/PP" output line)
+				(alternate "PA14-SWCLK/SAI1_FS_B" bidirectional line)
+				(alternate "PA14-SWCLK/SYS_JTCK-SWCLK" bidirectional line)
+				(alternate "PA14-SWCLK/TIM1_BKIN" bidirectional line)
+				(alternate "PA14-SWCLK/TIM8_CH2" bidirectional line)
+				(alternate "PA14-SWCLK/USART2_TX" bidirectional line)
 			)
 			(pin bidirectional line
 				(at 17.78 2.54 180)
@@ -1850,7 +1850,7 @@
 			(pin bidirectional line
 				(at 17.78 -12.7 180)
 				(length 2.54)
-				(name "PB4"
+				(name "PB4-DB/UCPD1_CC2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1864,24 +1864,24 @@
 						)
 					)
 				)
-				(alternate "PB4/FDCAN3_TX" bidirectional line)
-				(alternate "PB4/FX" bidirectional line)
-				(alternate "PB4/HRTIM1_EEV7" bidirectional line)
-				(alternate "PB4/IN" input line)
-				(alternate "PB4/OD" open_collector line)
-				(alternate "PB4/PP" output line)
-				(alternate "PB4/SAI1_MCLK_B" bidirectional line)
-				(alternate "PB4/SPI1_MISO" bidirectional line)
-				(alternate "PB4/SPI3_MISO" bidirectional line)
-				(alternate "PB4/SYS_JTRST" bidirectional line)
-				(alternate "PB4/TIM16_CH1" bidirectional line)
-				(alternate "PB4/TIM17_BKIN" bidirectional line)
-				(alternate "PB4/TIM3_CH1" bidirectional line)
-				(alternate "PB4/TIM8_CH2N" bidirectional line)
-				(alternate "PB4/UART5_DE" bidirectional line)
-				(alternate "PB4/UART5_RTS" bidirectional line)
-				(alternate "PB4/UCPD1_CC2" bidirectional line)
-				(alternate "PB4/USART2_RX" bidirectional line)
+				(alternate "PB4-DB/FDCAN3_TX" bidirectional line)
+				(alternate "PB4-DB/FX" bidirectional line)
+				(alternate "PB4-DB/HRTIM1_EEV7" bidirectional line)
+				(alternate "PB4-DB/IN" input line)
+				(alternate "PB4-DB/OD" open_collector line)
+				(alternate "PB4-DB/PP" output line)
+				(alternate "PB4-DB/SAI1_MCLK_B" bidirectional line)
+				(alternate "PB4-DB/SPI1_MISO" bidirectional line)
+				(alternate "PB4-DB/SPI3_MISO" bidirectional line)
+				(alternate "PB4-DB/SYS_JTRST" bidirectional line)
+				(alternate "PB4-DB/TIM16_CH1" bidirectional line)
+				(alternate "PB4-DB/TIM17_BKIN" bidirectional line)
+				(alternate "PB4-DB/TIM3_CH1" bidirectional line)
+				(alternate "PB4-DB/TIM8_CH2N" bidirectional line)
+				(alternate "PB4-DB/UART5_DE" bidirectional line)
+				(alternate "PB4-DB/UART5_RTS" bidirectional line)
+				(alternate "PB4-DB/UCPD1_CC2" bidirectional line)
+				(alternate "PB4-DB/USART2_RX" bidirectional line)
 			)
 			(pin bidirectional line
 				(at 17.78 -15.24 180)
@@ -1923,7 +1923,7 @@
 			(pin bidirectional line
 				(at 17.78 -17.78 180)
 				(length 2.54)
-				(name "PB6"
+				(name "PB6-DB/UCPD1_CC1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1937,23 +1937,23 @@
 						)
 					)
 				)
-				(alternate "PB6/COMP4_OUT" bidirectional line)
-				(alternate "PB6/FDCAN2_TX" bidirectional line)
-				(alternate "PB6/FX" bidirectional line)
-				(alternate "PB6/HRTIM1_EEV4" bidirectional line)
-				(alternate "PB6/HRTIM1_SCIN" bidirectional line)
-				(alternate "PB6/IN" input line)
-				(alternate "PB6/LPTIM1_ETR" bidirectional line)
-				(alternate "PB6/OD" open_collector line)
-				(alternate "PB6/PP" output line)
-				(alternate "PB6/SAI1_FS_B" bidirectional line)
-				(alternate "PB6/TIM16_CH1N" bidirectional line)
-				(alternate "PB6/TIM4_CH1" bidirectional line)
-				(alternate "PB6/TIM8_BKIN2" bidirectional line)
-				(alternate "PB6/TIM8_CH1" bidirectional line)
-				(alternate "PB6/TIM8_ETR" bidirectional line)
-				(alternate "PB6/UCPD1_CC1" bidirectional line)
-				(alternate "PB6/USART1_TX" bidirectional line)
+				(alternate "PB6-DB/COMP4_OUT" bidirectional line)
+				(alternate "PB6-DB/FDCAN2_TX" bidirectional line)
+				(alternate "PB6-DB/FX" bidirectional line)
+				(alternate "PB6-DB/HRTIM1_EEV4" bidirectional line)
+				(alternate "PB6-DB/HRTIM1_SCIN" bidirectional line)
+				(alternate "PB6-DB/IN" input line)
+				(alternate "PB6-DB/LPTIM1_ETR" bidirectional line)
+				(alternate "PB6-DB/OD" open_collector line)
+				(alternate "PB6-DB/PP" output line)
+				(alternate "PB6-DB/SAI1_FS_B" bidirectional line)
+				(alternate "PB6-DB/TIM16_CH1N" bidirectional line)
+				(alternate "PB6-DB/TIM4_CH1" bidirectional line)
+				(alternate "PB6-DB/TIM8_BKIN2" bidirectional line)
+				(alternate "PB6-DB/TIM8_CH1" bidirectional line)
+				(alternate "PB6-DB/TIM8_ETR" bidirectional line)
+				(alternate "PB6-DB/UCPD1_CC1" bidirectional line)
+				(alternate "PB6-DB/USART1_TX" bidirectional line)
 			)
 			(pin bidirectional line
 				(at 17.78 -20.32 180)
@@ -1991,7 +1991,7 @@
 			(pin bidirectional line
 				(at 17.78 -22.86 180)
 				(length 2.54)
-				(name "PB8"
+				(name "PB8-BOOT0"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2005,21 +2005,21 @@
 						)
 					)
 				)
-				(alternate "PB8/COMP1_OUT" bidirectional line)
-				(alternate "PB8/FDCAN1_RX" bidirectional line)
-				(alternate "PB8/FX" bidirectional line)
-				(alternate "PB8/HRTIM1_EEV8" bidirectional line)
-				(alternate "PB8/I2C1_SCL" bidirectional line)
-				(alternate "PB8/IN" input line)
-				(alternate "PB8/OD" open_collector line)
-				(alternate "PB8/PP" output line)
-				(alternate "PB8/SAI1_CK1" bidirectional line)
-				(alternate "PB8/SAI1_MCLK_A" bidirectional line)
-				(alternate "PB8/TIM16_CH1" bidirectional line)
-				(alternate "PB8/TIM1_BKIN" bidirectional line)
-				(alternate "PB8/TIM4_CH3" bidirectional line)
-				(alternate "PB8/TIM8_CH2" bidirectional line)
-				(alternate "PB8/USART3_RX" bidirectional line)
+				(alternate "PB8-BOOT0/COMP1_OUT" bidirectional line)
+				(alternate "PB8-BOOT0/FDCAN1_RX" bidirectional line)
+				(alternate "PB8-BOOT0/FX" bidirectional line)
+				(alternate "PB8-BOOT0/HRTIM1_EEV8" bidirectional line)
+				(alternate "PB8-BOOT0/I2C1_SCL" bidirectional line)
+				(alternate "PB8-BOOT0/IN" input line)
+				(alternate "PB8-BOOT0/OD" open_collector line)
+				(alternate "PB8-BOOT0/PP" output line)
+				(alternate "PB8-BOOT0/SAI1_CK1" bidirectional line)
+				(alternate "PB8-BOOT0/SAI1_MCLK_A" bidirectional line)
+				(alternate "PB8-BOOT0/TIM16_CH1" bidirectional line)
+				(alternate "PB8-BOOT0/TIM1_BKIN" bidirectional line)
+				(alternate "PB8-BOOT0/TIM4_CH3" bidirectional line)
+				(alternate "PB8-BOOT0/TIM8_CH2" bidirectional line)
+				(alternate "PB8-BOOT0/USART3_RX" bidirectional line)
 			)
 			(pin bidirectional line
 				(at 17.78 -25.4 180)
