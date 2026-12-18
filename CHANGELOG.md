@@ -61,6 +61,7 @@
 ### Fixed
 
 - XT30PW-M footprint: Body drawn over the pads and pegs, no longer turned and shifted 2.5 mm (LIB-43 fixture-parts).
+- Stock rename map loads again: VHRD_NetTie, VHRD_Connector_Video and VHRD_Mounting_Wuerth have their library rows.
 - Vhrd Default template: wires cross without hop-overs, as KiCad draws by default.
 - Test point, net tie and spark gap symbols carry no datasheet link: they have no part number (LIB-39 mx3-datasheet).
 
