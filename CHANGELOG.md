@@ -4,6 +4,7 @@
 
 ### Added
 
+- Stock `power:GND` maps to `VHRD_power:GND` (LIB-43 fixture-parts).
 - Per-package symbols for a 2.0 mm probe test point (stock pad copied in) and the SMD 1x03 pin header (LIB-43 fixture-parts).
 - Omron G5LE-1 relay: stock symbol and THT footprint copied in, Mpn G5LE-1 DC5, Body and Xray from the model (LIB-43 fixture-parts).
 - Symbol 74AHCT1G126: stock copy, SC-70-5, SN74AHCT1G126DCKR, a 5 V LED data buffer (LIB-43 fixture-parts).

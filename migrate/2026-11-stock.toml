@@ -156,6 +156,7 @@
 "Sensor_Energy:PAC1953x-x4MX" = "VHRD_Sensor_Energy"
 "Transistor_BJT:BC847BPN" = "VHRD_Transistor_BJT"
 "Transistor_BJT:BC847BS" = "VHRD_Transistor_BJT"
+"power:GND" = "VHRD_power"
 "power:PWR_FLAG" = "VHRD_power"
 "Transistor_BJT:MMBTA42" = "VHRD_Transistor_BJT"
 
