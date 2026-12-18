@@ -48,6 +48,7 @@
 "VHRD_Package_SON" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Package_SON.pretty"
 "VHRD_Package_TO_SOT_SMD" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Package_TO_SOT_SMD.pretty"
 "VHRD_Relay_SMD" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Relay_SMD.pretty"
+"VHRD_Relay_THT" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Relay_THT.pretty"
 "VHRD_Resistor_SMD" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Resistor_SMD.pretty"
 "VHRD_Symbol" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Symbol.pretty"
 "VHRD_TestPoint" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_TestPoint.pretty"

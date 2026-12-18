@@ -21,6 +21,7 @@
 "VHRD_Package_SO" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Package_SO.pretty"
 "VHRD_Package_SON" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Package_SON.pretty"
 "VHRD_Package_TO_SOT_SMD" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Package_TO_SOT_SMD.pretty"
+"VHRD_Relay_THT" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Relay_THT.pretty"
 "VHRD_Resistor_SMD" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Resistor_SMD.pretty"
 "VHRD_TestPoint" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_TestPoint.pretty"
 
@@ -80,6 +81,7 @@
 "Package_TO_SOT_SMD:Texas_R-PDSO-G5_DCK-5" = "VHRD_Package_TO_SOT_SMD"
 "Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6" = "VHRD_Package_TO_SOT_SMD"
 "Package_TO_SOT_SMD:TO-263-2" = "VHRD_Package_TO_SOT_SMD"
+"Relay_THT:Relay_SPDT_Omron-G5LE-1" = "VHRD_Relay_THT"
 "Resistor_SMD:R_0402_1005Metric" = "VHRD_Resistor_SMD"
 "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" = "VHRD_Resistor_SMD"
 "Resistor_SMD:R_0805_2012Metric" = "VHRD_Resistor_SMD"
@@ -148,6 +150,7 @@
 "Regulator_Linear:TLV75533PDBV" = "VHRD_Regulator_Linear"
 "Regulator_Switching:LV2862XDDC" = "VHRD_Regulator_Switching"
 "Relay:EE2-5TNUH" = "VHRD_Relay"
+"Relay:G5LE-1" = "VHRD_Relay"
 "Sensor_Energy:INA226" = "VHRD_Sensor_Energy"
 "Sensor_Energy:PAC1953x-x4MX" = "VHRD_Sensor_Energy"
 "Transistor_BJT:BC847BPN" = "VHRD_Transistor_BJT"
