@@ -4,6 +4,7 @@
 
 ### Added
 
+- Symbol BSC0703LS: Infineon 60 V 6.5 mOhm N-MOSFET, PG-TDSON-8, a copy of BSC027N06LS5 (LIB-43 fixture-parts).
 - Symbol TPS55288RPMR: TI 36 V buck-boost converter with I2C, on the RPM0026A footprint (LIB-43 fixture-parts).
 - TI RPM0026A VQFN-HR-26 footprint for TPS55288: TI's land and stencil, HotRod pads, no 3D model yet (LIB-43 fixture-parts).
 - Stock `power:GND` maps to `VHRD_power:GND` (LIB-43 fixture-parts).
