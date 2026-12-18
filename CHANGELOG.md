@@ -45,6 +45,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - `STM32G474RETx` to the STM32G0B1CETx standard: port-named alternates, GPIO modes, bootloader, Rd and SK marks, legend (LIB-43 fixture-parts).
 - Designators and real parts' Values drawn in IBM Plex Mono, measured with the face's own glyph outlines (LIB-42 fab-text-mono).
 - `kilib designators --board`: values move beside a body that holds none like designators; designators at most 0.6 mm, values 0.4 mm (LIB-42 fab-text-mono).
@@ -77,6 +79,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - `kilib designators --board`: a small part's designator moves beside it, larger, where the board has room (LIB-12 board-designators).
 - Through-hole pin headers and sockets: pad 1 is round like the others; the silkscreen and Pin1 marks show pin 1.
 - **Breaking:** the plain variants of those three footprints are gone; `migrate/2026-11-thermal-vias.toml` moves boards to `_ThermalVias0.4x0.2mm`.
@@ -91,6 +95,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - The Pins presets no longer show the Ruler layers.
 - Parts without pin-1 marks number every pad, centred on the pad; 20 footprints regenerated (LIB-22 pin-numbers).
 - `kilib designators --board` shows pin names (pinfunction) on those pad labels, numbers as fallback (LIB-22 pin-numbers).
@@ -119,6 +125,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - Keyed connectors and switches lose silk, fab and Pin1 marks: USB-C, RJ45, D-sub, card sockets (LIB-14 pin1-marks).
 - Keyed connectors with a counted pad row of 4 or more keep marks and get the Pin1 dot: FFC, pin headers (LIB-36 pin1-layer).
 
@@ -130,6 +138,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - No pin-1 mark on a part that works the same turned half round: PTS815, CL-SB-22B, 4-pad crystals (LIB-36 pin1-layer).
 - SOT-23-class 3-pin parts lose their silkscreen triangle, fab chamfer and Xray dimple (LIB-14 pin1-marks).
 
@@ -137,6 +147,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - Layer presets: Layout.F/B/FB show the x-ray view (Xray.F/B) instead of the fab layer.
 - Pin1.F/B mark sits on pin 1's own pad; no search for a free spot (LIB-36 pin1-layer).
 - A polar two-pin part gets a cathode/plus bar instead of a dot (LIB-36 pin1-layer).
@@ -150,12 +162,16 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - Layer presets: Assembly.Ref/Value show Body and Pin1 instead of Fab; Floorplan shows Pin1 beside Body (LIB-36 pin1-layer).
 
 ## [0.5.8] - 2026-11-14
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - Layer presets: Floorplan.F/B/FB show no fab layer.
 - Layer presets leave every object type on (tracks, vias, pads, zones, footprints and their text), so a layer switched on by hand over a preset shows its content; only ratsnest, DRC markers and footprint anchors differ per preset.
 - Layer presets: Layout.FB and Floorplan.FB show both sides at once (front view); no preset shows the locked items' shadow.
@@ -171,6 +187,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - Layer presets: Floorplan.F/B also show the test point and net tie designators (Ref.Test, Ref.Tie).
 - The 48 connector bodies of 7 Nov redrawn like the others: at most 64 corners (LIB-34 body-layer).
 - Layer presets: Pins.F/B show pin numbers over the fab drawing and Xray.F/B, no copper (LIB-35 xray-layer).
@@ -179,6 +197,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - Pin numbers on Pins.F/B sit inside the fab outline at each pad's inner end and read left to right or top to bottom, a glyph apart; a number with no room inside stays beside its pad and is reported (LIB-22 pin-numbers).
 - `kilib designators --board` turns a placed part's pin numbers to read left to right or top to bottom, keeping their place (LIB-22 pin-numbers).
 - Designators, Values and layout notes that were turned read top to bottom (270°, 90° on the back), not bottom to top; on boards the part's rotation is included (LIB-10 designators, LIB-32 layout-priority-marks).
@@ -192,6 +212,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - Body.F/B is a front/back pair on User.5/6, so a bottom part's body flips with it; the old User.2 bodies moved (LIB-34 body-layer).
 - `kilib layers` moves a board's footprint bodies off User.2 to Body.F or Body.B by side, and drops User.2's old name.
 - Floorplan.B shows Body.B.
@@ -200,6 +222,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - Layer presets: Silk.F/B show the silkscreen and the solder mask only, no copper or paste, so the silk reads against the mask openings.
 - Layout notes also try the courtyard's shorter edges, turned 90°, and take the larger text; 0402 notes grow from 0.08 to 0.12 mm, SOT-23 from 0.12 to 0.45 (LIB-32 layout-priority-marks).
 
@@ -207,6 +231,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - Layer presets: Floorplan.F/B (courtyard, fab, designators, Crit/Imp, ratsnest) is new; Assembly is split into Assembly.Ref and Assembly.Value, without the courtyard; Floorplan also shows Ref.Des and Body.F; Assembly shows no Centroid; Layout shows Crit/Imp but not Ref.Des; Pins hides tracks, vias and zones; no preset shows the board outline area's shadow.
 - Layout notes (`Layout_Critical`, `Layout_Important`) hug the courtyard's edge instead of the body's centre, clear of the designator's own ink, so the Floorplan preset reads the two apart (LIB-32 layout-priority-marks); falls back to the centre where the footprint draws no courtyard.
 
@@ -223,6 +249,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - `kilib designators` and `--board`: a `Layout_Critical`/`Layout_Important` note now goes down to 0.05 mm (was 0.15 mm) before it is reported with no clean fit, so it fits the body more often; the designator and the Value keep their usual 0.2/0.15 mm floors.
 
 ## [0.5.1] - 2026-11-14
@@ -237,6 +265,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - Every library symbol and real part's footprint changed (new fields). A board's placed symbols now differ from the library until "Update Symbols from Library" (or `kilib layout-fields --write`), so ERC reports `lib_symbol_mismatch` on them; after the footprints are updated from the library, the parity DRC wants the fields on both sides.
 
 ## [0.5.0] - 2026-11-14
@@ -250,6 +280,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - TI footprints are named `TI_<TI package designator>_<generic package>` (`TI-DBV0006A` is now `TI_DBV0006A_SOT-23-6`, `Texas_R-PDSO-G5_DCK-5` is `TI_DCK0005A_SC-70-5`), 15 of them; `Texas_UQFN-10_1.5x2mm_P0.5mm` merged into `TI_RSE0010A_UQFN-10_1.5x2mm_P0.5mm`. The old names are in `migrate/2026-11-ti.toml`.
 
 ### Fixed
@@ -278,6 +310,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - kilib lint pin1: a footprint tagged `symmetric` wants no pin-1 mark (its pins swap without harm); the ECS 3.2x2.5 crystal and the D_*_BIDIR footprints carry the tag, so `just check-footprints` passes again.
 
 ### Removed
@@ -495,6 +529,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - `kilib migrate` leaves 3D model paths alone, without a warning each, when the map has no `[model]` table (the
   stock map, the per-package one).
 - `Oscillator_SMD_ECS-4Pin_3.2x2.5mm_1`: no pin-1 mark (silk triangle, fab chamfer). The 4-pad crystal is the same
@@ -624,6 +660,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - The VHRD look from vhrd_brand's `vhrd-kicad`: `templates/vhrd_a4.kicad_wks` and
   `vhrd_a3.kicad_wks` replaced by the new drawing sheets (red edge bar, zone ring with red corner marks, open title
   block on the same fields: PRODUCT_NAME, BOARD_NUMBER, title, REVISION, COMMENT1-4, VHRD_STAMP); boards that use

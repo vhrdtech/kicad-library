@@ -14,7 +14,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x20_MountingPin"
+		(property "Value" "SFV20R-2STE1HLF"
 			(at 1.27 -27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36,7 +36,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "mx3:${Mpn1}"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58,7 +58,7 @@
 				)
 			)
 		)
-		(property "Mpn1" ""
+		(property "Mpn1" "SFV20R-2STE1HLF"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
