@@ -15,7 +15,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "USB_C_Receptacle"
+		(property "Value" "UJ31-CH-314-SMT-TR"
 			(at 10.16 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37,7 +37,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+		(property "Datasheet" "mx3:${Mpn1}"
 			(at 3.81 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59,7 +59,7 @@
 				)
 			)
 		)
-		(property "Mpn1" ""
+		(property "Mpn1" "UJ31-CH-314-SMT-TR"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

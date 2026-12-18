@@ -45,6 +45,8 @@
 
 ### Changed
 
+- USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
+- OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - `STM32G474RETx` to the STM32G0B1CETx standard: port-named alternates, GPIO modes, bootloader, Rd and SK marks, legend (LIB-43 fixture-parts).
 - Designators and real parts' Values drawn in IBM Plex Mono, measured with the face's own glyph outlines (LIB-42 fab-text-mono).
 - `kilib designators --board`: values move beside a body that holds none like designators; designators at most 0.6 mm, values 0.4 mm (LIB-42 fab-text-mono).

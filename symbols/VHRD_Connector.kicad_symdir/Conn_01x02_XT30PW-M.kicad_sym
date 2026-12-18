@@ -53,7 +53,7 @@
 				(hide yes)
 			)
 		)
-		(property "Mpn1" ""
+		(property "Mpn1" "XT30PW-M"
 			(at 0 0 0)
 			(effects
 				(font
