@@ -16,6 +16,7 @@
 "VHRD_Jumper" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Jumper.pretty"
 "VHRD_MountingHole" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_MountingHole.pretty"
 "VHRD_Mounting_Wuerth" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Mounting_Wuerth.pretty"
+"VHRD_NetTie" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_NetTie.pretty"
 "VHRD_Package_DFN_QFN" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Package_DFN_QFN.pretty"
 "VHRD_Package_QFP" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Package_QFP.pretty"
 "VHRD_Package_SO" = "${VHRD_LIBRARY_DIR}/footprints/VHRD_Package_SO.pretty"

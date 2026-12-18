@@ -59,8 +59,9 @@
 - Floorplan.F/B/FB presets keep tracks on, so F.Cu or B.Cu switched on by hand shows them (LIB-33 layer-presets).
 
 ### Fixed
-- XT30PW-M footprint: Body drawn over the pads and pegs, no longer turned and shifted 2.5 mm (LIB-43 fixture-parts).
 
+- XT30PW-M footprint: Body drawn over the pads and pegs, no longer turned and shifted 2.5 mm (LIB-43 fixture-parts).
+- Stock rename map loads again: VHRD_NetTie, VHRD_Connector_Video and VHRD_Mounting_Wuerth have their library rows.
 - Vhrd Default template: wires cross without hop-overs, as KiCad draws by default.
 - Test point, net tie and spark gap symbols carry no datasheet link: they have no part number (LIB-39 mx3-datasheet).
 
@@ -83,6 +84,7 @@
 
 ### Fixed
 
+- Stock rename map loads again: VHRD_NetTie, VHRD_Connector_Video and VHRD_Mounting_Wuerth have their library rows.
 - `LQFP-48_UFQFPN-48_..._PasteUFQFPN` uses a QFN-48 7x7 3D model, with its Body and Xray views redrawn.
 
 ## [0.5.14] - 2026-11-15
@@ -96,6 +98,7 @@
 
 ### Fixed
 
+- Stock rename map loads again: VHRD_NetTie, VHRD_Connector_Video and VHRD_Mounting_Wuerth have their library rows.
 - Designators re-fitted on 6 SOT-23-class footprints after their pin-1 marks were removed.
 
 ## [0.5.13] - 2026-11-15
@@ -109,6 +112,7 @@
 
 ### Fixed
 
+- Stock rename map loads again: VHRD_NetTie, VHRD_Connector_Video and VHRD_Mounting_Wuerth have their library rows.
 - Custom pads read with their primitives: pin numbers and outlines by their true size (2 footprints).
 
 ## [0.5.12] - 2026-11-15
@@ -208,6 +212,7 @@
 
 ### Fixed
 
+- Stock rename map loads again: VHRD_NetTie, VHRD_Connector_Video and VHRD_Mounting_Wuerth have their library rows.
 - Layer presets show the footprints, their text (designators, values, Crit/Imp notes, pin numbers), tracks and zones: they listed almost no object types, so KiCad hid nearly everything.
 
 ## [0.5.2] - 2026-11-14
@@ -249,6 +254,7 @@
 
 ### Fixed
 
+- Stock rename map loads again: VHRD_NetTie, VHRD_Connector_Video and VHRD_Mounting_Wuerth have their library rows.
 - TI lands checked against TI's drawings: `TI_PW0008A` rows were 1 mm too close (now 5.8 mm centres), `TI_RUC0014A` pads 0.6 mm long instead of 0.875 mm, `TI_DCK0005A` pads 0.95 mm long instead of 0.9 mm.
 - `TXU0101DCKR` pointed at the DRL (SOT-563) footprint; it is TI's DCK (SC-70-6) part, and the map moves placed ones to `TI_DCK0006A_SC-70-6`.
 - Lands from the makers' drawings after footprint review: STM32G0 LQFP-48 (plain and both dual LQFP/UFQFPN
@@ -578,6 +584,7 @@
 
 ### Fixed
 
+- Stock rename map loads again: VHRD_NetTie, VHRD_Connector_Video and VHRD_Mounting_Wuerth have their library rows.
 - No symbol names a KiCad stock library any more: the 37 symbols whose `Footprint` field named a stock footprint
   (side-pin copies made before the stock footprints were copied in, e.g. `STM32G0B1CETx` at
   `Package_QFP:LQFP-48_7x7mm_P0.5mm`) point at the `VHRD_*` copy (`kilib migrate --map migrate/2026-11-stock.toml
