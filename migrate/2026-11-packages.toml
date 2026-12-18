@@ -261,9 +261,13 @@
 [per_package."VHRD_Connector:TestPoint_Probe"]
 "VHRD_TestPoint:TestPoint_Pad_D0.8mm" = "VHRD_Connector:TestPoint_Probe_Pad_D0.8mm"
 "VHRD_TestPoint:TestPoint_Pad_D1.5mm" = "VHRD_Connector:TestPoint_Probe_Pad_D1.5mm"
+"VHRD_TestPoint:TestPoint_Pad_D2.0mm" = "VHRD_Connector:TestPoint_Probe_Pad_D2.0mm"
 
 [per_package."VHRD_Connector:Conn_01x12_Pin"]
 "VHRD_Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical" = "VHRD_Connector:Conn_01x12_Pin_P2.54mm_Vertical"
+
+[per_package."VHRD_Connector:Conn_01x03"]
+"VHRD_Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical_SMD_Pin1Left" = "VHRD_Connector:Conn_01x03_P2.54mm_Vertical_SMD_Pin1Left"
 
 [per_package."VHRD_Connector:Conn_02x03_Odd_Even"]
 "VHRD_Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical" = "VHRD_Connector:Conn_02x03_Odd_Even_Socket_P2.54mm_Vertical"
