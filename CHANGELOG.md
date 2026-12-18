@@ -62,6 +62,7 @@
 
 ### Fixed
 
+- Pin ruler leaves out a HotRod part's inner bars, which it counted as edge pins (LIB-37 pin-ruler).
 - XT30PW-M footprint: Body drawn over the pads and pegs, no longer turned and shifted 2.5 mm (LIB-43 fixture-parts).
 - Stock rename map loads again: VHRD_NetTie, VHRD_Connector_Video and VHRD_Mounting_Wuerth have their library rows.
 - Vhrd Default template: wires cross without hop-overs, as KiCad draws by default.

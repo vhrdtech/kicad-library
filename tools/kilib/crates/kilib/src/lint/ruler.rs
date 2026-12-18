@@ -225,7 +225,21 @@ fn pins(fp: &Footprint) -> Vec<Pin> {
     chosen
         .into_iter()
         .map(|(n, rect, margin)| Pin { n, rect, margin, dir: outward(&rect, middle, body, &span) })
+        .filter(|p| at_edge(p, &span))
         .collect()
+}
+
+/// Whether a pin's toe reaches its side's edge of the pin span: a pad inside the rows (a HotRod part's inner
+/// bars) is no pin, its toe a half pad length or more short of the edge.
+fn at_edge(p: &Pin, span: &Rect) -> bool {
+    let r = &p.rect;
+    let (short, half) = match p.dir {
+        0 => (span.x1 - r.x1, r.w() / 2.0),
+        1 => (r.x0 - span.x0, r.w() / 2.0),
+        2 => (span.y1 - r.y1, r.h() / 2.0),
+        _ => (r.y0 - span.y0, r.h() / 2.0),
+    };
+    short < half
 }
 
 /// A tick: the pin, its ends (the pad end first), and whether it is a large one, with its number wanted.
@@ -836,6 +850,25 @@ mod tests {
         let got = texts(&new.unwrap());
         assert!(got.contains(&"12".to_owned()) && got.contains(&"13".to_owned()), "{got:?}");
         assert!(f[0].message.contains("no room for the numbers 10"), "{f:?}");
+    }
+
+    #[test]
+    fn inner_bars_of_a_hotrod_part_are_no_pins() {
+        // 28 pins round the edge and three pin-sized bars inside (VQFN-HR): the bars get no tick and no number.
+        let edge: String = qfp(7, 0.5).lines().take(28).map(|l| format!("{l}\n")).collect();
+        let bars: String = (0..3)
+            .map(|k| {
+                format!(
+                    "(pad \"{}\" smd rect (at {} 0) (size 0.4 1.4) (layers \"F.Cu\" \"F.Mask\"))\n",
+                    29 + k,
+                    (k as f64 - 1.0) * 0.6
+                )
+            })
+            .collect();
+        let (new, _) = run("VHRD_Package_DFN_QFN", &fp("VQFN-HR-31", &format!("{edge}{bars}")), Rule::Ruler);
+        let got = texts(&new.unwrap());
+        assert!(got.contains(&"28".to_owned()), "{got:?}");
+        assert!(!["29", "30", "31"].iter().any(|n| got.contains(&(*n).to_owned())), "{got:?}");
     }
 
     #[test]
