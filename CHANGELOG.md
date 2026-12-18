@@ -4,6 +4,7 @@
 
 ### Added
 
+- TI RPM0026A (TPS55288) footprint: TI's 3D model linked, checked against the pads.
 - Symbol BSC0703LS: Infineon 60 V 6.5 mOhm N-MOSFET, PG-TDSON-8, a copy of BSC027N06LS5 (LIB-43 fixture-parts).
 - Symbol TPS55288RPMR: TI 36 V buck-boost converter with I2C, on the RPM0026A footprint (LIB-43 fixture-parts).
 - TI RPM0026A VQFN-HR-26 footprint for TPS55288: TI's land and stencil, HotRod pads, no 3D model yet (LIB-43 fixture-parts).
@@ -65,6 +66,7 @@
 
 ### Fixed
 
+- TI DTS0008A footprint: its 3D model stands upright (turned -90° about X; TI draws it Y-up).
 - Pin ruler leaves out a HotRod part's inner bars, which it counted as edge pins (LIB-37 pin-ruler).
 - XT30PW-M footprint: Body drawn over the pads and pegs, no longer turned and shifted 2.5 mm (LIB-43 fixture-parts).
 - Stock rename map loads again: VHRD_NetTie, VHRD_Connector_Video and VHRD_Mounting_Wuerth have their library rows.

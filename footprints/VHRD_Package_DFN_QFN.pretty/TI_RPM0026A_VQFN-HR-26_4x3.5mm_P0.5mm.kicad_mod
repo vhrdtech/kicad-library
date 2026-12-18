@@ -1398,5 +1398,16 @@
 		(roundrect_rratio 0.133333)
 		(uuid "f5ef61aa-8826-443b-9c6c-6248f1b96e44")
 	)
+	(model "${VHRD_3DMODEL_DIR}/vendor/VHRD_Package_DFN_QFN.3dshapes/TI_RPM0026A.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 	(embedded_fonts no)
 )
