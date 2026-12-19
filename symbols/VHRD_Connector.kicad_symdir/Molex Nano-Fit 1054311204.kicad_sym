@@ -12,7 +12,7 @@
 				)
 			)
 		)
-		(property "Value" "1054301204"
+		(property "Value" "1054311204"
 			(at -1.524 -13.716 0)
 			(effects
 				(font
@@ -47,7 +47,7 @@
 				(hide yes)
 			)
 		)
-		(property "Mpn1" ""
+		(property "Mpn1" "1054311204"
 			(at 1.27 -15.24 0)
 			(effects
 				(font

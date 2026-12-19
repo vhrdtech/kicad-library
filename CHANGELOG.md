@@ -66,6 +66,7 @@
 
 ### Fixed
 
+- Molex Nano-Fit 1054311204 symbol (vertical): Value and Mpn1 name 1054311204, not the right-angle 1054301204 it extends.
 - TPS55288RPMR symbol: the hidden PGND pin 24 stacked under pin 9 is passive, so it no longer joins a global net named PGND.
 - TI DTS0008A footprint: its 3D model stands upright (turned -90° about X; TI draws it Y-up).
 - Pin ruler leaves out a HotRod part's inner bars, which it counted as edge pins (LIB-37 pin-ruler).
