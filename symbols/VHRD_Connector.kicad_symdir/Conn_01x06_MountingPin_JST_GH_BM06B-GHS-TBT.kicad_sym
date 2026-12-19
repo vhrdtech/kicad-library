@@ -30,7 +30,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 0 0 0)
 			(effects
 				(font

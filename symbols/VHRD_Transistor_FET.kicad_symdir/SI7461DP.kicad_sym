@@ -46,7 +46,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.vishay.com/docs/72567/si7461dp.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

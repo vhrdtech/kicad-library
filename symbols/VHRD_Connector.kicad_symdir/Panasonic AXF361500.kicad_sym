@@ -34,7 +34,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www3.panasonic.biz/ac/e_download/control/connector/battery/catalog/con_eng_b01.pdf"
 			(at 0 5.08 0)
 			(effects
 				(font

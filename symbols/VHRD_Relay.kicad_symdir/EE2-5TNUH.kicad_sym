@@ -39,7 +39,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_R7002_EC2_EE2"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

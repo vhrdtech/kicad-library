@@ -39,7 +39,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://aosmd.com/res/data_sheets/AOZ1375DI-01.pdf"
 			(at 40.386 -29.718 0)
 			(show_name no)
 			(do_not_autoplace no)

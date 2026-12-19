@@ -48,7 +48,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N7002E-D.PDF"
 			(at 38.354 -13.462 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -42,7 +42,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://semtech.my.salesforce.com/sfc/p/E0000000JelG/a/44000000MCjd/Ot6qEM67h6A5.Pq0.5n8wpzt3JgBUi9YgEx40_brqXs"
 			(at 1.27 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)

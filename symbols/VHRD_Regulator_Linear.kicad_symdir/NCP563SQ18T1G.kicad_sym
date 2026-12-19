@@ -42,7 +42,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/ncp562-d.pdf"
 			(at -7.62 20.32 0)
 			(show_name no)
 			(do_not_autoplace no)

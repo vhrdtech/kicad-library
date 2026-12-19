@@ -41,7 +41,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opt4060.pdf?ts=1704223000280"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -47,7 +47,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.infineon.com/dgdl/Infineon-BSC027N06LS5-DS-v02_00-EN.pdf?fileId=5546d46258fc0bc101596e1c881234d6"
 			(at 5.08 -3.81 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -44,7 +44,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=http%253A%252F%252Fwww.ti.com%252Flit%252Fgpn%252FTLV9004"
 			(at 1.27 5.08 0)
 			(show_name no)
 			(do_not_autoplace no)

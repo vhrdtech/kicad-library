@@ -39,7 +39,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.ti.com/lit/gpn/isom8600"
 			(at 26.67 -20.32 0)
 			(show_name no)
 			(do_not_autoplace no)

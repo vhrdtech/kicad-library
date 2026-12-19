@@ -45,7 +45,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/1313210530000.pdf"
 			(at 2.54 -9.525 0)
 			(show_name no)
 			(do_not_autoplace no)

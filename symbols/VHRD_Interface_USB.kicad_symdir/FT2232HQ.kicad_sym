@@ -41,7 +41,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://ftdichip.com/wp-content/uploads/2025/11/DS_FT2232H.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

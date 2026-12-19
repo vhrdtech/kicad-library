@@ -45,7 +45,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1} ${Mpn2} ${Mpn3}"
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD2CANFD24V-T.pdf"
 			(at 3.175 3.175 0)
 			(show_name no)
 			(do_not_autoplace no)

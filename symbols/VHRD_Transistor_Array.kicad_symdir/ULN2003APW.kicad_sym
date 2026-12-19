@@ -40,7 +40,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" ""
 			(at 2.54 -5.08 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -41,7 +41,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1} ${Mpn2}"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd6s300a.pdf"
 			(at 0 -30.48 0)
 			(show_name no)
 			(do_not_autoplace no)

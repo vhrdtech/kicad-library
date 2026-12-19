@@ -37,7 +37,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/uj31-ch-smt.pdf"
 			(at 3.81 0 0)
 			(show_name no)
 			(do_not_autoplace no)

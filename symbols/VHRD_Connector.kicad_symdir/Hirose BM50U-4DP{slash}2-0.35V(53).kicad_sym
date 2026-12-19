@@ -34,7 +34,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.hirose.com/product/download/?distributor=all&type=catalogue&lang=en&series=BM50"
 			(at 20.828 -30.988 0)
 			(effects
 				(font

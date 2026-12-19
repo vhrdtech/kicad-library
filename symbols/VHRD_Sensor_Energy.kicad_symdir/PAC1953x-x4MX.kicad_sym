@@ -39,7 +39,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/282/1/PAC195X-Family-Data-Sheet-DS20006539.pdf"
 			(at 0 -35.56 0)
 			(show_name no)
 			(do_not_autoplace no)

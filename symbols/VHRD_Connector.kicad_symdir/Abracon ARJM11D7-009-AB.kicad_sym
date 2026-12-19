@@ -31,7 +31,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://abracon.com/Magnetics/ARJM11.pdf"
 			(at 15.24 -57.15 0)
 			(effects
 				(font

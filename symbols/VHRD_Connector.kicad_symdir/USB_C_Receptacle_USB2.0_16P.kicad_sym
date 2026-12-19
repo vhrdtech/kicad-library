@@ -53,7 +53,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://gct.co/files/specs/usb4105-spec.pdf"
 			(at 3.81 0 0)
 			(show_name no)
 			(do_not_autoplace no)

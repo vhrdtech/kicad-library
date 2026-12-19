@@ -47,7 +47,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbta42lt1-d.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

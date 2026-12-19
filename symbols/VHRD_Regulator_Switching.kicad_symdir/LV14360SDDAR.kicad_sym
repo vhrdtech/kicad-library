@@ -41,7 +41,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "mx3:${Mpn1}"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lv14360.pdf"
 			(at 2.54 -27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
