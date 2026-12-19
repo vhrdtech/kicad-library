@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-19
+
 ### Added
 
 - `kilib datasheets`: replaces `mx3:` Datasheet links in symbols and schematics by mx3's vendor URL of `Mpn1`, else empty (LIB-44 datasheets-command).
