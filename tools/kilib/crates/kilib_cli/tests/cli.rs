@@ -686,53 +686,46 @@ fn lint_reports_fixes_then_writes_then_only_what_is_left() {
     let out = kilib(&dir, &["lint", "--rule", "bogus", "lib/footprints"]);
     assert_eq!(out.status.code(), Some(2), "{}", text(&out));
     assert!(text(&out).contains(
-        "unknown rule \"bogus\": one of attrs, models, courtyard, silk, pin1, pin1-body, ref-outline, pins, ruler, centroid, layout, hole-dims, datasheet-link"
+        "unknown rule \"bogus\": one of attrs, models, courtyard, silk, pin1, pin1-body, ref-outline, pins, ruler, centroid, layout, hole-dims"
     ));
     let usage = std::fs::read_to_string(dir.path().join("state/kilib/usage.tsv")).unwrap();
     assert!(usage.contains("\tlint\twrite\n") && usage.contains("\tlint\trule,json\n"), "{usage}");
 }
 
 #[test]
-fn lint_rewrites_stale_mx3_datasheet_links_of_symbols() {
-    let dir = TestDir::new("cli_lint_datasheet");
+fn datasheets_replaces_mx3_links_by_urls_from_mx3() {
+    let dir = TestDir::new("cli_datasheets");
     let prop = |name: &str, value: &str| format!("\t\t(property \"{name}\" \"{value}\"\n\t\t\t(at 0 0 0)\n\t\t)\n");
-    let symbol = |name: &str, ds: &str, mpns: &[&str]| {
+    let symbol = |name: &str, ds: &str, mpn: &str| {
         let mut s = format!("(kicad_symbol_lib\n\t(version 20251024)\n\t(symbol \"{name}\"\n");
-        s += &prop("Reference", "U");
-        s += &prop("Datasheet", ds);
-        for m in mpns {
-            s += &prop(m, "");
-        }
+        s += &(prop("Reference", "U") + &prop("Datasheet", ds) + &prop("Mpn1", mpn));
         s + "\t)\n)\n"
     };
-    let stale = symbol("A", "mx3:${Mpn1} ${Mpn2} ${Mpn3}", &["Mpn1", "Mpn12"]);
-    let right = symbol("B", "mx3:${Mpn1}", &["Mpn1"]);
-    let url = symbol("C", "https://www.example.com/c.pdf", &["Mpn1"]);
-    let a = dir.write("lib/symbols/VHRD_Device.kicad_symdir/A.kicad_sym", &stale);
-    let b = dir.write("lib/symbols/VHRD_Device.kicad_symdir/B.kicad_sym", &right);
-    dir.write("lib/symbols/VHRD_Device.kicad_symdir/C.kicad_sym", &url);
+    let a = dir.write("lib/A.kicad_sym", &symbol("A", "mx3:${Mpn1}", "PART-A"));
+    let b = dir.write("lib/B.kicad_sym", &symbol("B", "mx3:${Mpn1}", "PART-B"));
+    let c = dir.write("lib/C.kicad_sym", &symbol("C", "https://example.com/c.pdf", "PART-A"));
+    let urls = dir.write(
+        "urls.json",
+        r#"{"unknown_keys": [], "results": [{"mpn": {"mpn": "PART-A"}, "values": [{"name": "Datasheet Url", "value": {"Str": "https://example.com/a.pdf"}, "retracted": false}]}]}"#,
+    );
 
-    let out = kilib(&dir, &["lint", "--rule", "datasheet-link", "lib/symbols"]);
+    let out = kilib(&dir, &["datasheets", "--list-mpns", "lib"]);
+    assert_eq!(out.status.code(), Some(0), "{}", text(&out));
+    assert_eq!(String::from_utf8_lossy(&out.stdout), "PART-A\nPART-B\n");
+
+    let urls = urls.to_str().unwrap();
+    let out = kilib(&dir, &["datasheets", "--urls", urls, "lib"]);
     let t = text(&out);
     assert_eq!(out.status.code(), Some(1), "{t}");
-    for want in [
-        "VHRD_Device:A (symbol)",
-        "fix  datasheet-link Datasheet `mx3:${Mpn1} ${Mpn2} ${Mpn3}` references ${Mpn2}, ${Mpn3} it has no field for and misses ${Mpn12}: now `mx3:${Mpn1} ${Mpn12}`",
-        "kilib lint: 0 footprints, 3 symbol files, 1 to change; fixes: datasheet-link 1; left for a person: none",
-    ] {
-        assert!(t.contains(want), "missing {want:?} in:\n{t}");
-    }
-    assert!(!t.contains("VHRD_Device:B") && !t.contains("VHRD_Device:C"), "{t}");
-    assert_eq!(std::fs::read_to_string(&a).unwrap(), stale, "nothing written without --write");
+    assert!(t.contains("2 to change") && t.contains("1 get a URL, 1 left empty"), "{t}");
+    assert!(std::fs::read_to_string(&a).unwrap().contains("mx3:"), "nothing written without --write");
 
-    let out = kilib(&dir, &["lint", "--rule", "datasheet-link", "--write", "lib/symbols"]);
+    let out = kilib(&dir, &["datasheets", "--urls", urls, "--write", "lib"]);
     assert_eq!(out.status.code(), Some(0), "{}", text(&out));
-    assert_eq!(
-        std::fs::read_to_string(&a).unwrap(),
-        stale.replace("mx3:${Mpn1} ${Mpn2} ${Mpn3}", "mx3:${Mpn1} ${Mpn12}")
-    );
-    assert_eq!(std::fs::read_to_string(&b).unwrap(), right);
-    let out = kilib(&dir, &["lint", "--rule", "datasheet-link", "lib/symbols"]);
+    assert!(std::fs::read_to_string(&a).unwrap().contains("\"Datasheet\" \"https://example.com/a.pdf\""));
+    assert!(std::fs::read_to_string(&b).unwrap().contains("\"Datasheet\" \"\""));
+    assert!(std::fs::read_to_string(&c).unwrap().contains("https://example.com/c.pdf"));
+    let out = kilib(&dir, &["datasheets", "--urls", urls, "lib"]);
     assert_eq!(out.status.code(), Some(0), "{}", text(&out));
 }
 

@@ -26,6 +26,7 @@
 pub mod check;
 pub mod chip;
 pub mod config;
+pub mod datasheets;
 pub mod fab;
 pub mod footprint;
 pub mod ipc;

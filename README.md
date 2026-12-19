@@ -337,14 +337,14 @@ same under `footprints/<name>.pretty` for footprints.
   - `hole-dims`: a mounting hole gets a circle as large as its drill and a radial dimension reading the diameter
     (`⌀3.2`) on `Dimensions` (Dwgs.User), so the `Dimensions` preset shows each hole's size with no copper layer
     on. The fix replaces anything else on the layer.
-  - `datasheet-link`, on symbols (`.kicad_sym`, default: this checkout's `symbols/`): a `Datasheet` that is an `mx3:`
-    link references exactly the symbol's `Mpn` fields (`Mpn`, `Mpn1`, ..., any case). KiCad flags a reference to a
-    field the symbol lacks, and a field added later goes unnamed. The fix writes `mx3:` and a `${MpnN}` for each `Mpn`
-    field, in field order (LIB-40). A vendor URL or an empty `Datasheet` is left alone.
 - `kilib layout-fields [PATH...]` adds the empty, hidden symbol fields `Layout_Critical` and `Layout_Important`
   where a symbol lacks them: to each symbol of a library file (default: this checkout's `symbols/`), and in a
   schematic to each placed symbol and its copy in the schematic's `lib_symbols`. A new field copies a hidden field of
-  the same symbol (`Description`, else `Datasheet`, else `Footprint`), so it is written the way that file writes its
+  the same symbol (`Description`, else `Datasheet`, else `Footprint`), so it is written the way that- `kilib datasheets [PATH...] [--urls FILE]...` replaces the `mx3:` `Datasheet` links of symbols (`.kicad_sym`, default: this
+  checkout's `symbols/`; schematics `.kicad_sch` too: placed symbols and their `lib_symbols` copies) by the `Datasheet Url`
+  mx3 holds for the symbol's `Mpn1`, else by an empty `Datasheet`. `--urls` takes `mx3 part params --mpn M... --keys datasheet
+  --json` answers, `--list-mpns` prints the `Mpn1` values to look up. It lists what would change and exits 1; `--write` writes.
+ file writes its
   fields. Power symbols and power flags get none. It lists what would change and exits 1; `--write` writes.
 - `kilib stock import Lib:Name...` copies KiCad stock footprints to `footprints/VHRD_<Lib>.pretty/<Name>.kicad_mod`:
   the fixes of `kilib lint`, the designator and the Value placed by the `designators` rules, the fab lines at 0.05 mm, the 3D model at the library's copy of KiCad's model, `${VHRD_3DMODEL_DIR}/vendor/VHRD_<Lib>.3dshapes/` (the STEP file is copied there by hand), every other byte as in stock (pads). The stock folder is `--stock-dir`,

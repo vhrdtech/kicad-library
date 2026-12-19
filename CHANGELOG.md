@@ -4,6 +4,7 @@
 
 ### Added
 
+- `kilib datasheets`: replaces `mx3:` Datasheet links in symbols and schematics by mx3's vendor URL of `Mpn1`, else empty (LIB-44 datasheets-command).
 - TI RPM0026A (TPS55288) footprint: TI's 3D model linked, checked against the pads.
 - Symbol BSC0703LS: Infineon 60 V 6.5 mOhm N-MOSFET, PG-TDSON-8, a copy of BSC027N06LS5 (LIB-43 fixture-parts).
 - Symbol TPS55288RPMR: TI 36 V buck-boost converter with I2C, on the RPM0026A footprint (LIB-43 fixture-parts).
@@ -49,6 +50,7 @@
 
 ### Changed
 
+- Symbols' `Datasheet` is the vendor URL of `Mpn1` from mx3, else empty; the KiCad datasheet handler opens the library document (LIB-39 mx3-datasheet dropped).
 - USB-C plug and receptacle, SFV20R and SFV30R FFC, XT30PW-M: Mpn1 and Value name the part; datasheets via mx3 (LIB-43 fixture-parts).
 - OPT4060 and 1313210530000: datasheet linked through mx3 instead of the vendor URL (LIB-39 mx3-datasheet).
 - `STM32G474RETx` to the STM32G0B1CETx standard: port-named alternates, GPIO modes, bootloader, Rd and SK marks, legend (LIB-43 fixture-parts).
@@ -63,6 +65,10 @@
 - `just install` installs kilib through binkeep (`deploy/binkeep.toml`): `tpm install` refuses once `binkeep adopt` took the stack.
 - Floorplan.F/B/FB presets show the side's Rooms; Silk.F/B show the side's Fab (LIB-33 layer-presets).
 - Floorplan.F/B/FB presets keep tracks on, so F.Cu or B.Cu switched on by hand shows them (LIB-33 layer-presets).
+
+### Removed
+
+- `kilib lint --rule datasheet-link` (LIB-40 datasheet-link-lint dropped).
 
 ### Fixed
 

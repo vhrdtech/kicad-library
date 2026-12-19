@@ -15,6 +15,7 @@ use anstyle::{AnsiColor, Style};
 use clap::{CommandFactory, Parser, Subcommand, ValueHint};
 use kilib::check::{self, Finding, Report};
 use kilib::config;
+use kilib::datasheets;
 use kilib::fab;
 use kilib::layers;
 use kilib::layout_fields;
@@ -343,6 +344,34 @@ Examples:
         #[arg(long, short)]
         verbose: bool,
     },
+    /// Replace the mx3: Datasheet links of symbols by the vendor URL mx3 holds for the part's Mpn1, else empty
+    ///
+    /// The KiCad datasheet handler opens the library's document of the Mpn fields itself, so a symbol's Datasheet
+    /// no longer names them. In symbol libraries (.kicad_sym) and schematics (.kicad_sch, placed symbols and their
+    /// lib_symbols copies) each `mx3:` Datasheet becomes the `Datasheet Url` of the symbol's Mpn1 from --urls
+    /// (the answer of `mx3 part params --mpn M... --keys datasheet --json`; repeat for several answers), or empty
+    /// when mx3 has none. A Datasheet that is no mx3: link is kept. --list-mpns prints the Mpn1 values to look up.
+    /// Without --write it lists what would change and exits 1 when anything would.
+    #[command(after_help = "\
+Examples:
+  kilib datasheets --list-mpns symbols ../hw
+  kilib datasheets --urls params.json symbols
+  kilib datasheets --urls params.json --write ../hw/b129_cannify_micro")]
+    Datasheets {
+        /// Symbol files (.kicad_sym), schematics (.kicad_sch) or folders searched for them (default: the checkout's
+        /// symbols/)
+        #[arg(value_hint = ValueHint::AnyPath)]
+        paths: Vec<PathBuf>,
+        /// An `mx3 part params --json` answer holding the Datasheet Url values (repeatable)
+        #[arg(long, value_name = "FILE", value_hint = ValueHint::FilePath)]
+        urls: Vec<PathBuf>,
+        /// Print the Mpn1 of every symbol with an mx3: link, one per line, sorted, and nothing else
+        #[arg(long, conflicts_with_all = ["urls", "write"])]
+        list_mpns: bool,
+        /// Write the changes
+        #[arg(long)]
+        write: bool,
+    },
     /// Add the empty Layout_Critical and Layout_Important fields to library symbols and placed symbols
     ///
     /// Layout priority: a schematic sets a short note (U101.5 VDD, FB U301) in a symbol's Layout_Critical or
@@ -649,6 +678,10 @@ fn main() -> ExitCode {
             let (name, flags) = cmd.usage();
             usage::record(name, &flags);
             chip_cmd::run_footprints(cmd)
+        }
+        Command::Datasheets { paths, urls, list_mpns, write } => {
+            usage::record("datasheets", &[("write", write), ("urls", !urls.is_empty()), ("list-mpns", list_mpns)]);
+            run_datasheets(paths, &urls, list_mpns, write)
         }
         Command::LayoutFields { paths, write } => {
             usage::record("layout-fields", &[("write", write), ("paths", !paths.is_empty())]);
@@ -1175,6 +1208,60 @@ fn run_fab(paths: Vec<PathBuf>, write: bool, verbose: bool) -> Result<ExitCode, 
     } else if write {
         let n = fab::apply(&items)?;
         eprintln!("{GREEN}✓{GREEN:#} wrote {n} footprints");
+        Ok(ExitCode::SUCCESS)
+    } else {
+        eprintln!("{CYAN}not written{CYAN:#}: run with --write to apply");
+        Ok(ExitCode::from(1))
+    }
+}
+
+fn run_datasheets(paths: Vec<PathBuf>, urls: &[PathBuf], list_mpns: bool, write: bool) -> Result<ExitCode, String> {
+    let paths = if paths.is_empty() { vec![library_or_cwd(None)?.join("symbols")] } else { paths };
+    if list_mpns {
+        let mut all = std::collections::BTreeSet::new();
+        for f in datasheets::collect(&paths) {
+            let text = std::fs::read_to_string(&f).map_err(|e| format!("{}: {e}", f.display()))?;
+            all.extend(datasheets::mpns(&text).map_err(|e| format!("{}: {e}", f.display()))?);
+        }
+        for m in all {
+            println!("{m}");
+        }
+        return Ok(ExitCode::SUCCESS);
+    }
+    let mut known = datasheets::Urls::default();
+    for u in urls {
+        let json = std::fs::read_to_string(u).map_err(|e| format!("{}: {e}", u.display()))?;
+        known.add_params(&json).map_err(|e| format!("{}: {e}", u.display()))?;
+    }
+    let items = datasheets::plan(&paths, &known);
+    let (mut files, mut with_url, mut empty) = (0, 0, 0);
+    for i in &items {
+        if let Some(e) = &i.error {
+            println!("{YELLOW}!{YELLOW:#} {}: {e}", i.path.display());
+            continue;
+        }
+        if i.new.is_some() {
+            files += 1;
+        }
+        for c in &i.changes {
+            if c.new.is_empty() {
+                empty += 1;
+                println!("  {DIM}{}{DIM:#}: {} {} -> empty", i.path.display(), c.symbol, c.mpn);
+            } else {
+                with_url += 1;
+            }
+        }
+    }
+    eprintln!(
+        "{BOLD}kilib datasheets{BOLD:#}: {} files: {files} to change, {with_url} get a URL, {empty} left empty",
+        items.len()
+    );
+    if files == 0 {
+        eprintln!("{GREEN}✓{GREEN:#} nothing to change");
+        Ok(ExitCode::SUCCESS)
+    } else if write {
+        let n = datasheets::apply(&items)?;
+        eprintln!("{GREEN}✓{GREEN:#} wrote {n} files");
         Ok(ExitCode::SUCCESS)
     } else {
         eprintln!("{CYAN}not written{CYAN:#}: run with --write to apply");

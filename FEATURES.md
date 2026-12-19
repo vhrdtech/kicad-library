@@ -187,15 +187,10 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea · 🐛 bug
   diameter (`⌀3.2`) on Dimensions (Dwgs.User), so the Dimensions preset shows each hole's size with no copper layer
   on (`kilib lint --rule hole-dims`). VHRD_MountingHole has the M1.6, M2, M3 and M4 holes; the stock map moves
   boards from KiCad's MountingHole M2, M3 and M4 to them.
-- ✅ LIB-39 mx3-datasheet: a part symbol's `Datasheet` field is `mx3:` and a `${MpnN}` for each `Mpn` field the symbol
-  has (`mx3:${Mpn1} ${Mpn2}`; a symbol without one gets an empty `Mpn1`), so Show Datasheet (`D`) in the schematic opens
-  the library's document of the board's part numbers through mx3 (mx3 LIB-14, `docs/kicad-datasheet.md` there). A symbol
-  keeps its vendor URL while it has no `Mpn` value; power symbols and parts not in the BOM keep theirs. A part whose
-  document the library lacks gets it first (`mx3 lib fetch`, `mx3 lib cover`), so no link is lost.
-- ✅ LIB-40 datasheet-link-lint: `kilib lint --rule datasheet-link` checks each symbol's `mx3:` `Datasheet` against its
-  `Mpn` fields (a reference to a field it lacks, an `Mpn` field it misses) and the fix writes `mx3:` and a `${MpnN}`
-  for each, in field order; vendor URLs and empty ones are left alone. better_erc's `LIB-30` checks the same on
-  boards and `berc fix datasheet-links` fixes them · `tools/kilib/crates/kilib/src/lint/datasheet_link.rs`
+- ❌ LIB-39 mx3-datasheet: dropped. A symbol's `Datasheet` was an `mx3:` link of its `Mpn` fields; the KiCad datasheet
+  handler (better_erc P2503) now runs `mx3 d` with the symbol's `Mpn` fields itself, so `Datasheet` holds the vendor URL of
+  `Mpn1` from mx3, or nothing (`kilib datasheets`).
+- ❌ LIB-40 datasheet-link-lint: dropped with LIB-39; `kilib lint --rule datasheet-link` is gone.
 - ✅ LIB-41 requirements-field: a generic symbol states in its `Requirements` field what a part must meet, and its
   `Mpn` alternates are parts that meet it; `Requirements_Why` gives the reasons, and a placed part may append its own. No tool reads
   it yet (README "Alternates and Requirements") · `VHRD_Transistor_FET:NMOS_Logic40V_SOT-323`,
@@ -210,3 +205,5 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea · 🐛 bug
 - ✅ LIB-43 fixture-parts: symbols, footprints and 3D models for a production test fixture (STM32G4 controller, USB to
   JTAG, power metering, analog multiplexing, 24 V supply, FFC, Micro-Fit and XT30 connectors); TI parts on TI's own
   lands, models without a vendor download drawn from the datasheets into `own/`
+- ✅ LIB-44 datasheets-command: `kilib datasheets` replaces the `mx3:` Datasheet of symbols in libraries and schematics by mx3's
+  `Datasheet Url` of `Mpn1` (from `mx3 part params --json`), else empty · `tools/kilib/crates/kilib/src/datasheets.rs`
