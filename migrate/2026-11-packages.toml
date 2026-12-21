@@ -276,8 +276,6 @@
 "VHRD_Connector_USB:PLUG-USBC-241SMT-4BC2SS" = "VHRD_Connector:USB_C_Plug_241SMT-4BC2SS"
 
 [per_package."VHRD_Connector:Conn_01x02"]
-"VHRD_Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal" = "VHRD_Connector:Conn_01x02_XT30PW-M"
-"VHRD_Connector_AMASS:AMASS_XT30UPB-M_1x02_P5.00mm_Vertical" = "VHRD_Connector:Conn_01x02_XT30UPB-M"
 "VHRD_Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal" = "VHRD_Connector:Conn_01x02_Micro-Fit_43650-0200"
 
 [per_package."VHRD_Connector:Conn_01x02_MountingPin"]
