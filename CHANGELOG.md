@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- `VHRD_Connector:TC2050-IDC` symbol: the Tag-Connect target with holes for the cable's latching legs, on `TC2050-IDC-FP`.
+
+### Fixed
+
+- The three templates carry the Floorplan presets with Ref.Mech (LIB-33 layer-presets).
+- The per-package map no longer lists the XT30 symbols, which name their pins `+` and `-`.
+
 ## [0.6.2] - 2026-12-21
 
 ### Changed
