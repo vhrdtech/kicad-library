@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Floorplan.F/B/FB presets show the side's Ref.Mech designators beside Ref.Test and Ref.Tie (LIB-33 layer-presets).
+
 ## [0.6.0] - 2026-12-19
 
 ### Added
