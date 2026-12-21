@@ -78,7 +78,7 @@ fn migrate_on_a_copy_of_the_boards_changes_only_mapped_strings() {
     let copy = dir.path().join("hw");
     assert!(copy_boards(&hw, &copy) > 0);
     let map = real_map();
-    let plan = migrate::plan(&map, std::slice::from_ref(&copy));
+    let plan = migrate::plan(&map, None, std::slice::from_ref(&copy));
     let errors: Vec<_> = plan.notes.iter().filter(|n| n.severity == migrate::Severity::Error).collect();
     assert!(errors.is_empty(), "{errors:#?}");
     // boards that are already migrated have nothing to change, and that is fine
@@ -86,7 +86,7 @@ fn migrate_on_a_copy_of_the_boards_changes_only_mapped_strings() {
         common::assert_only_mapped(&map, &c.path, &c.old, &c.new);
     }
     migrate::apply(&plan).unwrap();
-    let again = migrate::plan(&map, std::slice::from_ref(&copy));
+    let again = migrate::plan(&map, None, std::slice::from_ref(&copy));
     assert!(again.changes.is_empty(), "a second run changes {} files", again.changes.len());
 }
 
@@ -135,7 +135,7 @@ fn migrated_boards_resolve_against_the_restructured_library() {
 
     let copy = dir.path().join("hw");
     copy_boards(&hw, &copy);
-    migrate::apply(&migrate::plan(&map, std::slice::from_ref(&copy))).unwrap();
+    migrate::apply(&migrate::plan(&map, None, std::slice::from_ref(&copy))).unwrap();
 
     let table = |kind: TableKind, item: ItemKind| {
         let rows: String =

@@ -400,6 +400,39 @@ fn per_package_lists_placed_generics_and_makes_their_symbols() {
     assert!(text(&out).contains("✓ every per-package symbol is in the library"), "{}", text(&out));
 }
 
+/// The per-package symbols come from the checkout that holds the map, or from `--library`.
+#[test]
+fn migrate_reads_per_package_symbols_from_the_library() {
+    let dir = TestDir::new("cli_migrate_per_package");
+    let map = "[libraries.symbol]\n\"VHRD_Device\" = \"${VHRD_LIBRARY_DIR}/symbols/VHRD_Device.kicad_symdir\"\n[per_package.\"VHRD_Device:R\"]\n\"VHRD_Resistor_SMD:R_0402_1005Metric\" = \"VHRD_Device:R_0402\"\n";
+    dir.write("lib/migrate/map.toml", map);
+    dir.write("map.toml", map);
+    dir.write("lib/footprints/VHRD_Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod", "(footprint \"R\")\n");
+    dir.write(
+        "lib/symbols/VHRD_Device.kicad_symdir/R_0402.kicad_sym",
+        "(kicad_symbol_lib\n\t(version 20241209)\n\t(symbol \"R_0402\"\n\t\t(extends \"R\")\n\t\t(property \"Footprint\" \"VHRD_Resistor_SMD:R_0402_1005Metric\")\n\t\t(property \"Mpn1\" \"RC0402FR-0710KL\")\n\t\t(property \"ki_fp_filters\" \"VHRD_Resistor_SMD:R_0402_1005Metric\")\n\t)\n)\n",
+    );
+    dir.write(
+        "b/b.kicad_sch",
+        "(kicad_sch\n\t(lib_symbols\n\t\t(symbol \"VHRD_Device:R\"\n\t\t\t(property \"Footprint\" \"\")\n\t\t\t(property \"ki_fp_filters\" \"R_*\")\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"VHRD_Device:R\")\n\t\t(property \"Footprint\" \"VHRD_Resistor_SMD:R_0402_1005Metric\")\n\t)\n)\n",
+    );
+
+    let out = kilib(&dir, &["migrate", "--map", "map.toml", "b"]);
+    assert_eq!(out.status.code(), Some(1), "{}", text(&out));
+    assert!(text(&out).contains("no kicad-library checkout to read it from (--library DIR)"), "{}", text(&out));
+
+    let given = kilib(&dir, &["migrate", "--map", "map.toml", "--library", "lib", "b"]);
+    assert_eq!(given.status.code(), Some(0), "{}", text(&given));
+    assert!(text(&given).contains("+\t\t\t(property \"Mpn1\" \"RC0402FR-0710KL\")\n"), "{}", text(&given));
+    let around_the_map = kilib(&dir, &["migrate", "--map", "lib/migrate/map.toml", "b"]);
+    assert_eq!(text(&around_the_map), text(&given));
+
+    let args = ["migrate", "--map", "lib/migrate/map.toml", "--write", "b"];
+    assert_eq!(kilib(&dir, &args).status.code(), Some(0));
+    let again = kilib(&dir, &args);
+    assert!(text(&again).contains("✓ nothing to change"), "{}", text(&again));
+}
+
 #[test]
 fn restructure_dry_run_lists_every_move_then_moves() {
     let dir = TestDir::new("cli_restructure");

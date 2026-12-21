@@ -127,7 +127,8 @@ fn entries(dir: &Path) -> Vec<PathBuf> {
 }
 
 fn rewrite(map: &Map, path: &Path, text: &str, plan: &mut Plan) -> (String, usize) {
-    match migrate::rewrite_text(map, path, text) {
+    // Library files place no symbols, so no per-package symbol is read.
+    match migrate::rewrite_text(map, None, path, text) {
         Ok(r) => {
             plan.notes.extend(r.notes.into_iter().map(|(s, m)| (s, format!("{}: {m}", path.display()))));
             (migrate::apply_edits(text, &r.edits), r.edits.len())

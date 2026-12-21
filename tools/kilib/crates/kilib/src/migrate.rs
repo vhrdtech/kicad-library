@@ -10,8 +10,9 @@
 //!   libraries it feeds, with their URIs from `[libraries]`;
 //! - placed generic symbols of `[per_package]`, by their `Footprint` field: the `lib_id` becomes the per-package
 //!   symbol's, and the file's `lib_symbols` cache gets a copy of the generic's cached symbol under that name, with
-//!   the footprint in its `Footprint` field and `ki_fp_filters` (what the library's per-package symbol says). The
-//!   generic's cached symbol goes when no placed symbol of the file uses it any more.
+//!   the fields of the library's per-package symbol (`Footprint`, `ki_fp_filters`, its own `Mpn1`, ...), read from
+//!   the kicad-library checkout. The generic's cached symbol goes when no placed symbol of the file uses it any
+//!   more. A per-package symbol the library lacks is an error.
 //! - footprints of `[footprint_rename]`: the whole id, wherever a footprint id sits;
 //! - the `Footprint` field of placed symbols of `[symbol_footprint]` and of their cached symbol.
 //!
@@ -24,7 +25,9 @@ use std::path::{Path, PathBuf};
 use crate::check;
 use crate::libtable::{LibRow, LibTable, TableKind};
 use crate::map::{ItemKind, MODEL_VAR, Map, Target};
+use crate::per_package::{self, Fields};
 use crate::sexpr::{self, Node};
+use crate::stock::symbol::{indent_of, property_block};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Severity {
@@ -110,8 +113,9 @@ fn wanted(name: &str) -> bool {
         || Path::new(name).extension().and_then(|e| e.to_str()).is_some_and(|e| EXTENSIONS.contains(&e))
 }
 
-/// Works out every change under `paths` (files or folders) without writing anything.
-pub fn plan(map: &Map, paths: &[PathBuf]) -> Plan {
+/// Works out every change under `paths` (files or folders) without writing anything. `library` is the
+/// kicad-library checkout the per-package symbols are read from; a map that moves none does without.
+pub fn plan(map: &Map, library: Option<&Path>, paths: &[PathBuf]) -> Plan {
     let mut files = Vec::new();
     for p in paths {
         check::collect(&std::path::absolute(p).unwrap_or_else(|_| p.clone()), &mut files, &wanted);
@@ -131,7 +135,7 @@ pub fn plan(map: &Map, paths: &[PathBuf]) -> Plan {
                 continue;
             }
         };
-        let Rewrite { edits, counts, notes: found } = match rewrite_text(map, file, &old) {
+        let Rewrite { edits, counts, notes: found } = match rewrite_text(map, library, file, &old) {
             Ok(r) => r,
             Err(e) => {
                 note(Severity::Error, format!("cannot parse: {e}"));
@@ -209,10 +213,16 @@ pub struct Rewrite {
 }
 
 /// Rewrites the strings of one file's text that `map` matches. `file` names the file (a library table by its
-/// name).
-pub fn rewrite_text(map: &Map, file: &Path, text: &str) -> Result<Rewrite, String> {
-    let mut r =
-        Rewriter { map, edits: Vec::new(), notes: Vec::new(), counts: Counts::default(), skip: BTreeSet::new() };
+/// name), `library` is as for [`plan`].
+pub fn rewrite_text(map: &Map, library: Option<&Path>, file: &Path, text: &str) -> Result<Rewrite, String> {
+    let mut r = Rewriter {
+        map,
+        library,
+        edits: Vec::new(),
+        notes: Vec::new(),
+        counts: Counts::default(),
+        skip: BTreeSet::new(),
+    };
     r.file(file, text)?;
     r.edits.sort_by_key(|e| e.range.start);
     r.edits.dedup();
@@ -221,6 +231,7 @@ pub fn rewrite_text(map: &Map, file: &Path, text: &str) -> Result<Rewrite, Strin
 
 struct Rewriter<'a> {
     map: &'a Map,
+    library: Option<&'a Path>,
     edits: Vec<Edit>,
     notes: Vec<(Severity, String)>,
     counts: Counts,
@@ -265,10 +276,10 @@ impl Rewriter<'_> {
     }
 
     /// Moves the placed generic symbols of `[per_package]` to the symbol of their footprint, and gives the
-    /// `lib_symbols` cache a copy of the generic under each new name.
+    /// `lib_symbols` cache a copy of the generic under each new name, with the library symbol's fields.
     fn per_package(&mut self, text: &str, root: &Node) {
-        // Generic id -> per-package id -> footprint, for the copies; generics still placed after the move.
-        let mut moved: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
+        // Generic id -> per-package id -> its library fields, for the copies; generics still placed after the move.
+        let mut moved: BTreeMap<String, BTreeMap<String, Fields>> = BTreeMap::new();
         let mut kept: BTreeSet<String> = BTreeSet::new();
         for sym in root.children("symbol") {
             let Some(lib_id) = sym.child("lib_id") else { continue };
@@ -290,11 +301,26 @@ impl Rewriter<'_> {
                     ));
                 }
                 Some(to) => {
+                    if !moved.get(id).is_some_and(|m| m.contains_key(to)) {
+                        let fields = match self.library {
+                            Some(library) => per_package::library_fields(library, id, to, fp),
+                            None => Err(format!(
+                                "per-package symbol {to}: no kicad-library checkout to read it from (--library DIR)"
+                            )),
+                        };
+                        match fields {
+                            Ok(f) => moved.entry(id.to_string()).or_default().insert(to.to_string(), f),
+                            Err(e) => {
+                                kept.insert(id.to_string());
+                                self.error(e);
+                                continue;
+                            }
+                        };
+                    }
                     self.counts.per_package += 1;
                     self.skip.insert(lib_id.span().start);
                     let atom = &lib_id.items()[1];
                     self.edits.push(Edit { range: atom.span(), text: requote(text, atom, to) });
-                    moved.entry(id.to_string()).or_default().insert(to.to_string(), fp.to_string());
                 }
                 None => {
                     kept.insert(id.to_string());
@@ -317,11 +343,18 @@ impl Rewriter<'_> {
                 continue;
             };
             let indent = &text[text[..entry.span().start].rfind('\n').map_or(0, |i| i + 1)..entry.span().start];
-            let copies: Vec<String> = targets
+            let copies: Result<Vec<String>, String> = targets
                 .iter()
                 .filter(|(to, _)| !cached.contains(to.as_str()))
-                .map(|(to, fp)| cache_copy(text, entry, generic, to, fp))
+                .map(|(to, fields)| cache_copy(text, entry, generic, to, fields))
                 .collect();
+            let copies = match copies {
+                Ok(c) => c,
+                Err(e) => {
+                    self.error(format!("cached symbol {generic}: {e}"));
+                    continue;
+                }
+            };
             let sep = format!("\n{indent}");
             let span = entry.span();
             if kept.contains(generic) {
@@ -611,35 +644,30 @@ impl Rewriter<'_> {
 }
 
 /// The cached symbol `entry` of `generic`, copied under the per-package id `to`: its name and its units' names
-/// (`R_0_1` becomes `R_0402_0_1`), the `Footprint` field and `ki_fp_filters` set to `fp`.
-fn cache_copy(text: &str, entry: &Node, generic: &str, to: &str, fp: &str) -> String {
+/// (`R_0_1` becomes `R_0402_0_1`), its fields replaced by the per-package symbol's `fields`.
+fn cache_copy(text: &str, entry: &Node, generic: &str, to: &str, fields: &Fields) -> Result<String, String> {
     let base = entry.span().start;
     let old_name = generic.split_once(':').map_or(generic, |(_, n)| n);
     let new_name = to.split_once(':').map_or(to, |(_, n)| n);
-    let mut edits = Vec::new();
+    let props = property_block(entry)?;
+    let line = indent_of(text, props.start);
+    let indent = &line[..line.len() - line.trim_start().len()];
+    let mut edits = vec![Edit { range: props.start - base..props.end - base, text: fields.indented(indent) }];
     let mut set = |atom: &Node, value: &str| {
         let span = atom.span();
         edits.push(Edit { range: span.start - base..span.end - base, text: requote(text, atom, value) });
     };
     set(&entry.items()[1], to);
     for item in entry.items() {
-        match (item.head(), item.items().get(1)) {
-            (Some("symbol"), Some(atom)) => {
-                if let Some(unit) = atom.as_atom().and_then(|n| n.strip_prefix(old_name)).filter(|u| u.starts_with('_'))
-                {
-                    set(atom, &format!("{new_name}{unit}"));
-                }
-            }
-            (Some("property"), Some(_)) if matches!(item.arg(0), Some("Footprint" | "ki_fp_filters")) => {
-                if let Some(atom) = item.items().get(2) {
-                    set(atom, fp);
-                }
-            }
-            _ => {}
+        if item.head() == Some("symbol")
+            && let Some(atom) = item.items().get(1)
+            && let Some(unit) = atom.as_atom().and_then(|n| n.strip_prefix(old_name)).filter(|u| u.starts_with('_'))
+        {
+            set(atom, &format!("{new_name}{unit}"));
         }
     }
     edits.sort_by_key(|e| e.range.start);
-    apply_edits(&text[entry.span()], &edits)
+    Ok(apply_edits(&text[entry.span()], &edits))
 }
 
 /// Replaces only the library part of an id atom (`"old:Name"` → `"new:Name"`), so the rest of the atom stays
@@ -802,11 +830,11 @@ mod tests {
             Map::parse("[filter_lib]\n\"Connector*\" = \"VHRD_Connector*\"\n\"LED_SMD\" = \"VHRD_LED_SMD\"\n").unwrap();
         let text =
             r#"(kicad_symbol_lib (symbol "D" (property "ki_fp_filters" "LED* LED_SMD:* Connector*:*_1x??_* X:Y")))"#;
-        let r = rewrite_text(&map, Path::new("x.kicad_sym"), text).unwrap();
+        let r = rewrite_text(&map, None, Path::new("x.kicad_sym"), text).unwrap();
         let new = apply_edits(text, &r.edits);
         assert!(new.contains(r#""LED* VHRD_LED_SMD:* VHRD_Connector*:*_1x??_* X:Y""#), "{new}");
         assert_eq!(r.counts.filters, 2);
-        assert!(rewrite_text(&map, Path::new("x.kicad_sym"), &new).unwrap().edits.is_empty(), "a second run");
+        assert!(rewrite_text(&map, None, Path::new("x.kicad_sym"), &new).unwrap().edits.is_empty(), "a second run");
     }
 
     #[test]
@@ -835,16 +863,16 @@ mod tests {
 	(symbol (lib_id "VHRD_Amp:Other") (property "Footprint" "VHRD_SO:VSSOP-10"))
 )
 "#;
-        let r = rewrite_text(&map, Path::new("x.kicad_sch"), sch).unwrap();
+        let r = rewrite_text(&map, None, Path::new("x.kicad_sch"), sch).unwrap();
         let new = apply_edits(sch, &r.edits);
         assert_eq!(new.matches("VHRD_SO:TI_DGS0010A_VSSOP-10\"").count(), 4, "{new}");
         assert!(new.contains(r#""VHRD_SO:TI_DGS0010A_VSSOP-10 VHRD_SO:VSSOP*""#), "{new}");
         assert!(new.contains(r#"(lib_id "VHRD_Amp:Other") (property "Footprint" "VHRD_SO:VSSOP-10")"#), "{new}");
         assert_eq!((r.counts.symbol_footprints, r.counts.footprint_fields, r.counts.filters), (2, 1, 1));
-        assert!(rewrite_text(&map, Path::new("x.kicad_sch"), &new).unwrap().edits.is_empty(), "a second run");
+        assert!(rewrite_text(&map, None, Path::new("x.kicad_sch"), &new).unwrap().edits.is_empty(), "a second run");
 
         let pcb = "(kicad_pcb (footprint \"VHRD_SO:TI-DGS0010A\" (layer \"F.Cu\")))";
-        let r = rewrite_text(&map, Path::new("x.kicad_pcb"), pcb).unwrap();
+        let r = rewrite_text(&map, None, Path::new("x.kicad_pcb"), pcb).unwrap();
         assert_eq!(
             apply_edits(pcb, &r.edits),
             "(kicad_pcb (footprint \"VHRD_SO:TI_DGS0010A_VSSOP-10\" (layer \"F.Cu\")))"

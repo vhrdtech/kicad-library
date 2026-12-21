@@ -55,12 +55,32 @@ const SCH: &str = "(kicad_sch
 )
 ";
 
+/// The library's per-package symbols of [`MAP`], with the fields each has besides `Footprint` and `ki_fp_filters`.
+fn library(dir: &TestDir, r_fields: &str) -> PathBuf {
+    let symbol = |name: &str, generic: &str, fp: &str, fields: &str| {
+        dir.write(
+            &format!("lib/symbols/VHRD_Device.kicad_symdir/{name}.kicad_sym"),
+            &format!(
+                "(kicad_symbol_lib\n\t(version 20241209)\n\t(symbol \"{name}\"\n\t\t(extends \"{generic}\")\n\t\t(property \"Footprint\" \"{fp}\"\n\t\t\t(at 0 0 0)\n\t\t)\n{fields}\t\t(property \"ki_fp_filters\" \"{fp}\")\n\t\t(embedded_fonts no)\n\t)\n)\n"
+            ),
+        );
+    };
+    symbol("R_0402", "R", "VHRD_Resistor_SMD:R_0402_1005Metric", r_fields);
+    symbol("C_0402", "C", "VHRD_Capacitor_SMD:C_0402_1005Metric", "");
+    dir.path().join("lib")
+}
+
+fn errors(plan: &migrate::Plan) -> Vec<&str> {
+    plan.notes.iter().filter(|n| n.severity == Severity::Error).map(|n| n.message.as_str()).collect()
+}
+
 #[test]
 fn placed_generics_move_by_footprint() {
     let dir = TestDir::new("per_package_migrate");
+    let lib = library(&dir, "");
     dir.write("b/b.kicad_sch", SCH);
     let map = Map::parse(MAP).unwrap();
-    let plan = migrate::plan(&map, &[dir.path().join("b")]);
+    let plan = migrate::plan(&map, Some(&lib), &[dir.path().join("b")]);
     assert!(!plan.has_errors(), "{:#?}", plan.notes);
     assert_eq!(plan.counts.per_package, 2);
     let warnings: Vec<&str> =
@@ -79,7 +99,7 @@ fn placed_generics_move_by_footprint() {
         )
         .replace(
             "\t\t\t(symbol \"R_0_1\")\n\t\t)\n",
-            "\t\t\t(symbol \"R_0_1\")\n\t\t)\n\t\t(symbol \"VHRD_Device:R_0402\"\n\t\t\t(property \"Footprint\" \"VHRD_Resistor_SMD:R_0402_1005Metric\")\n\t\t\t(property \"ki_fp_filters\" \"VHRD_Resistor_SMD:R_0402_1005Metric\")\n\t\t\t(symbol \"R_0402_0_1\")\n\t\t)\n",
+            "\t\t\t(symbol \"R_0_1\")\n\t\t)\n\t\t(symbol \"VHRD_Device:R_0402\"\n\t\t\t(property \"Footprint\" \"VHRD_Resistor_SMD:R_0402_1005Metric\"\n\t\t\t\t(at 0 0 0)\n\t\t\t)\n\t\t\t(property \"ki_fp_filters\" \"VHRD_Resistor_SMD:R_0402_1005Metric\")\n\t\t\t(symbol \"R_0402_0_1\")\n\t\t)\n",
         )
         .replacen("(lib_id \"VHRD_Device:R\")\n\t\t(property \"Reference\" \"R1\")", "(lib_id \"VHRD_Device:R_0402\")\n\t\t(property \"Reference\" \"R1\")", 1)
         .replacen("(lib_id \"VHRD_Device:C\")", "(lib_id \"VHRD_Device:C_0402\")", 1);
@@ -87,7 +107,7 @@ fn placed_generics_move_by_footprint() {
     assert_eq!(plan.changes[0].new, want);
 
     migrate::apply(&plan).unwrap();
-    let again = migrate::plan(&map, &[dir.path().join("b")]);
+    let again = migrate::plan(&map, Some(&lib), &[dir.path().join("b")]);
     assert!(again.changes.is_empty(), "a second run changes nothing");
 }
 
@@ -98,10 +118,68 @@ fn a_placed_generic_without_its_cached_symbol_is_an_error() {
         "b/b.kicad_sch",
         "(kicad_sch (lib_symbols) (symbol (lib_id \"VHRD_Device:C\") (property \"Footprint\" \"VHRD_Capacitor_SMD:C_0402_1005Metric\")))\n",
     );
-    let plan = migrate::plan(&Map::parse(MAP).unwrap(), &[dir.path().join("b")]);
-    let errors: Vec<&str> =
-        plan.notes.iter().filter(|n| n.severity == Severity::Error).map(|n| n.message.as_str()).collect();
-    assert_eq!(errors, ["symbol VHRD_Device:C is placed, but lib_symbols has no copy of it"]);
+    let lib = library(&dir, "");
+    let plan = migrate::plan(&Map::parse(MAP).unwrap(), Some(&lib), &[dir.path().join("b")]);
+    assert_eq!(errors(&plan), ["symbol VHRD_Device:C is placed, but lib_symbols has no copy of it"]);
+}
+
+/// The cache copy has the fields of the library's per-package symbol, not the board's generic: its own `Mpn1` and
+/// `Datasheet`, at the cache's indent.
+#[test]
+fn the_cache_copy_has_the_library_symbols_own_fields() {
+    let dir = TestDir::new("per_package_fields");
+    let lib = library(
+        &dir,
+        "\t\t(property \"Mpn1\" \"RC0402FR-0710KL\"\n\t\t\t(at 0 0 0)\n\t\t)\n\t\t(property \"Datasheet\" \"https://example.com/r.pdf\")\n",
+    );
+    let sch = SCH.replace(
+        "\t\t\t(property \"ki_fp_filters\" \"R_*\")\n",
+        "\t\t\t(property \"Mpn1\" \"\")\n\t\t\t(property \"ki_fp_filters\" \"R_*\")\n",
+    );
+    dir.write("b/b.kicad_sch", &sch);
+    let map = Map::parse(MAP).unwrap();
+    let plan = migrate::plan(&map, Some(&lib), &[dir.path().join("b")]);
+    assert!(!plan.has_errors(), "{:#?}", plan.notes);
+    let new = &plan.changes[0].new;
+    let want = "\t\t(symbol \"VHRD_Device:R_0402\"\n\t\t\t(property \"Footprint\" \"VHRD_Resistor_SMD:R_0402_1005Metric\"\n\t\t\t\t(at 0 0 0)\n\t\t\t)\n\t\t\t(property \"Mpn1\" \"RC0402FR-0710KL\"\n\t\t\t\t(at 0 0 0)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"https://example.com/r.pdf\")\n\t\t\t(property \"ki_fp_filters\" \"VHRD_Resistor_SMD:R_0402_1005Metric\")\n\t\t\t(symbol \"R_0402_0_1\")\n\t\t)\n";
+    assert!(new.contains(want), "{new}\nwant\n{want}");
+    assert!(new.contains("(property \"Mpn1\" \"\")"), "the generic, still placed as R2, keeps its fields: {new}");
+
+    migrate::apply(&plan).unwrap();
+    assert!(migrate::plan(&map, Some(&lib), &[dir.path().join("b")]).changes.is_empty(), "a second run");
+}
+
+#[test]
+fn a_per_package_symbol_the_library_cannot_give_is_an_error() {
+    let dir = TestDir::new("per_package_missing");
+    let lib = library(&dir, "");
+    let board = dir.write("b/b.kicad_sch", SCH);
+    let map = Map::parse(MAP).unwrap();
+    let plan = |lib: Option<&Path>| migrate::plan(&map, lib, std::slice::from_ref(&board));
+
+    let r_0402 = lib.join("symbols/VHRD_Device.kicad_symdir/R_0402.kicad_sym");
+    let text = std::fs::read_to_string(&r_0402).unwrap();
+    std::fs::write(&r_0402, text.replace("R_0402_1005Metric", "R_0603_1608Metric")).unwrap();
+    assert_eq!(
+        errors(&plan(Some(&lib))),
+        [
+            "VHRD_Device:R_0402: Footprint is \"VHRD_Resistor_SMD:R_0603_1608Metric\", not VHRD_Resistor_SMD:R_0402_1005Metric"
+        ]
+    );
+
+    std::fs::remove_file(&r_0402).unwrap();
+    let missing = plan(Some(&lib));
+    assert_eq!(
+        errors(&missing),
+        [format!(
+            "per-package symbol VHRD_Device:R_0402 is not in the library {}: make it with kilib per-package --write",
+            lib.display()
+        )]
+    );
+    assert!(migrate::apply(&missing).is_err());
+    assert_eq!(std::fs::read_to_string(&board).unwrap(), SCH, "nothing written");
+
+    assert_eq!(errors(&plan(None)).len(), 2, "no library at all: one error per symbol");
 }
 
 fn repo() -> PathBuf {
@@ -109,7 +187,7 @@ fn repo() -> PathBuf {
 }
 
 /// Every per-package symbol of the map is in the checkout as `kilib per-package` makes it, and flattened (as KiCad
-/// caches it in a schematic) it is the copy `kilib migrate` puts in a board's cache of an up-to-date generic: a
+/// caches it in a schematic), its own fields included, it is the copy `kilib migrate` puts in a board's cache: a
 /// moved board shows no difference from the library.
 #[test]
 fn the_library_has_every_per_package_symbol_of_its_map() {
@@ -143,7 +221,7 @@ fn the_library_has_every_per_package_symbol_of_its_map() {
         );
         let file = format!("{lib}_{name}.kicad_sch");
         dir.write(&file, &sch);
-        let plan = migrate::plan(&map, &[dir.path().join(&file)]);
+        let plan = migrate::plan(&map, Some(&repo), &[dir.path().join(&file)]);
         assert!(!plan.has_errors(), "{}: {:#?}", item.id, plan.notes);
         let new = &plan.changes[0].new;
         let flat = standalone(&std::fs::read_to_string(&item.path).unwrap(), &lib_dir).unwrap();

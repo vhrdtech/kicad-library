@@ -95,10 +95,12 @@ same under `footprints/<name>.pretty` for footprints.
   `[footprint]` first, then its old library in `[symbol_lib]` / `[footprint_lib]`. `[filter_lib]` renames the library part of
   `ki_fp_filters` patterns (`"Connector*" = "VHRD_Connector*"`). `[per_package."Lib:Generic"]` moves a placed
   generic symbol to its per-package symbol by the footprint it is placed with (below); the schematic's `lib_symbols`
-  cache gets a copy of the generic under the new name, with the footprint in `Footprint` and `ki_fp_filters`. It prints a unified diff (`git
-  apply` takes it inside the folder given); `--write` applies it and `--stat` shows only the summary. A footprint the
-  map dropped (`""`) that a board still uses, or two cached symbols that would get one name, is an error: it exits 1
-  and writes nothing. Names the map does not know are listed and left as they are. A second run changes nothing.
+  cache gets a copy of the generic under the new name, with the fields of the library's per-package symbol
+  (`Footprint`, `ki_fp_filters`, its own `Mpn1`). That symbol is read from `--library DIR`, by default the checkout
+  that holds the map. It prints a unified diff (`git apply` takes it inside the folder given); `--write` applies it
+  and `--stat` shows only the summary. A footprint the map dropped (`""`) that a board still uses, two cached symbols
+  that would get one name, or a per-package symbol the library lacks is an error: it exits 1 and writes nothing. Names
+  the map does not know are listed and left as they are. A second run changes nothing.
 - `kilib per-package --map migrate/2026-11-packages.toml [BOARD...]` makes per-package symbols. A generic symbol
   (`VHRD_Device:R`) leaves `Footprint` empty, so what is keyed by the library symbol (a footprint review, a BOM line)
   cannot cover it; each package it is placed with gets a symbol of its own (`VHRD_Device:R_0402`), derived from the

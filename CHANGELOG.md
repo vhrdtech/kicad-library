@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- `kilib migrate` gives cached per-package symbols the library symbol's own fields, read from `--library` (LIB-26 per-package-symbols).
+
 ## [0.6.3] - 2026-12-21
 
 ### Added

@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use crate::map::Map;
 use crate::migrate::{Edit, Severity, apply_edits};
 use crate::sexpr::{self, Node};
-use crate::stock::symbol::sym_path;
+use crate::stock::symbol::{indent_of, property_block, sym_path};
 
 /// One per-package symbol of the map.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -133,6 +133,44 @@ fn check_existing(path: &Path, generic: &str, fp: &str) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// The fields of a per-package symbol, as its library file writes them.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Fields {
+    /// From the first `property` to the last.
+    block: String,
+    /// What the block's lines start with in the library file.
+    indent: String,
+}
+
+impl Fields {
+    /// The block for a place whose lines start with `indent`.
+    pub(crate) fn indented(&self, indent: &str) -> String {
+        let lines = self.block.split('\n').map(|line| match line.strip_prefix(self.indent.as_str()) {
+            Some(rest) => format!("{indent}{rest}"),
+            None => line.to_owned(),
+        });
+        lines.collect::<Vec<_>>().join("\n")
+    }
+}
+
+/// The fields of the per-package symbol `id` of `generic` (both `Lib:Name`) in the checkout `library`, with the
+/// checks of [`plan`]: derived from its generic, `Footprint` and `ki_fp_filters` at `fp`.
+pub(crate) fn library_fields(library: &Path, generic: &str, id: &str, fp: &str) -> Result<Fields, String> {
+    let (lib, name) = id.split_once(':').ok_or_else(|| format!("{id}: not Lib:Name"))?;
+    let gname = generic.split_once(':').map_or(generic, |(_, n)| n);
+    let path = sym_path(&library.join("symbols"), lib, name);
+    if !path.exists() {
+        return Err(format!(
+            "per-package symbol {id} is not in the library {}: make it with kilib per-package --write",
+            library.display()
+        ));
+    }
+    check_existing(&path, gname, fp).map_err(|e| format!("{id}: {e}"))?;
+    let (text, root) = symbol_of(&path)?;
+    let span = property_block(only_symbol(&root)?).map_err(|e| format!("{id}: {e}"))?;
+    Ok(Fields { indent: indent_of(&text, span.start).to_owned(), block: text[span].to_owned() })
 }
 
 /// The file of a symbol `name` derived from the generic symbol `gsym` (its file's text `gtext`): the generic's

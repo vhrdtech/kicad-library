@@ -145,17 +145,23 @@ Examples:
     ///
     /// Rewrites symbol ids (lib_id, lib_name, the lib_symbols cache), Footprint fields, ki_fp_filters entries,
     /// footprint ids, ${VHRD_3DMODEL_DIR} model paths and the old vhrd_* rows of project sym-lib-table and
-    /// fp-lib-table; every other byte stays as it was. Prints a unified diff; --write applies it. Exits 1 on an
-    /// error (a dropped footprint still in use, two cached symbols that would get one name), and then writes
-    /// nothing. A second run changes nothing.
+    /// fp-lib-table; every other byte stays as it was. Generic symbols of the map's [per_package] tables move to
+    /// their per-package symbol, whose fields (Footprint, Mpn1, ...) the lib_symbols cache gets from the library.
+    /// Prints a unified diff; --write applies it. Exits 1 on an error (a dropped footprint still in use, two cached
+    /// symbols that would get one name, a per-package symbol the library lacks), and then writes nothing. A second
+    /// run changes nothing.
     #[command(after_help = "\
 Examples:
   kilib migrate --map migrate/2026-11.toml ~/git/hw > hw.diff
-  kilib migrate --map migrate/2026-11.toml --write ~/git/hw/b129_cannify_micro")]
+  kilib migrate --map migrate/2026-11.toml --write ~/git/hw/b129_cannify_micro
+  kilib migrate --map packages.toml --library ~/git/kicad-library ~/git/hw/b153_portwright")]
     Migrate {
         /// The rename map (migrate/*.toml in kicad-library)
         #[arg(long, value_name = "FILE", value_hint = ValueHint::FilePath)]
         map: PathBuf,
+        /// The kicad-library checkout with the per-package symbols (default: the one that holds the --map file)
+        #[arg(long, value_name = "DIR", value_hint = ValueHint::DirPath)]
+        library: Option<PathBuf>,
         /// Boards: files or folders searched for .kicad_sch, .kicad_pcb, .kicad_sym, .kicad_mod and the tables
         #[arg(required = true, value_hint = ValueHint::AnyPath)]
         paths: Vec<PathBuf>,
@@ -623,9 +629,9 @@ fn main() -> ExitCode {
             );
             run_setup(library, &config, map, vendor_dir, models_dir, &stock_tables, dry_run)
         }
-        Command::Migrate { map, paths, write, stat } => {
-            usage::record("migrate", &[("write", write), ("stat", stat)]);
-            run_migrate(&map, &paths, write, stat)
+        Command::Migrate { map, library, paths, write, stat } => {
+            usage::record("migrate", &[("write", write), ("stat", stat), ("library", library.is_some())]);
+            run_migrate(&map, library, &paths, write, stat)
         }
         Command::Restructure { map, vendor_dir, library, dry_run } => {
             usage::record("restructure", &[("dry-run", dry_run), ("library", library.is_some())]);
@@ -940,9 +946,17 @@ fn run_setup(
     Ok(ExitCode::SUCCESS)
 }
 
-fn run_migrate(map: &Path, paths: &[PathBuf], write: bool, stat: bool) -> Result<ExitCode, String> {
+fn run_migrate(
+    map: &Path,
+    library: Option<PathBuf>,
+    paths: &[PathBuf],
+    write: bool,
+    stat: bool,
+) -> Result<ExitCode, String> {
+    let map_file = std::path::absolute(map).map_err(|e| e.to_string())?;
+    let library = library.or_else(|| find_library(&map_file));
     let map = kilib::map::Map::read(map)?;
-    let plan = migrate::plan(&map, paths);
+    let plan = migrate::plan(&map, library.as_deref(), paths);
     let roots: Vec<PathBuf> = paths.to_vec();
     if !write && !stat {
         for c in &plan.changes {
