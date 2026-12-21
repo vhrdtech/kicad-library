@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-21
+
 ### Added
 
 - `VHRD_Connector:TC2050-IDC` symbol: the Tag-Connect target with holes for the cable's latching legs, on `TC2050-IDC-FP`.
