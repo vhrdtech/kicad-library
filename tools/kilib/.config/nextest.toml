@@ -1,0 +1,3 @@
+[profile.default]
+# Report every failing test, not only the first.
+fail-fast = false
