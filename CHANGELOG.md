@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Floorplan.Cu preset shows both sides' Ref.Mech designators (LIB-33 layer-presets).
+
 ## [0.6.1] - 2026-12-21
 
 ### Changed
