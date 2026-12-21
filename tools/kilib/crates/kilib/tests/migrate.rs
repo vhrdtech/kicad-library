@@ -85,7 +85,7 @@ fn rewrites_only_mapped_strings() {
     let dir = TestDir::new("migrate_board");
     board(&dir);
     let map = common::map();
-    let plan = migrate::plan(&map, &[dir.path().join("b1")]);
+    let plan = migrate::plan(&map, None, &[dir.path().join("b1")]);
     assert_eq!(plan.files, 5);
     assert!(!plan.has_errors(), "{:#?}", plan.notes);
     let new = |name: &str| &plan.changes.iter().find(|c| c.path.ends_with(name)).unwrap().new;
@@ -162,7 +162,7 @@ fn write_then_a_second_run_changes_nothing() {
     let dir = TestDir::new("migrate_twice");
     board(&dir);
     let map = common::map();
-    let plan = migrate::plan(&map, &[dir.path().to_path_buf()]);
+    let plan = migrate::plan(&map, None, &[dir.path().to_path_buf()]);
     // The diff is the edits, line by line.
     let sch = plan.changes.iter().find(|c| c.path.ends_with("b1.kicad_sch")).unwrap();
     let diff = sch.diff("b1/b1.kicad_sch");
@@ -170,7 +170,7 @@ fn write_then_a_second_run_changes_nothing() {
     // Changed lines next to each other are one block: the old lines, then the new ones.
     assert!(diff.contains("\n-\t\t(lib_id \"vhrd_device:R\")\n-\t\t(property \"Footprint\" \"vhrd_generic:SOT-23\")\n+\t\t(lib_id \"VHRD_Device:R\")\n"), "{diff}");
     migrate::apply(&plan).unwrap();
-    let again = migrate::plan(&map, &[dir.path().to_path_buf()]);
+    let again = migrate::plan(&map, None, &[dir.path().to_path_buf()]);
     assert!(again.changes.is_empty(), "{:#?}", again.changes.iter().map(|c| &c.path).collect::<Vec<_>>());
 }
 
@@ -186,7 +186,7 @@ fn a_dropped_footprint_in_use_and_a_cache_clash_are_errors() {
         "(kicad_sch (lib_symbols (symbol \"vhrd_device:SW_Push_Dual\") (symbol \"VHRD_Device:SW_Push_Dual\")))\n",
     );
     let map = common::map();
-    let plan = migrate::plan(&map, &[dir.path().join("b")]);
+    let plan = migrate::plan(&map, None, &[dir.path().join("b")]);
     let errors: Vec<&str> =
         plan.notes.iter().filter(|n| n.severity == Severity::Error).map(|n| n.message.as_str()).collect();
     assert_eq!(

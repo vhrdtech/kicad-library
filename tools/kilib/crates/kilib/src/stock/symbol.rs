@@ -56,7 +56,7 @@ fn parse(text: &str) -> Result<Node, String> {
 }
 
 /// The span from the first to the last `property` of a symbol; they must follow each other.
-fn property_block(sym: &Node) -> Result<std::ops::Range<usize>, String> {
+pub(crate) fn property_block(sym: &Node) -> Result<std::ops::Range<usize>, String> {
     let items = sym.items();
     let first = items.iter().position(|n| n.head() == Some("property")).ok_or("no properties")?;
     let last = items.iter().rposition(|n| n.head() == Some("property")).unwrap_or(first);
@@ -67,7 +67,7 @@ fn property_block(sym: &Node) -> Result<std::ops::Range<usize>, String> {
 }
 
 /// The whitespace a node's line starts with.
-fn indent_of(text: &str, at: usize) -> &str {
+pub(crate) fn indent_of(text: &str, at: usize) -> &str {
     let line = text[..at].rfind('\n').map_or(0, |i| i + 1);
     &text[line..at]
 }
