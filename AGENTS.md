@@ -103,7 +103,8 @@ widths of fab lines in the footprints given; with `--board` only the Reference's
 `thickness` on that board, and of a set `Layout_*` note also its layer and visibility
 (moved to `Crit`/`Imp`, shown). `kilib layout-fields` writes only with `--write`, and then only new empty
 `Layout_*` fields into the symbols (`.kicad_sym`) and schematics (`.kicad_sch`) given. `kilib layers` writes only with `--write`, and then only the board's `(layers ...)` table. `kilib ruler` writes only with `--write`, and then only the silkscreen copies of the board footprints' rulers. The extended tests read the
-boards (`VHRD_BOARDS_DIR`, else `../hw`) and work on a temporary copy, never on the boards themselves.
+boards (`VHRD_BOARDS_DIR`, else `../hw`) and work on a temporary copy, never on the boards themselves. The migrate tests leave out
+the built boards listed in `tools/kilib/crates/kilib/tests/frozen-boards.toml`.
 
 `kilib lint` writes only with `--write`, and then only the items its fixes name (attributes, model paths,
 courtyards, silkscreen lines and widths, pin-1 marks, what is on the Pins, Pin1, Ruler and Centroid layers, the `Layout_*`
