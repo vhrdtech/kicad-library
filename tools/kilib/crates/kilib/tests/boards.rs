@@ -4,7 +4,7 @@
 
 mod common;
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use kilib::check::{self, Kind};
@@ -34,16 +34,25 @@ fn boards() -> Option<PathBuf> {
     }
 }
 
-/// Copies what migrate and check read (KiCad files, tables, projects), not .git or backups.
-fn copy_boards(from: &Path, to: &Path) -> usize {
+/// The folders under `hw` of `frozen-boards.toml`: built boards that stay on their old library.
+fn frozen(hw: &Path) -> Vec<PathBuf> {
+    let table: BTreeMap<String, BTreeMap<String, String>> = toml::from_str(include_str!("frozen-boards.toml")).unwrap();
+    for (board, reason) in &table["frozen"] {
+        eprintln!("left out: {board}: {reason}");
+    }
+    table["frozen"].keys().map(|board| hw.join(board)).collect()
+}
+
+/// Copies what migrate and check read (KiCad files, tables, projects), not .git, backups or the folders in `skip`.
+fn copy_boards(from: &Path, to: &Path, skip: &[PathBuf]) -> usize {
     let mut n = 0;
     for entry in std::fs::read_dir(from).unwrap().filter_map(Result::ok) {
         let name = entry.file_name().to_string_lossy().to_string();
         let (src, dst) = (entry.path(), to.join(&name));
         let ft = entry.file_type().unwrap();
         if ft.is_dir() {
-            if !name.starts_with('.') && !name.ends_with("-backups") && name != "target" {
-                n += copy_boards(&src, &dst);
+            if !name.starts_with('.') && !name.ends_with("-backups") && name != "target" && !skip.contains(&src) {
+                n += copy_boards(&src, &dst, skip);
             }
         } else if ft.is_file()
             && (name.ends_with("lib-table")
@@ -76,7 +85,7 @@ fn migrate_on_a_copy_of_the_boards_changes_only_mapped_strings() {
     let Some(hw) = boards() else { return };
     let dir = TestDir::new("boards_migrate");
     let copy = dir.path().join("hw");
-    assert!(copy_boards(&hw, &copy) > 0);
+    assert!(copy_boards(&hw, &copy, &frozen(&hw)) > 0);
     let map = real_map();
     let plan = migrate::plan(&map, None, std::slice::from_ref(&copy));
     let errors: Vec<_> = plan.notes.iter().filter(|n| n.severity == migrate::Severity::Error).collect();
@@ -134,7 +143,7 @@ fn migrated_boards_resolve_against_the_restructured_library() {
     restructure::apply(&plan).unwrap();
 
     let copy = dir.path().join("hw");
-    copy_boards(&hw, &copy);
+    copy_boards(&hw, &copy, &frozen(&hw));
     migrate::apply(&migrate::plan(&map, None, std::slice::from_ref(&copy))).unwrap();
 
     let table = |kind: TableKind, item: ItemKind| {
@@ -177,7 +186,7 @@ fn migrated_boards_resolve_against_the_restructured_library() {
 fn board_designators_and_layers_on_a_copy_of_the_boards() {
     let Some(from) = boards() else { return };
     let dir = TestDir::new("boards_fab");
-    copy_boards(&from, dir.path());
+    copy_boards(&from, dir.path(), &[]);
     let mut pcbs = Vec::new();
     collect_pcbs(dir.path(), &mut pcbs);
     assert!(!pcbs.is_empty(), "no boards in {}", from.display());

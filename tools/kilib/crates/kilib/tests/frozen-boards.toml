@@ -1,0 +1,5 @@
+# Built boards whose files are a record and stay on the library they were made with. The migrate tests of boards.rs
+# leave them out. The key is the board's folder in the boards checkout, the value the reason.
+
+[frozen]
+"b153_portwright/source/b153a" = "rev A is built; its SSM3J35MFV,L3F and CL-SB-12B-01T symbols have no target in the map"
