@@ -28,7 +28,7 @@ look:
 
 # The kept templates print their embedded VHRD sheet, and kilib's tests (`--changed`: only the kilib crates changed against main)
 test *flags:
-    if [ "{{flags}}" = "--changed" ] && command -v tpm >/dev/null; then cd tools/kilib && tpm test changed -- cargo nextest run --workspace; else {{just_executable()}} test-all; fi
+    if [ "{{flags}}" = "--changed" ] && command -v changedtests >/dev/null; then cd tools/kilib && changedtests run; else {{just_executable()}} test-all; fi
 
 # Every test: each kept template's schematic and board print their embedded VHRD sheet, kilib
 test-all:
