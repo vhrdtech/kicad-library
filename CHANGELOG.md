@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-29
+
 ### Added
 
 - GCT FFC2B35-50-G side-entry FFC, bottom contact: footprint from the GCT drawing and its 50-pin symbol (LIB-43 fixture-parts).
