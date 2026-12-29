@@ -2,8 +2,8 @@
 	(version 20251024)
 	(generator "kicad_symbol_editor")
 	(generator_version "10.0")
-	(symbol "Probe_Receptacle_R050S"
-		(extends "Probe_Receptacle")
+	(symbol "TestPoint_Receptacle_R075W"
+		(extends "TestPoint_Receptacle")
 		(property "Reference" "TP"
 			(at 8.255 0 0)
 			(show_name no)
@@ -15,7 +15,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Probe_Receptacle"
+		(property "Value" "TestPoint_Receptacle"
 			(at 16.51 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26,7 +26,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "VHRD_Connector:Chip-Shine_R050S_D0.85mm"
+		(property "Footprint" "VHRD_Connector:Chip-Shine_R075W_D1.1mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59,7 +59,7 @@
 				)
 			)
 		)
-		(property "Mpn1" "R050S"
+		(property "Mpn1" "R075W"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81,7 +81,7 @@
 				)
 			)
 		)
-		(property "ki_fp_filters" "VHRD_Connector:Chip-Shine_R050S_D0.85mm"
+		(property "ki_fp_filters" "VHRD_Connector:Chip-Shine_R075W_D1.1mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
