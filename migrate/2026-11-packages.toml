@@ -297,6 +297,12 @@
 
 [per_package."VHRD_Connector:Conn_01x50_MountingPin"]
 "VHRD_Connector_FFC-FPC:GCT_FFC2A32-50-T_1x50-1MP_P0.50mm_Vertical" = "VHRD_Connector:Conn_01x50_MountingPin_FFC2A32-50-T"
+"VHRD_Connector_FFC-FPC:GCT_FFC2B35-50-G_1x50-1MP_P0.50mm_Horizontal" = "VHRD_Connector:Conn_01x50_MountingPin_FFC2B35-50-G"
+
+[per_package."VHRD_Connector:TestPoint_Receptacle"]
+"VHRD_Connector:Chip-Shine_R075W_D1.1mm" = "VHRD_Connector:TestPoint_Receptacle_R075W"
+"VHRD_Connector:Chip-Shine_R050S_D0.85mm" = "VHRD_Connector:TestPoint_Receptacle_R050S"
+"VHRD_Connector:Chip-Shine_R050S_Slot_WirePad" = "VHRD_Connector:TestPoint_Receptacle_R050S_Slot"
 
 [per_package."VHRD_Connector:Conn_02x25_Odd_Even"]
 "VHRD_Connector_IDC:IDC-Header_2x25_P2.54mm_Vertical" = "VHRD_Connector:Conn_02x25_Odd_Even_IDC-Header_P2.54mm_Vertical"
