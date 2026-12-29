@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- GCT FFC2B35-50-G side-entry FFC, bottom contact: footprint from the GCT drawing and its 50-pin symbol (LIB-43 fixture-parts).
+- Chip Shine R075W and R050S needle receptacles: symbols, footprints, one R050S with a slot and wire pad (LIB-43 fixture-parts).
+
 ## [0.6.4] - 2026-12-22
 
 ### Fixed

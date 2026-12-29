@@ -203,7 +203,7 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea · 🐛 bug
   search beside the part, clear of other values. There a real part's text never crosses another part's Body
   drawing or courtyard, a text of its kind or its own Body drawing; one that fits nowhere stays centred on its body
 - ✅ LIB-43 fixture-parts: symbols, footprints and 3D models for a production test fixture (STM32G4 controller, USB to
-  JTAG, power metering, analog multiplexing, 24 V supply, FFC, Micro-Fit and XT30 connectors); TI parts on TI's own
-  lands, models without a vendor download drawn from the datasheets into `own/`
+  JTAG, power metering, analog multiplexing, 24 V supply, FFC, Micro-Fit and XT30 connectors, needle receptacles); TI
+  parts on TI's own lands, models without a vendor download drawn from the datasheets into `own/`
 - ✅ LIB-44 datasheets-command: `kilib datasheets` replaces the `mx3:` Datasheet of symbols in libraries and schematics by mx3's
   `Datasheet Url` of `Mpn1` (from `mx3 part params --json`), else empty · `tools/kilib/crates/kilib/src/datasheets.rs`

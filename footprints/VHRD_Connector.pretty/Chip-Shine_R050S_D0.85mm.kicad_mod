@@ -1,0 +1,144 @@
+(footprint "Chip-Shine_R050S_D0.85mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Chip Shine R050S spring probe receptacle, 50 mil, 0.73 mm solder tail in a 0.85 mm hole; body 0.95 mm; dimensions from the TOP050 sheet, page 2")
+	(tags "spring probe receptacle needle test fixture")
+	(property "Reference" "REF**"
+		(at 0 -0.008 0)
+		(unlocked yes)
+		(layer "User.23")
+		(uuid "d159c187-e00b-4855-8f0b-184302317e48")
+		(effects
+			(font
+				(face "IBM Plex Mono")
+				(size 0.19 0.19)
+				(thickness 0.028)
+			)
+		)
+	)
+	(property "Value" "Chip-Shine_R050S_D0.85mm"
+		(at 0 0.015 0)
+		(unlocked yes)
+		(layer "User.17")
+		(uuid "b7c776aa-c220-4f00-a5d1-f98a3246ecd6")
+		(effects
+			(font
+				(face "IBM Plex Mono")
+				(size 0.2 0.2)
+				(thickness 0.03)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9666f72e-9700-4e7e-a0fa-886c07a66ead")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ffd729f7-ea1b-46e9-ad0d-f416b6274a46")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(property "Layout_Critical" ""
+		(at -0.005 -0.635 0)
+		(unlocked yes)
+		(layer "User.25")
+		(effects
+			(font
+				(size 0.21 0.21)
+				(thickness 0.032)
+			)
+		)
+	)
+	(property "Layout_Important" ""
+		(at -0.005 0.665 0)
+		(unlocked yes)
+		(layer "User.27")
+		(effects
+			(font
+				(size 0.21 0.21)
+				(thickness 0.032)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 0.475 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "8cca39f7-f95f-4179-9745-aa486bca0a83")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.475 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "User.5")
+		(uuid "3003a7ef-f283-46e6-8bec-13204b9d2c81")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.825 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "258607a9-0596-4bc9-b602-2b8f7b4ed66e")
+	)
+	(fp_line
+		(start -0.25 0)
+		(end 0.25 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.21")
+	)
+	(fp_line
+		(start 0 -0.25)
+		(end 0 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "User.21")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.15 1.15)
+		(drill 0.85)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "d2a59694-eec8-4c77-8ca7-785c4a94f771")
+	)
+	(embedded_fonts no)
+)
